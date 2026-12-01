@@ -26,7 +26,39 @@
     "storyTitle": "Decisões melhores começam com contexto.",
     "storyCopy": "Antes de propor soluções, procuramos compreender os desafios, recursos e ambições de cada negócio. O resultado é um trabalho colaborativo, focado no que pode realmente avançar.",
     "contactTitle": "Vamos conversar sobre o próximo passo?",
-    "contactCopy": "Partilhe o desafio que está a tentar resolver. A equipa certa começa por ouvir."
+    "contactCopy": "Partilhe o desafio que está a tentar resolver. A equipa certa começa por ouvir.",
+    "serviceTabs": [
+      {
+        "id": "estrategia",
+        "label": "Estratégia",
+        "eyebrow": "01 · DIRECÇÃO",
+        "title": "Escolher onde vale a pena concentrar energia.",
+        "text": "Transformamos questões amplas em prioridades claras e num plano que a equipa consegue acompanhar.",
+        "points": ["Diagnóstico de prioridades", "Objectivos e indicadores", "Plano de execução"]
+      },
+      {
+        "id": "operacoes",
+        "label": "Operações",
+        "eyebrow": "02 · EFICIÊNCIA",
+        "title": "Melhorar o trabalho sem complicar o negócio.",
+        "text": "Analisamos processos e colaboração para reduzir fricção e dar mais visibilidade ao trabalho diário.",
+        "points": ["Mapeamento de processos", "Papéis e responsabilidades", "Melhoria contínua"]
+      },
+      {
+        "id": "transformacao",
+        "label": "Transformação digital",
+        "eyebrow": "03 · EVOLUÇÃO",
+        "title": "Escolher tecnologia a partir de necessidades reais.",
+        "text": "Apoiamos decisões digitais com contexto, prioridades e uma visão clara de implementação.",
+        "points": ["Necessidades e requisitos", "Selecção de soluções", "Acompanhamento da adopção"]
+      }
+    ],
+    "process": [
+      {"title": "Escutar", "text": "Compreender o contexto, as pessoas e o desafio."},
+      {"title": "Analisar", "text": "Separar sintomas de causas e identificar opções."},
+      {"title": "Planear", "text": "Definir prioridades, responsáveis e próximos passos."},
+      {"title": "Acompanhar", "text": "Rever o progresso e ajustar o plano com a equipa."}
+    ]
   },
   "restaurante": {
     "brand": "MESA MIMBA",
@@ -55,7 +87,43 @@
     "storyTitle": "Um lugar para celebrar os dias comuns.",
     "storyCopy": "A Mesa Mimba foi pensada como um espaço de bairro: próximo, confortável e aberto a almoços demorados, jantares em família e conversas que pedem sobremesa.",
     "contactTitle": "A sua mesa está à espera.",
-    "contactCopy": "Consulte a disponibilidade e conte-nos como podemos preparar a sua visita."
+    "contactCopy": "Consulte a disponibilidade e conte-nos como podemos preparar a sua visita.",
+    "menuNote": "Menu e preços ilustrativos. Confirme a oferta e os valores com o estabelecimento.",
+    "menuCategories": [
+      {
+        "id": "entradas",
+        "label": "Para começar",
+        "items": [
+          {"name": "Pastéis de peixe", "description": "Massa fina, peixe temperado e molho da casa.", "price": "3 500 Kz"},
+          {"name": "Kizaca cremosa", "description": "Folhas de mandioca, ginguba e um toque de óleo de palma.", "price": "4 000 Kz"},
+          {"name": "Salada da estação", "description": "Legumes frescos, ervas aromáticas e vinagrete cítrico.", "price": "3 000 Kz"}
+        ]
+      },
+      {
+        "id": "principais",
+        "label": "Pratos principais",
+        "items": [
+          {"name": "Mufete da Mimba", "description": "Peixe grelhado, feijão de óleo de palma, mandioca e banana-pão.", "price": "9 500 Kz"},
+          {"name": "Calulu de peixe", "description": "Receita de tacho com peixe, folhas e acompanhamento do dia.", "price": "8 000 Kz"},
+          {"name": "Frango cafrial", "description": "Frango marinado, arroz soltinho e molho de limão.", "price": "7 500 Kz"}
+        ]
+      },
+      {
+        "id": "doces",
+        "label": "Doces & bebidas",
+        "items": [
+          {"name": "Mousse de maracujá", "description": "Leve, fresca e feita para fechar a refeição.", "price": "2 500 Kz"},
+          {"name": "Doce de ginguba", "description": "Amendoim, mel e uma pitada de sal.", "price": "2 800 Kz"},
+          {"name": "Sumo natural", "description": "Fruta da estação, preparado no momento.", "price": "2 000 Kz"}
+        ]
+      }
+    ],
+    "openingHours": [
+      {"day": "Segunda a sexta", "hours": "12h00–15h00 · 19h00–23h00"},
+      {"day": "Sábado", "hours": "12h00–23h00"},
+      {"day": "Domingo", "hours": "Encerrado"}
+    ],
+    "reservationTimes": ["12:00", "12:30", "13:00", "19:00", "19:30", "20:00", "20:30", "21:00"]
   },
   "hotel": {
     "brand": "CASA LUENA",
@@ -84,7 +152,38 @@
     "storyTitle": "O cuidado sente-se nos pequenos detalhes.",
     "storyCopy": "Da recepção à preparação do quarto, cada gesto procura tornar a estadia simples e confortável. A Casa Luena é um conceito de hospitalidade criado para receber diferentes formas de viajar.",
     "contactTitle": "Encontre as datas certas para si.",
-    "contactCopy": "Envie-nos as datas pretendidas e o tipo de estadia. A disponibilidade deve ser confirmada pela equipa."
+    "contactCopy": "Envie-nos as datas pretendidas e o tipo de estadia. A disponibilidade deve ser confirmada pela equipa.",
+    "rooms": [
+      {
+        "id": "jardim",
+        "name": "Quarto Jardim",
+        "kind": "Clássico",
+        "capacity": 2,
+        "description": "Um espaço sereno, com luz natural e uma pequena área de estar.",
+        "amenities": ["Cama de casal", "Área de leitura", "Pequeno-almoço"]
+      },
+      {
+        "id": "varanda",
+        "name": "Quarto Varanda",
+        "kind": "Vista aberta",
+        "capacity": 2,
+        "description": "Mais espaço para abrandar, trabalhar ou simplesmente apreciar a manhã.",
+        "amenities": ["Varanda privada", "Cama de casal", "Pequeno-almoço"]
+      },
+      {
+        "id": "familia",
+        "name": "Suite Familiar",
+        "kind": "Estadia prolongada",
+        "capacity": 4,
+        "description": "Uma configuração flexível para famílias ou pequenas estadias em grupo.",
+        "amenities": ["Quarto e sala", "Até quatro hóspedes", "Pequeno-almoço"]
+      }
+    ],
+    "stayFeatures": [
+      {"title": "Recepção atenta", "text": "Apoio antes da chegada e durante a estadia."},
+      {"title": "Pequeno-almoço", "text": "Opções a confirmar de acordo com a época e a reserva."},
+      {"title": "Espaço de pausa", "text": "Áreas comuns para ler, conversar ou planear o dia."}
+    ]
   },
   "clinica": {
     "brand": "CLÍNICA VIVA",
@@ -113,7 +212,19 @@
     "storyTitle": "Cada pessoa merece tempo e clareza.",
     "storyCopy": "A Clínica Viva valoriza uma relação de confiança entre profissionais e pacientes. A informação deste modelo é ilustrativa; especialidades, horários e credenciais devem ser confirmados pela clínica real.",
     "contactTitle": "Precisa de esclarecer alguma questão?",
-    "contactCopy": "Envie uma mensagem à equipa para obter informações sobre atendimento e marcações."
+    "contactCopy": "Envie uma mensagem à equipa para obter informações sobre atendimento e marcações.",
+    "specialties": [
+      {"id": "medicina-geral", "name": "Medicina geral", "description": "Consulta de avaliação e acompanhamento de saúde."},
+      {"id": "pediatria", "name": "Pediatria", "description": "Acompanhamento clínico dedicado a crianças e famílias."},
+      {"id": "saude-da-mulher", "name": "Saúde da mulher", "description": "Informação e cuidados adaptados às diferentes etapas da vida."},
+      {"id": "enfermagem", "name": "Enfermagem", "description": "Cuidados de enfermagem e orientação sobre procedimentos."}
+    ],
+    "clinicFaq": [
+      {"question": "Como posso pedir uma marcação?", "answer": "Escolha a especialidade no formulário e indique a data pretendida. A equipa deverá confirmar a disponibilidade."},
+      {"question": "Preciso de levar algum documento?", "answer": "A documentação pode variar conforme o atendimento. Confirme os requisitos com a clínica antes da visita."},
+      {"question": "Este site substitui uma consulta médica?", "answer": "Não. O conteúdo é apenas informativo e não substitui avaliação, diagnóstico ou aconselhamento de um profissional de saúde."}
+    ],
+    "appointmentTimes": ["08:30", "09:30", "10:30", "14:00", "15:00", "16:00"]
   },
   "escola": {
     "brand": "RAIZ DO SABER",
@@ -142,7 +253,36 @@
     "storyTitle": "Ensinar também é despertar possibilidades.",
     "storyCopy": "A Raiz do Saber acredita numa educação que combina conhecimento, atenção e participação. Programas, níveis de ensino e condições de admissão devem ser adaptados às informações confirmadas pela instituição.",
     "contactTitle": "Gostaria de conhecer a escola?",
-    "contactCopy": "A secretaria pode explicar o processo de admissão e responder às suas perguntas."
+    "contactCopy": "A secretaria pode explicar o processo de admissão e responder às suas perguntas.",
+    "programs": [
+      {
+        "id": "inicial",
+        "label": "Ciclo inicial",
+        "title": "Aprender a descobrir.",
+        "text": "Um ambiente seguro para fazer perguntas, experimentar ideias e construir autonomia.",
+        "focus": ["Curiosidade e linguagem", "Expressão e movimento", "Aprendizagem através do brincar"]
+      },
+      {
+        "id": "primario",
+        "label": "Ensino primário",
+        "title": "Conhecimento com espaço para criar.",
+        "text": "Uma base sólida de aprendizagem que combina competências académicas, projectos e colaboração.",
+        "focus": ["Leitura e pensamento crítico", "Matemática no quotidiano", "Projectos em equipa"]
+      },
+      {
+        "id": "secundario",
+        "label": "Ensino secundário",
+        "title": "Preparar escolhas com confiança.",
+        "text": "Aprofundar conhecimentos, desenvolver responsabilidade e explorar caminhos para o futuro.",
+        "focus": ["Investigação e comunicação", "Projectos de aprofundamento", "Orientação para próximos passos"]
+      }
+    ],
+    "admissionSteps": [
+      {"title": "Primeira conversa", "text": "Partilhe as necessidades e as perguntas da família."},
+      {"title": "Conhecer a escola", "text": "Agende uma visita para conhecer os espaços e a abordagem."},
+      {"title": "Analisar o percurso", "text": "A equipa explica as etapas e documentos aplicáveis."},
+      {"title": "Confirmar disponibilidade", "text": "Vagas, condições e datas são confirmadas pela secretaria."}
+    ]
   },
   "imobiliaria": {
     "brand": "MARGEM URBANA",
@@ -171,7 +311,96 @@
     "storyTitle": "O valor de um imóvel também está na forma como se vive nele.",
     "storyCopy": "A nossa abordagem começa por compreender a finalidade, o estilo de vida e as prioridades de cada cliente. As imagens e informações desta demonstração não correspondem a imóveis anunciados.",
     "contactTitle": "Conte-nos o que procura.",
-    "contactCopy": "Partilhe o tipo de espaço e as características que são importantes para si."
+    "contactCopy": "Partilhe o tipo de espaço e as características que são importantes para si.",
+    "propertyPurposeOptions": ["Comprar", "Arrendar"],
+    "propertyTypeOptions": ["Apartamento", "Moradia", "Escritório"],
+    "propertyAreaOptions": ["Talatona", "Ingombota", "Kilamba", "Viana"],
+    "properties": [
+      {
+        "id": "apartamento-talatona",
+        "title": "Apartamento com varanda ampla",
+        "type": "Apartamento",
+        "purpose": "Comprar",
+        "areaName": "Talatona",
+        "size": "148 m²",
+        "bedrooms": 3,
+        "price": "Sob consulta",
+        "reference": "MU-031",
+        "features": ["Varanda", "Estacionamento", "Portaria"],
+        "visual": "apartment"
+      },
+      {
+        "id": "casa-talatona",
+        "title": "Moradia com pátio interior",
+        "type": "Moradia",
+        "purpose": "Comprar",
+        "areaName": "Talatona",
+        "size": "260 m²",
+        "bedrooms": 4,
+        "price": "Sob consulta",
+        "reference": "MU-024",
+        "features": ["Pátio", "Suite principal", "Garagem"],
+        "visual": "house"
+      },
+      {
+        "id": "apartamento-ingombota",
+        "title": "Apartamento renovado perto do centro",
+        "type": "Apartamento",
+        "purpose": "Arrendar",
+        "areaName": "Ingombota",
+        "size": "96 m²",
+        "bedrooms": 2,
+        "price": "Condições a confirmar",
+        "reference": "MU-018",
+        "features": ["Varanda", "Elevador", "Boa luz natural"],
+        "visual": "apartment"
+      },
+      {
+        "id": "apartamento-kilamba",
+        "title": "Apartamento familiar com áreas generosas",
+        "type": "Apartamento",
+        "purpose": "Comprar",
+        "areaName": "Kilamba",
+        "size": "112 m²",
+        "bedrooms": 3,
+        "price": "Sob consulta",
+        "reference": "MU-042",
+        "features": ["Arrumação", "Estacionamento", "Zona residencial"],
+        "visual": "apartment"
+      },
+      {
+        "id": "escritorio-viana",
+        "title": "Espaço de trabalho versátil",
+        "type": "Escritório",
+        "purpose": "Arrendar",
+        "areaName": "Viana",
+        "size": "175 m²",
+        "bedrooms": 0,
+        "price": "Condições a confirmar",
+        "reference": "MU-055",
+        "features": ["Área aberta", "Acesso fácil", "Configuração flexível"],
+        "visual": "office"
+      },
+      {
+        "id": "moradia-viana",
+        "title": "Moradia térrea com espaço exterior",
+        "type": "Moradia",
+        "purpose": "Arrendar",
+        "areaName": "Viana",
+        "size": "205 m²",
+        "bedrooms": 3,
+        "price": "Condições a confirmar",
+        "reference": "MU-063",
+        "features": ["Espaço exterior", "Cozinha ampla", "Estacionamento"],
+        "visual": "house"
+      }
+    ],
+    "realEstateSteps": [
+      {"title": "Perceber o que procura", "text": "Defina finalidade, zonas e características importantes para si."},
+      {"title": "Organizar possibilidades", "text": "Compare informação e prepare perguntas antes de visitar."},
+      {"title": "Confirmar cada detalhe", "text": "Verifique documentos, condições e disponibilidade com o responsável."}
+    ],
+    "propertyNote": "Exemplos demonstrativos; não representam anúncios. Localização, preço, documentação e disponibilidade devem ser confirmados."
   },
   "portfolio-pessoal": {
     "brand": "ANA LUMU",
@@ -200,7 +429,59 @@
     "storyTitle": "Gosto de transformar perguntas em sistemas visuais.",
     "storyCopy": "Colaboro com equipas e empreendedores em projectos de identidade, comunicação e produto digital. Este portfólio é um exemplo conceptual; biografia, trabalhos e créditos devem ser substituídos pelos dados da pessoa real.",
     "contactTitle": "Tem uma ideia que merece forma?",
-    "contactCopy": "Conte-me um pouco sobre o projecto, o momento em que está e o tipo de apoio que procura."
+    "contactCopy": "Conte-me um pouco sobre o projecto, o momento em que está e o tipo de apoio que procura.",
+    "portfolioFilters": ["Todos", "Identidade visual", "Direcção de arte", "Digital"],
+    "projects": [
+      {
+        "id": "lume-identidade",
+        "category": "Identidade visual",
+        "title": "Lume Atelier",
+        "client": "Estudo conceptual · beleza",
+        "year": "2026",
+        "summary": "Uma linguagem serena para um espaço de cuidado pessoal.",
+        "challenge": "Criar uma marca acolhedora, contemporânea e fácil de reconhecer em diferentes pontos de contacto.",
+        "approach": "Construção de um sistema tipográfico expressivo, com uma paleta suave e regras simples de aplicação.",
+        "deliverables": ["Estratégia de marca", "Identidade visual", "Guia de aplicação"],
+        "palette": ["#C97894", "#F5E9E6", "#472E3C"]
+      },
+      {
+        "id": "mesa-direccao",
+        "category": "Direcção de arte",
+        "title": "Mesa Mimba",
+        "client": "Estudo conceptual · restauração",
+        "year": "2026",
+        "summary": "Cozinha de partilha com uma presença calorosa.",
+        "challenge": "Dar forma visual a uma experiência de bairro sem perder o carácter da cozinha angolana.",
+        "approach": "Direcção fotográfica de luz quente, materiais naturais e uma composição editorial de menu.",
+        "deliverables": ["Conceito visual", "Direcção fotográfica", "Menu editorial"],
+        "palette": ["#BD6944", "#F5EFE5", "#33261E"]
+      },
+      {
+        "id": "kalu-digital",
+        "category": "Digital",
+        "title": "Casa Kalu",
+        "client": "Estudo conceptual · comércio",
+        "year": "2026",
+        "summary": "Uma montra digital clara para objectos do quotidiano.",
+        "challenge": "Organizar uma colecção de casa em categorias simples e facilitar a descoberta em mobile.",
+        "approach": "Interface modular, navegação directa e componentes desenhados para acompanhar o produto.",
+        "deliverables": ["Arquitectura de informação", "Interface web", "Sistema de componentes"],
+        "palette": ["#8465C6", "#F5F1FA", "#28243B"]
+      },
+      {
+        "id": "raiz-campanha",
+        "category": "Identidade visual",
+        "title": "Raiz do Saber",
+        "client": "Estudo conceptual · educação",
+        "year": "2026",
+        "summary": "Um universo visual curioso, próximo e feito para crescer.",
+        "challenge": "Equilibrar clareza institucional com uma linguagem visual convidativa para famílias e alunos.",
+        "approach": "Símbolos simples, contrastes alegres e um sistema adaptável a materiais impressos e digitais.",
+        "deliverables": ["Identidade visual", "Sistema de ícones", "Materiais de comunicação"],
+        "palette": ["#244C67", "#FFD46C", "#FFFDF6"]
+      }
+    ],
+    "portfolioNote": "Projectos e marcas fictícios, apresentados apenas para demonstrar o formato do portfólio."
   },
   "loja-online": {
     "brand": "CASA KALU",
@@ -229,7 +510,17 @@
     "storyTitle": "Escolhas simples, feitas com cuidado.",
     "storyCopy": "A Casa Kalu reúne objectos úteis e peças que contam pequenas histórias. Esta demonstração não processa pagamentos nem encomendas; confirme sempre as condições de compra com a loja real.",
     "contactTitle": "Procura um artigo específico?",
-    "contactCopy": "Envie uma mensagem com a peça ou categoria que procura e a equipa dará seguimento."
+    "contactCopy": "Envie uma mensagem com a peça ou categoria que procura e a equipa dará seguimento.",
+    "shopCategories": ["Todos", "Sala", "Mesa", "Detalhes"],
+    "products": [
+      {"id": "vaso-luena", "name": "Vaso Luena", "category": "Sala", "description": "Cerâmica de linhas simples para flores secas ou frescas.", "priceKz": 18500, "visual": "vase", "tone": "clay", "badge": "MAIS ESCOLHIDO"},
+      {"id": "candeeiro-kasa", "name": "Candeeiro Kasa", "category": "Sala", "description": "Luz de apoio com presença discreta numa mesa ou aparador.", "priceKz": 42500, "visual": "lamp", "tone": "lilac", "badge": "LUZ SUAVE"},
+      {"id": "tabuleiro-muxima", "name": "Tabuleiro Muxima", "category": "Mesa", "description": "Uma peça versátil para servir e organizar pequenos objectos.", "priceKz": 22000, "visual": "tray", "tone": "sand", "badge": "FEITO PARA PARTILHAR"},
+      {"id": "jarra-muxima", "name": "Jarra Muxima", "category": "Mesa", "description": "Forma orgânica que acompanha a mesa em diferentes ocasiões.", "priceKz": 26500, "visual": "jug", "tone": "sage", "badge": "SÉRIE CASA"},
+      {"id": "cesto-kilombo", "name": "Cesto Kilombo", "category": "Detalhes", "description": "Textura natural para guardar mantas, revistas ou outros essenciais.", "priceKz": 31500, "visual": "basket", "tone": "ochre", "badge": "TEXTURA NATURAL"},
+      {"id": "almofada-ndala", "name": "Almofada Ndala", "category": "Detalhes", "description": "Um apontamento têxtil para acrescentar conforto ao espaço.", "priceKz": 14500, "visual": "cushion", "tone": "blue", "badge": "TOQUE FINAL"}
+    ],
+    "shopNote": "Produtos, imagens, preços, stock, entrega e condições são ilustrativos e devem ser confirmados pela loja. O cesto é temporário e não conclui uma compra."
   },
   "salao-beleza": {
     "brand": "LUME ATELIER",
@@ -258,7 +549,27 @@
     "storyTitle": "Cuidado pessoal também é sentir-se confortável.",
     "storyCopy": "No Lume Atelier, a experiência começa com escuta e informação sobre cada serviço. Disponibilidade, produtos e resultados dependem de uma avaliação feita pela equipa.",
     "contactTitle": "Vamos encontrar um horário?",
-    "contactCopy": "Indique o serviço e o período que prefere. A equipa confirmará a disponibilidade."
+    "contactCopy": "Indique o serviço e o período que prefere. A equipa confirmará a disponibilidade.",
+    "beautyCategories": ["Todos", "Cabelo", "Pele", "Bem-estar"],
+    "beautyServices": [
+      {"id": "corte-ritual", "category": "Cabelo", "name": "Corte & finalização", "duration": "45 min", "priceKz": 18000, "description": "Consulta breve, corte e finalização adaptados à sua rotina."},
+      {"id": "cor-luz", "category": "Cabelo", "name": "Cor e luminosidade", "duration": "90 min", "priceKz": 48000, "description": "Uma conversa inicial para escolher tom e técnica adequados."},
+      {"id": "ritual-rosto", "category": "Pele", "name": "Ritual facial", "duration": "60 min", "priceKz": 32000, "description": "Limpeza e cuidado cosmético com avaliação prévia da pele."},
+      {"id": "sobrancelhas", "category": "Pele", "name": "Design de sobrancelhas", "duration": "30 min", "priceKz": 12000, "description": "Desenho cuidado, respeitando o formato natural."},
+      {"id": "pausa-maos", "category": "Bem-estar", "name": "Cuidado de mãos", "duration": "45 min", "priceKz": 16000, "description": "Um momento de cuidado e acabamento para as mãos."}
+    ],
+    "beautyTeam": [
+      {"id": "lia", "name": "Lia", "focus": "Cabelo e finalização"},
+      {"id": "noa", "name": "Noa", "focus": "Pele e cuidado pessoal"},
+      {"id": "qualquer", "name": "Sem preferência", "focus": "A equipa sugere uma opção"}
+    ],
+    "beautyTimes": ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"],
+    "beautySteps": [
+      {"title": "Conversar", "text": "Partilhe o que procura e o resultado que imagina."},
+      {"title": "Escolher", "text": "A equipa explica as opções de serviço e os cuidados."},
+      {"title": "Cuidar", "text": "Reserve tempo para uma experiência pensada para si."}
+    ],
+    "beautyNote": "Serviços, valores, duração, nomes da equipa e horários são exemplos demonstrativos. Confirme tudo com o atelier."
   },
   "barbearia": {
     "brand": "CASA BARBEIRO",
@@ -287,7 +598,25 @@
     "storyTitle": "Um espaço familiar para cuidar do seu estilo.",
     "storyCopy": "A Casa Barbeiro combina técnica, conversa e um ambiente sem formalidades. Os serviços, preços e horários apresentados devem ser confirmados pelo estabelecimento.",
     "contactTitle": "Reserve o seu lugar na cadeira.",
-    "contactCopy": "Diga-nos o serviço e o horário que prefere. Respondemos com as opções disponíveis."
+    "contactCopy": "Diga-nos o serviço e o horário que prefere. Respondemos com as opções disponíveis.",
+    "barberServices": [
+      {"id": "corte-classico", "name": "Corte clássico", "duration": "40 min", "priceKz": 12000, "description": "Corte personalizado com acabamento e orientação de manutenção."},
+      {"id": "degrade", "name": "Degradê & contornos", "duration": "45 min", "priceKz": 15000, "description": "Transição cuidada e contornos definidos ao seu gosto."},
+      {"id": "barba", "name": "Barba e toalha quente", "duration": "30 min", "priceKz": 9000, "description": "Aparar, alinhar e cuidar da barba com tempo para o detalhe."},
+      {"id": "ritual-completo", "name": "Corte + barba", "duration": "70 min", "priceKz": 20000, "description": "Uma sessão completa para renovar o corte e o acabamento da barba."}
+    ],
+    "barbers": [
+      {"id": "mateus", "name": "Mateus", "focus": "Cortes clássicos e tesoura", "initials": "M"},
+      {"id": "joao", "name": "João", "focus": "Degradês e contornos", "initials": "J"},
+      {"id": "equipa", "name": "Sem preferência", "focus": "A primeira opção disponível", "initials": "CB"}
+    ],
+    "barberStyles": [
+      {"id": "classico", "name": "Clássico", "description": "Linhas naturais e acabamento intemporal.", "visual": "classic"},
+      {"id": "degrade", "name": "Degradê", "description": "Laterais graduais com contorno definido.", "visual": "fade"},
+      {"id": "textura", "name": "Textura", "description": "Movimento e volume com finalização leve.", "visual": "texture"}
+    ],
+    "barberTimes": ["09:00", "10:00", "11:30", "14:00", "15:00", "16:30", "18:00"],
+    "barberNote": "Serviços, valores, barbeiros e horários são exemplos demonstrativos; confirme a equipa e a disponibilidade directamente com a barbearia."
   },
   "ginasio": {
     "brand": "PULSO",
@@ -316,7 +645,22 @@
     "storyTitle": "A consistência constrói-se em conjunto.",
     "storyCopy": "No Pulso, valorizamos o progresso realista, a boa técnica e uma comunidade que incentiva sem comparar. Horários, modalidades e condições de adesão devem ser confirmados com o centro.",
     "contactTitle": "Venha conhecer o espaço.",
-    "contactCopy": "Partilhe o horário que prefere e a equipa ajuda a marcar uma visita."
+    "contactCopy": "Partilhe o horário que prefere e a equipa ajuda a marcar uma visita.",
+    "gymDays": ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"],
+    "gymClasses": [
+      {"id": "forca-base", "day": "Segunda", "time": "07:00", "name": "Força base", "type": "Força", "duration": "50 min", "level": "Todos os níveis", "coach": "Treino acompanhado", "programId": "forca"},
+      {"id": "movimento-livre", "day": "Terça", "time": "18:00", "name": "Movimento livre", "type": "Mobilidade", "duration": "45 min", "level": "Iniciação", "coach": "Ritmo progressivo", "programId": "mobilidade"},
+      {"id": "condicionamento", "day": "Quarta", "time": "07:30", "name": "Circuito Pulso", "type": "Condicionamento", "duration": "45 min", "level": "Intermédio", "coach": "Pequenos grupos", "programId": "condicionamento"},
+      {"id": "forca-tecnica", "day": "Quinta", "time": "18:30", "name": "Força & técnica", "type": "Força", "duration": "55 min", "level": "Todos os níveis", "coach": "Treino acompanhado", "programId": "forca"},
+      {"id": "mobilidade", "day": "Sexta", "time": "17:30", "name": "Mobilidade", "type": "Mobilidade", "duration": "40 min", "level": "Todos os níveis", "coach": "Ritmo progressivo", "programId": "mobilidade"},
+      {"id": "treino-equipa", "day": "Sábado", "time": "09:00", "name": "Treino em equipa", "type": "Comunidade", "duration": "60 min", "level": "Todos os níveis", "coach": "Sessão colectiva", "programId": "condicionamento"}
+    ],
+    "gymPrograms": [
+      {"id": "forca", "name": "Força", "text": "Aprenda a executar movimentos com técnica e progressão adequadas."},
+      {"id": "condicionamento", "name": "Condicionamento", "text": "Sessões variadas para desenvolver resistência e coordenação."},
+      {"id": "mobilidade", "name": "Mobilidade", "text": "Trabalho de movimento para apoiar a rotina e a recuperação."}
+    ],
+    "gymNote": "Aulas, horários, equipa e condições de adesão são exemplos. Confirme o programa actual directamente com o centro."
   },
   "construcao-civil": {
     "brand": "LINHA FIRME",
@@ -345,7 +689,20 @@
     "storyTitle": "Rigor técnico. Comunicação sem complicações.",
     "storyCopy": "A Linha Firme acredita que uma obra bem conduzida depende de informação partilhada e decisões atempadas. Projectos e credenciais deste modelo são ilustrativos e devem ser substituídos por referências verificáveis.",
     "contactTitle": "Tem um projecto em preparação?",
-    "contactCopy": "Explique o tipo de obra, a fase em que está e o apoio que procura."
+    "contactCopy": "Explique o tipo de obra, a fase em que está e o apoio que procura.",
+    "constructionScopes": [
+      {"id": "obra-nova", "name": "Construção de raiz", "description": "Preparação técnica e coordenação das etapas de execução."},
+      {"id": "reabilitacao", "name": "Reabilitação", "description": "Levantamento das necessidades e planeamento das intervenções."},
+      {"id": "engenharia", "name": "Engenharia e estudos", "description": "Apoio a requisitos, alternativas e documentação de projecto."},
+      {"id": "fiscalizacao", "name": "Coordenação de obra", "description": "Acompanhamento de fases, equipas e comunicação no local."}
+    ],
+    "constructionProcess": [
+      {"title": "Levantamento", "text": "Compreender o espaço, os objectivos e os requisitos técnicos."},
+      {"title": "Planeamento", "text": "Organizar etapas, dependências e responsabilidades."},
+      {"title": "Execução", "text": "Coordenar o trabalho e manter a comunicação ao longo da obra."},
+      {"title": "Entrega", "text": "Rever o resultado e reunir a informação final do projecto."}
+    ],
+    "constructionNote": "Escopos e etapas são ilustrativos. Custos, prazos, licenças, equipa e capacidade devem ser avaliados por profissionais habilitados."
   },
   "escritorio-juridico": {
     "brand": "VÉRTICE LEGAL",
@@ -374,7 +731,39 @@
     "storyTitle": "Rigor profissional com espaço para ouvir.",
     "storyCopy": "Cada situação merece análise própria e informação confidencial. Este exemplo não presta aconselhamento jurídico e as áreas de prática e credenciais devem ser confirmadas pelo escritório real.",
     "contactTitle": "Como podemos orientar a sua questão?",
-    "contactCopy": "Partilhe apenas informação inicial. Não inclua dados sensíveis neste formulário demonstrativo."
+    "contactCopy": "Partilhe apenas informação inicial. Não inclua dados sensíveis neste formulário demonstrativo.",
+    "legalAreas": [
+      {
+        "id": "empresarial",
+        "name": "Direito empresarial",
+        "summary": "Apoio a decisões e relações jurídicas de organizações.",
+        "topics": ["Sociedades e governação", "Contratos comerciais", "Questões de funcionamento empresarial"]
+      },
+      {
+        "id": "civil",
+        "name": "Direito civil",
+        "summary": "Análise de situações entre pessoas e entidades privadas.",
+        "topics": ["Obrigações e contratos", "Responsabilidade civil", "Orientação sobre procedimentos"]
+      },
+      {
+        "id": "trabalho",
+        "name": "Direito do trabalho",
+        "summary": "Informação sobre relações laborais e documentação associada.",
+        "topics": ["Relações de trabalho", "Políticas internas", "Questões laborais"]
+      },
+      {
+        "id": "imobiliario",
+        "name": "Direito imobiliário",
+        "summary": "Acompanhamento jurídico relacionado com imóveis e documentação.",
+        "topics": ["Análise documental", "Contratos de uso ou transmissão", "Diligências a confirmar"]
+      }
+    ],
+    "legalQuestions": [
+      {"question": "Este formulário cria uma relação advogado-cliente?", "answer": "Não. É apenas uma demonstração e não estabelece uma relação profissional nem qualquer mandato."},
+      {"question": "Devo enviar documentos ou dados confidenciais?", "answer": "Não. Não envie documentos, dados sensíveis, prazos processuais ou informação confidencial através desta demonstração."},
+      {"question": "O conteúdo deste site é aconselhamento jurídico?", "answer": "Não. O conteúdo é informativo e não substitui aconselhamento prestado por um profissional habilitado após análise do caso."}
+    ],
+    "legalNote": "Áreas de prática, credenciais e serviços devem ser confirmados pelo escritório. Não inclua informação confidencial neste pedido demonstrativo."
   },
   "transportes-logistica": {
     "brand": "ROTA AZUL",
@@ -403,7 +792,20 @@
     "storyTitle": "Cada percurso começa com um plano claro.",
     "storyCopy": "A Rota Azul trabalha com uma abordagem orientada à organização e à comunicação ao longo da operação. Cobertura, prazos, capacidade e condições devem ser confirmados antes de qualquer contratação.",
     "contactTitle": "Precisa de planear uma operação?",
-    "contactCopy": "Indique origem, destino, tipo de carga e período pretendido para uma avaliação inicial."
+    "contactCopy": "Indique origem, destino, tipo de carga e período pretendido para uma avaliação inicial.",
+    "transportServices": [
+      {"id": "carga", "name": "Transporte de carga", "text": "Organização de recolha, percurso e entrega de mercadorias."},
+      {"id": "distribuicao", "name": "Distribuição", "text": "Coordenação de entregas e pontos de distribuição."},
+      {"id": "operacao", "name": "Apoio logístico", "text": "Planeamento de recursos, etapas e comunicação operacional."}
+    ],
+    "transportLocations": ["Luanda", "Benguela", "Lobito", "Huambo", "Namibe", "Outra localidade"],
+    "cargoTypes": ["Mercadoria geral", "Material de construção", "Equipamento", "Produtos embalados", "Outro tipo de carga"],
+    "transportProcess": [
+      {"title": "Detalhar a carga", "text": "Indique tipo, dimensão aproximada e requisitos de manuseamento."},
+      {"title": "Definir o percurso", "text": "Partilhe origem, destino e período pretendido."},
+      {"title": "Confirmar a operação", "text": "Capacidade, cobertura, prazo e condições são avaliados pela equipa."}
+    ],
+    "transportNote": "Rotas, cobertura, capacidade, prazos e preços dependem de confirmação directa. Este formulário não calcula uma cotação real."
   },
   "agencia-turismo": {
     "brand": "KIMBO VIAGENS",
@@ -432,7 +834,16 @@
     "storyTitle": "Descobrir também é saber parar.",
     "storyCopy": "A Kimbo Viagens valoriza itinerários que deixam espaço para a curiosidade e para encontros inesperados. Destinos, preços, disponibilidade e condições devem ser confirmados antes da reserva.",
     "contactTitle": "Que lugar gostaria de conhecer?",
-    "contactCopy": "Partilhe uma ideia de destino, datas aproximadas e o tipo de experiência que procura."
+    "contactCopy": "Partilhe uma ideia de destino, datas aproximadas e o tipo de experiência que procura.",
+    "tourStyles": ["Todos", "Natureza", "Cultura", "Costa"],
+    "tourDestinations": [
+      {"id": "luanda", "name": "Luanda", "style": "Cultura", "duration": "Ideia urbana", "summary": "Uma porta de entrada para conhecer diferentes ritmos, sabores e espaços da capital.", "highlight": "Cidade e cultura", "symbol": "01"},
+      {"id": "kalandula", "name": "Quedas de Kalandula", "style": "Natureza", "duration": "Escapada de natureza", "summary": "Uma sugestão de viagem para quem procura paisagem, água e tempo ao ar livre.", "highlight": "Paisagem natural", "symbol": "02"},
+      {"id": "benguela", "name": "Benguela", "style": "Costa", "duration": "Pausa junto ao mar", "summary": "Uma proposta costeira para combinar descanso, passeios e descoberta local.", "highlight": "Costa e descanso", "symbol": "03"},
+      {"id": "namibe", "name": "Namibe", "style": "Natureza", "duration": "Rota de descoberta", "summary": "Uma ideia de roteiro para explorar paisagens e comunidades da região.", "highlight": "Paisagem e descoberta", "symbol": "04"},
+      {"id": "lubango", "name": "Lubango", "style": "Cultura", "duration": "Viagem de vários dias", "summary": "Uma base para conhecer a região e planear visitas ao ritmo da viagem.", "highlight": "Região e cultura", "symbol": "05"}
+    ],
+    "tourismNote": "Destinos e ideias não representam pacotes disponíveis. Transporte, alojamento, documentação, segurança, preço e datas devem ser confirmados antes de viajar."
   },
   "eventos": {
     "brand": "MARGEM EVENTOS",
@@ -461,7 +872,21 @@
     "storyTitle": "Boa produção deixa espaço para aproveitar.",
     "storyCopy": "A Margem Eventos começa por compreender o propósito do encontro e organiza os detalhes com a equipa do cliente. Portfólio, capacidade e serviços devem ser confirmados pela empresa responsável.",
     "contactTitle": "Vamos começar a desenhar o seu evento?",
-    "contactCopy": "Conte-nos a ocasião, o número estimado de pessoas e o que gostaria de criar."
+    "contactCopy": "Conte-nos a ocasião, o número estimado de pessoas e o que gostaria de criar.",
+    "eventKinds": [
+      {"id": "lancamento", "name": "Lançamento de marca", "format": "Marca e produto", "description": "Uma apresentação com uma história clara, um ritmo bem planeado e espaço para conversar."},
+      {"id": "corporativo", "name": "Encontro corporativo", "format": "Equipas e parceiros", "description": "Uma experiência pensada para aproximar pessoas e apoiar os objectivos do encontro."},
+      {"id": "celebracao", "name": "Celebração especial", "format": "Momento pessoal", "description": "Um ambiente preparado à medida da ocasião e de quem a vai viver."},
+      {"id": "cultura", "name": "Evento cultural", "format": "Comunidade e criação", "description": "Produção coordenada para partilhar ideias, expressão e participação."}
+    ],
+    "eventPlanningSteps": [
+      {"title": "Briefing", "text": "Alinhar propósito, participantes, local e necessidades."},
+      {"title": "Desenho", "text": "Organizar conceito, fornecedores, horários e experiência."},
+      {"title": "Produção", "text": "Coordenar montagem, equipa e execução no dia."},
+      {"title": "Fecho", "text": "Rever a experiência e reunir aprendizagens para a próxima."}
+    ],
+    "eventServices": ["Conceito e planeamento", "Produção no local", "Coordenação de fornecedores", "Comunicação e materiais"],
+    "eventNote": "Tipos de evento, serviços, equipa e disponibilidade são exemplos. A produção e os custos dependem de avaliação e confirmação."
   },
   "ong": {
     "brand": "RAIZ COMUNITÁRIA",
@@ -490,7 +915,39 @@
     "storyTitle": "Nenhuma comunidade se desenvolve sozinha.",
     "storyCopy": "A Raiz Comunitária acredita em parcerias transparentes e em iniciativas definidas com quem vive os desafios. Resultados, parceiros, beneficiários e oportunidades de apoio devem ser confirmados pela organização real.",
     "contactTitle": "Quer colaborar com uma iniciativa?",
-    "contactCopy": "Diga-nos que tipo de participação tem em mente e a equipa explica os próximos passos."
+    "contactCopy": "Diga-nos que tipo de participação tem em mente e a equipa explica os próximos passos.",
+    "ngoFocusAreas": [
+      {
+        "id": "educacao",
+        "category": "Educação",
+        "title": "Aprendizagem em comunidade",
+        "summary": "Actividades e espaços de aprendizagem desenhados em colaboração com pessoas e organizações locais.",
+        "participation": ["Apoio a actividades", "Partilha de competências", "Parceria institucional"]
+      },
+      {
+        "id": "juventude",
+        "category": "Juventude",
+        "title": "Oportunidades para jovens",
+        "summary": "Iniciativas exemplificativas de participação, formação e desenvolvimento de competências.",
+        "participation": ["Mentoria", "Oficinas de competências", "Colaboração comunitária"]
+      },
+      {
+        "id": "meios-vida",
+        "category": "Meios de vida",
+        "title": "Iniciativas de autonomia",
+        "summary": "Apoio a ideias e actividades que podem contribuir para oportunidades económicas locais.",
+        "participation": ["Partilha de experiência", "Ligação a parceiros", "Apoio a iniciativas"]
+      },
+      {
+        "id": "comunidade",
+        "category": "Comunidade",
+        "title": "Acção definida em conjunto",
+        "summary": "Processos de escuta e colaboração para identificar prioridades e próximos passos.",
+        "participation": ["Voluntariado", "Escuta comunitária", "Parceria local"]
+      }
+    ],
+    "ngoParticipationTypes": ["Voluntariado", "Parceria", "Partilha de competências", "Pedido de informação"],
+    "ngoNote": "Programas, parceiros, resultados, beneficiários e necessidades são ilustrativos. Não são aceites donativos nem inscrições nesta demonstração."
   },
   "agricultura": {
     "brand": "TERRA NOBRE",
@@ -519,7 +976,23 @@
     "storyTitle": "Valorizar a terra é valorizar quem dela vive.",
     "storyCopy": "A Terra Nobre é um conceito de empresa agrícola que procura equilibrar produção, cuidado e relações comerciais transparentes. Culturas, certificações e capacidade de fornecimento devem ser confirmadas pela empresa real.",
     "contactTitle": "Procura um parceiro de produção?",
-    "contactCopy": "Indique os produtos, quantidades e períodos de que precisa para iniciarmos uma conversa."
+    "contactCopy": "Indique os produtos, quantidades e períodos de que precisa para iniciarmos uma conversa.",
+    "agriCategories": ["Todos", "Grãos", "Raízes e tubérculos", "Hortícolas", "Fruta"],
+    "agriCrops": [
+      {"id": "milho", "name": "Milho", "category": "Grãos", "description": "Exemplo de produto para planeamento de fornecimento e distribuição.", "unit": "Sacos ou kg", "symbol": "M"},
+      {"id": "feijao", "name": "Feijão", "category": "Grãos", "description": "Converse sobre formato, volume e requisitos de acondicionamento.", "unit": "Sacos ou kg", "symbol": "F"},
+      {"id": "mandioca", "name": "Mandioca", "category": "Raízes e tubérculos", "description": "Uma linha de produto demonstrativa para pedidos por volume.", "unit": "Kg ou tonelada", "symbol": "M"},
+      {"id": "batata-doce", "name": "Batata-doce", "category": "Raízes e tubérculos", "description": "Planeie a procura e confirme disponibilidade antes de qualquer acordo.", "unit": "Kg ou tonelada", "symbol": "B"},
+      {"id": "horticolas", "name": "Hortícolas", "category": "Hortícolas", "description": "Categoria variável, sujeita a época, colheita e confirmação.", "unit": "Caixas ou kg", "symbol": "H"},
+      {"id": "banana", "name": "Banana", "category": "Fruta", "description": "Produto exemplificativo; variedade e condições devem ser confirmadas.", "unit": "Caixas ou kg", "symbol": "B"}
+    ],
+    "agriStages": [
+      {"title": "Preparar", "text": "Planear a área, os recursos e as necessidades de cultivo."},
+      {"title": "Cultivar", "text": "Acompanhar o desenvolvimento e adaptar o trabalho às condições locais."},
+      {"title": "Colher", "text": "Organizar a colheita, a triagem e a preparação do produto."},
+      {"title": "Distribuir", "text": "Confirmar volumes, acondicionamento, destino e calendário."}
+    ],
+    "agriNote": "Culturas, colheitas, quantidades, preços, certificações e capacidade de entrega são exemplos e devem ser confirmados pela operação agrícola."
   },
   "startup-tecnologica": {
     "brand": "KUBA TECH",
@@ -548,7 +1021,48 @@
     "storyTitle": "Tecnologia útil começa por compreender as pessoas.",
     "storyCopy": "A Kuba Tech é um conceito de produto digital em evolução. Funcionalidades, integrações, segurança e disponibilidade devem ser verificadas antes de qualquer utilização comercial.",
     "contactTitle": "Quer ver como funciona?",
-    "contactCopy": "Partilhe o desafio da sua equipa para receber informações sobre uma demonstração."
+    "contactCopy": "Partilhe o desafio da sua equipa para receber informações sobre uma demonstração.",
+    "productDemoAreas": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "title": "O trabalho, num só lugar.",
+        "summary": "Uma vista de demonstração para acompanhar prioridades, equipa e próximos passos.",
+        "cards": [
+          {"label": "Projectos de exemplo", "value": "04", "note": "Dados fictícios"},
+          {"label": "Tarefas em demonstração", "value": "12", "note": "Sem sincronização"}
+        ],
+        "tasks": ["Preparar próxima reunião", "Rever prioridades da semana", "Partilhar actualização com a equipa"]
+      },
+      {
+        "id": "projectos",
+        "label": "Projectos",
+        "title": "Dar contexto a cada iniciativa.",
+        "summary": "Organize objectivos, tarefas e decisões para que a equipa saiba o que acontece a seguir.",
+        "cards": [
+          {"label": "Em preparação", "value": "02", "note": "Exemplo"},
+          {"label": "Em curso", "value": "02", "note": "Exemplo"}
+        ],
+        "tasks": ["Plano de lançamento · A preparar", "Actualização de produto · Em curso", "Revisão de processos · Em análise"]
+      },
+      {
+        "id": "equipa",
+        "label": "Equipa",
+        "title": "Colaboração sem perder o fio.",
+        "summary": "Reúna informação de trabalho, responsáveis e actualizações num espaço partilhado.",
+        "cards": [
+          {"label": "Papéis de exemplo", "value": "03", "note": "Demonstração"},
+          {"label": "Actualizações", "value": "08", "note": "Fictícias"}
+        ],
+        "tasks": ["Direcção e decisões", "Produto e operações", "Acompanhamento semanal"]
+      }
+    ],
+    "startupRoadmap": [
+      {"title": "Perceber", "text": "Mapear necessidades e processos da equipa."},
+      {"title": "Configurar", "text": "Escolher módulos e definir permissões."},
+      {"title": "Acompanhar", "text": "Rever utilização e melhorar o fluxo de trabalho."}
+    ],
+    "startupNote": "Interface e dados de demonstração; não representam clientes ou métricas reais. Funcionalidades, integrações, segurança e preços devem ser confirmados pelo fornecedor."
   },
   "curriculo-digital": {
     "brand": "MATEUS SEBASTIÃO",
@@ -557,7 +1071,7 @@
     "layout": "resume",
     "accent": "#5975AD",
     "image": "/images/templates/resume.jpg",
-    "imageAlt": "Designer a rever um projecto de interface no portátil",
+    "imageAlt": "Retrato demonstrativo de um profissional num espaço de trabalho luminoso",
     "eyebrow": "DESIGN DE PRODUTO · UX · INTERFACES",
     "headline": "Desenho produtos digitais claros e úteis.",
     "lead": "Sou product designer. Transformo necessidades de pessoas e equipas em experiências digitais simples de compreender e utilizar.",
@@ -577,6 +1091,16 @@
     "storyTitle": "Design é fazer boas perguntas antes de desenhar respostas.",
     "storyCopy": "Gosto de trabalhar perto de produto, tecnologia e negócio para encontrar soluções equilibradas. Este perfil é demonstrativo; formação, empresas e projectos devem ser substituídos por dados reais e autorizados.",
     "contactTitle": "Tem um projecto que precisa de clareza?",
-    "contactCopy": "Conte-me o contexto, os desafios e o tipo de colaboração que procura."
+    "contactCopy": "Conte-me o contexto, os desafios e o tipo de colaboração que procura.",
+    "resumeTimeline": [
+      {"id": "experiencia-01", "category": "Experiência", "periodo": "20XX — actual", "title": "Consultor de projectos digitais", "place": "Organização demonstrativa", "description": "Apoio à organização de requisitos, prioridades e trabalho entre equipas."},
+      {"id": "formacao-01", "category": "Formação", "periodo": "20XX — 20XX", "title": "Gestão e sistemas de informação", "place": "Instituição a confirmar", "description": "Percurso de formação exemplificativo; substituir por qualificação verificada."},
+      {"id": "projecto-01", "category": "Projectos", "periodo": "20XX", "title": "Melhoria de processos internos", "place": "Projecto demonstrativo", "description": "Mapeamento de um fluxo de trabalho e proposta de próximos passos."},
+      {"id": "experiencia-02", "category": "Experiência", "periodo": "20XX — 20XX", "title": "Coordenação de operações", "place": "Organização demonstrativa", "description": "Planeamento de actividades, comunicação e acompanhamento de tarefas."},
+      {"id": "projecto-02", "category": "Projectos", "periodo": "20XX", "title": "Protótipo de serviço digital", "place": "Projecto demonstrativo", "description": "Exploração de uma interface e validação inicial de necessidades."}
+    ],
+    "resumeCategories": ["Tudo", "Experiência", "Formação", "Projectos"],
+    "resumeSkills": ["Gestão de projectos", "Análise de processos", "Comunicação", "Documentação", "Planeamento", "Colaboração digital"],
+    "resumeNote": "Nome, experiência, formação, competências, datas, contactos e disponibilidade são placeholders. Substitua-os por informação verificada da pessoa real."
   }
 }
