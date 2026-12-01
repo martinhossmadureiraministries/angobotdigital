@@ -1,4 +1,4 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Brand from './Brand'
 import { WHATSAPP_DISPLAY, whatsappHref } from '../lib/contact'
@@ -10,7 +10,7 @@ export default function SiteFooter() {
         <div className="site-footer__top">
           <div className="site-footer__brand-block">
             <Brand light />
-            <p>Estratégia, design e tecnologia para dar forma ao próximo passo do seu negócio.</p>
+            <p>Automação, transformação digital e desenvolvimento de soluções para PMEs e empreendedores em Angola.</p>
           </div>
           <div className="site-footer__links">
             <div>
@@ -26,6 +26,19 @@ export default function SiteFooter() {
                 <MessageCircle size={15} /> WhatsApp
               </a>
               <span>{WHATSAPP_DISPLAY}</span>
+            </div>
+            <div>
+              <p className="site-footer__label">Sede</p>
+              <span><MapPin size={15} /> Cuíto, Bié · Angola</span>
+            </div>
+            <div>
+              <p className="site-footer__label">Redes sociais</p>
+              <a href="https://ao.linkedin.com/in/angobot-digital-a519a03ab" target="_blank" rel="noreferrer">
+                LinkedIn <ArrowUpRight size={13} />
+              </a>
+              <a href="https://www.facebook.com/angobotdigital/" target="_blank" rel="noreferrer">
+                Facebook <ArrowUpRight size={13} />
+              </a>
             </div>
           </div>
         </div>

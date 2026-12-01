@@ -7,6 +7,7 @@ import {
   Compass,
   Globe,
   LayoutDashboard,
+  MapPin,
   MessageCircle,
   MousePointerClick,
   PenTool,
@@ -58,8 +59,8 @@ const services = [
   },
   {
     number: '06',
-    title: 'Automação de processos',
-    text: 'Fluxos inteligentes que reduzem tarefas repetitivas e libertam tempo para crescer.',
+    title: 'Automação de atendimento e processos',
+    text: 'Bots e fluxos inteligentes para responder aos clientes 24/7 e reduzir tarefas repetitivas.',
     icon: Workflow,
   },
 ]
@@ -189,9 +190,9 @@ export default function HomePage() {
           <div className="hero-section__backdrop" />
           <div className="container hero-section__inner">
             <div className="hero-copy">
-              <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />ESTÚDIO DIGITAL <i /> ANGOLA</p>
+              <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />EMPRESA ANGOLANA <i /> CUÍTO · BIÉ</p>
               <h1>O futuro digital<br /><span>começa aqui.</span></h1>
-              <p className="hero-copy__lead">Transformamos ideias em websites, aplicações e sistemas que fazem os negócios avançar.</p>
+              <p className="hero-copy__lead">Ajudamos PMEs e empreendedores locais a automatizar o atendimento e a transformar ideias em websites, aplicações e sistemas digitais.</p>
               <div className="hero-copy__actions">
                 <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre um projecto digital.')}
                   target="_blank" rel="noreferrer">
@@ -229,8 +230,8 @@ export default function HomePage() {
                 eyebrow="QUEM SOMOS"
                 title={<>O seu negócio merece<br /><span className="text-accent">um futuro sem limites.</span></>}
               />
-              <p className="about-copy__lead">A ANGOBOT DIGITAL AO é uma agência de desenvolvimento digital que une pensamento estratégico, design e tecnologia para resolver desafios reais.</p>
-              <p className="about-copy__text">Trabalhamos com empresas e empreendedores para criar experiências digitais úteis, robustas e preparadas para acompanhar cada nova etapa do negócio.</p>
+              <p className="about-copy__lead">Sediada no Cuíto, província do Bié, a ANGOBOT DIGITAL AO é uma empresa angolana focada em automação, transformação digital e desenvolvimento de aplicações e sites.</p>
+              <p className="about-copy__text">Apoiamos pequenas e médias empresas e empreendedores locais a modernizar processos, melhorar o atendimento ao cliente e fortalecer a presença online — sem complexidade técnica.</p>
               <a className="text-link" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Quero conhecer melhor a vossa abordagem.')}
                 target="_blank" rel="noreferrer">Conheça a nossa abordagem <ArrowUpRight size={16} /></a>
             </div>
@@ -377,10 +378,11 @@ export default function HomePage() {
               </a>
             </div>
             <div className="contact-card">
-              <div className="contact-card__top"><span>CONTACTO DIRECTO</span><span className="contact-card__pulse" /></div>
+              <div className="contact-card__top"><span>SEDE · CUÍTO, BIÉ, ANGOLA</span><span className="contact-card__pulse" /></div>
               <p>WhatsApp comercial</p>
               <a href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços.')}
                 target="_blank" rel="noreferrer">{WHATSAPP_DISPLAY}<ArrowUpRight size={18} /></a>
+              <div className="contact-card__location"><MapPin size={14} strokeWidth={1.8} /><span>Empresa angolana sediada no Cuíto, província do Bié.</span></div>
               <div className="contact-card__divider" />
               <div className="contact-card__availability"><i /> Disponíveis para ouvir a sua ideia</div>
               <div className="contact-card__signature">ANGOBOT <span>DIGITAL AO</span></div>
