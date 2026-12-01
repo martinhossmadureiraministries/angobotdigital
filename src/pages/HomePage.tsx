@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,9 +19,8 @@ import {
 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import TemplateCard from '../components/TemplateCard'
-import TemplateDemoModal from '../components/TemplateDemoModal'
 import TemplatePreview from '../components/TemplatePreview'
-import { templates, type WebsiteTemplate } from '../data/templates'
+import { templates } from '../data/templates'
 import { whatsappHref, WHATSAPP_DISPLAY } from '../lib/contact'
 import { Link } from 'react-router-dom'
 
@@ -92,16 +90,18 @@ const advantages = [
   },
 ]
 
+const templateById = (id: string) => templates.find((template) => template.id === id) ?? templates[0]
+
 const conceptProjects = [
   {
-    template: templates[2],
+    template: templateById('restaurante'),
     sector: 'Restauração & hospitalidade',
     title: 'Uma mesa para a marca',
     copy: 'Conceito de experiência digital para um restaurante contemporâneo.',
     deliverable: 'Experiência de marca · Web',
   },
   {
-    template: templates[6],
+    template: templateById('imobiliaria'),
     sector: 'Arquitectura & imobiliário',
     title: 'Espaço com identidade',
     copy: 'Estudo visual para apresentar projectos, espaços e novas possibilidades.',
@@ -180,8 +180,7 @@ function HeroDashboard() {
 }
 
 export default function HomePage() {
-  const [activeTemplate, setActiveTemplate] = useState<WebsiteTemplate | null>(null)
-  const featuredTemplates = [templates[0], templates[2], templates[4]]
+  const featuredTemplates = [templateById('empresa'), templateById('hotel'), templateById('escola')]
 
   return (
     <>
@@ -329,9 +328,7 @@ export default function HomePage() {
               <Link className="button button--dark-outline" to="/templates">Explorar os 20 templates <ArrowUpRight size={16} /></Link>
             </div>
             <div className="template-card-grid template-card-grid--featured">
-              {featuredTemplates.map((template) => (
-                <TemplateCard key={template.id} template={template} index={templates.indexOf(template)} onPreview={setActiveTemplate} />
-              ))}
+              {featuredTemplates.map((template) => <TemplateCard key={template.id} template={template} />)}
             </div>
             <div className="templates-feature-footer"><span>01—20 <i /> MODELOS CONCEPTUAIS</span><span>Pré-visualizações originais, criadas para esta biblioteca.</span></div>
           </div>
@@ -376,6 +373,15 @@ export default function HomePage() {
                 target="_blank" rel="noreferrer">
                 <MessageCircle size={18} /> Iniciar conversa no WhatsApp <ArrowUpRight size={17} />
               </a>
+              <div className="contact-socials" aria-label="Redes sociais da ANGOBOT DIGITAL AO">
+                <span className="contact-socials__label">ACOMPANHE A ANGOBOT</span>
+                <a className="contact-socials__link" href="https://ao.linkedin.com/in/angobot-digital-a519a03ab" target="_blank" rel="noreferrer">
+                  <span className="contact-socials__mark" aria-hidden="true">in</span> LinkedIn <ArrowUpRight size={13} />
+                </a>
+                <a className="contact-socials__link" href="https://www.facebook.com/angobotdigital/" target="_blank" rel="noreferrer">
+                  <span className="contact-socials__mark" aria-hidden="true">f</span> Facebook <ArrowUpRight size={13} />
+                </a>
+              </div>
             </div>
             <div className="contact-card">
               <div className="contact-card__top"><span>SEDE · CUÍTO, BIÉ, ANGOLA</span><span className="contact-card__pulse" /></div>
@@ -391,7 +397,6 @@ export default function HomePage() {
           <div className="contact-section__footer"><div className="container"><span>ANGOLA <i /> ABERTO AO MUNDO</span><span>O FUTURO DIGITAL COMEÇA AQUI.</span></div></div>
         </section>
       </main>
-      {activeTemplate && <TemplateDemoModal template={activeTemplate} onClose={() => setActiveTemplate(null)} />}
     </>
   )
 }

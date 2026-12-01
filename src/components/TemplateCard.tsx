@@ -1,46 +1,36 @@
-import { ArrowUpRight, Eye } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import type { WebsiteTemplate } from '../data/templates'
 import { whatsappHref } from '../lib/contact'
 import TemplatePreview from './TemplatePreview'
 
 interface TemplateCardProps {
   template: WebsiteTemplate
-  index: number
-  onPreview: (template: WebsiteTemplate) => void
 }
 
-export default function TemplateCard({ template, index, onPreview }: TemplateCardProps) {
+export default function TemplateCard({ template }: TemplateCardProps) {
+  const detailPath = `/templates/${template.id}`
+  const requestHref = whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar o template ${template.name}.`)
+  const theme = { '--template-accent': template.accent, '--template-tint': template.tint } as CSSProperties
+
   return (
-    <article className="template-card">
-      <button
-        type="button"
-        className="template-card__preview"
-        onClick={() => onPreview(template)}
-        aria-label={`Ver demonstração do modelo ${template.name}`}
-      >
+    <article className="template-card" style={theme}>
+      <Link className="template-card-preview" to={detailPath} aria-label={`Ver demonstração: ${template.name}`}>
         <TemplatePreview template={template} />
-        <span className="template-card__number">{String(index + 1).padStart(2, '0')}</span>
-        <span className="template-card__view-hint">Explorar conceito <ArrowUpRight size={15} /></span>
-      </button>
-      <div className="template-card__body">
-        <div className="template-card__meta">
-          <span className="template-card__category">{template.category}</span>
-          <span className="template-card__code">ANG / {String(index + 1).padStart(2, '0')}</span>
+        <span className="template-card-preview-open">Ver demonstração <span aria-hidden="true">↗</span></span>
+      </Link>
+      <div className="template-card-content">
+        <div className="template-card-heading">
+          <div>
+            <span className="template-category">{template.category}</span>
+            <h2>{template.name}</h2>
+          </div>
+          <span className="template-card-mark" aria-hidden="true">{template.wordmark.slice(0, 1)}</span>
         </div>
-        <h3>{template.name}</h3>
         <p>{template.description}</p>
-        <div className="template-card__actions">
-          <button className="button button--outline button--small" type="button" onClick={() => onPreview(template)}>
-            <Eye size={15} /> Ver demonstração
-          </button>
-          <a
-            className="button button--soft button--small"
-            href={whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar a personalização do template ${template.name} (${template.category}).`)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Personalizar <ArrowUpRight size={15} />
-          </a>
+        <div className="template-card-actions">
+          <Link className="button button--outline" to={detailPath} aria-label={`Ver demonstração do modelo ${template.name}`}>Ver demonstração <span aria-hidden="true">↗</span></Link>
+          <a className="button button--primary" href={requestHref} target="_blank" rel="noreferrer" aria-label={`Solicitar o template ${template.name} pelo WhatsApp`}>Solicitar este template <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
