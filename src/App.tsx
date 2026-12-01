@@ -6,6 +6,7 @@ import SiteHeader from './components/SiteHeader'
 import WhatsAppButton from './components/WhatsAppButton'
 import { whatsappHref } from './lib/contact'
 import HomePage from './pages/HomePage'
+import TemplateDetailPage from './pages/TemplateDetailPage'
 import TemplatesPage from './pages/TemplatesPage'
 
 function RouteScrollManager() {
@@ -49,6 +50,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/templates" element={<TemplatesPage />} />
+        <Route path="/templates/:slug" element={<TemplateDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <SiteFooter />
