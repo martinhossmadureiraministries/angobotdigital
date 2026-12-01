@@ -43,18 +43,22 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  const isStandalonePreview = pathname.startsWith('/preview/')
+
   return (
     <>
       <RouteScrollManager />
-      <SiteHeader />
+      {!isStandalonePreview && <SiteHeader />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/templates" element={<TemplatesPage />} />
         <Route path="/templates/:slug" element={<TemplateDetailPage />} />
+        <Route path="/preview/:slug" element={<TemplateDetailPage standalone />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      <SiteFooter />
-      <WhatsAppButton />
+      {!isStandalonePreview && <SiteFooter />}
+      {!isStandalonePreview && <WhatsAppButton />}
     </>
   )
 }

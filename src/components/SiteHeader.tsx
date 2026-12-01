@@ -64,7 +64,7 @@ export default function SiteHeader() {
         <nav id="primary-navigation" className={`site-nav${menuOpen ? ' site-nav--open' : ''}`} aria-label="Navegação principal">
           {navigation.map((item) => {
             const activeTarget = `/${location.hash || '#inicio'}`
-            const active = location.pathname === '/templates'
+            const active = location.pathname === '/templates' || location.pathname.startsWith('/templates/')
               ? item.to === '/templates'
               : location.pathname === '/' && item.to === activeTarget
             return (
