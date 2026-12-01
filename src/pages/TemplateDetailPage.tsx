@@ -1,6 +1,8 @@
+import { useEffect } from 'react'
 import type { CSSProperties } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import TemplateScene from '../components/TemplateScene'
+import { getTemplateImage } from '../data/templateImages'
 import { templates, type TemplateAction, type TemplateContentItem, type WebsiteTemplate } from '../data/templates'
 import { whatsappHref } from '../lib/contact'
 
@@ -10,6 +12,17 @@ function templateQuoteMessage(templateName: string, subject?: string) {
 }
 
 function DemoScene({ template, className = '' }: { template: WebsiteTemplate; className?: string }) {
+  const image = getTemplateImage(template.id)
+
+  if (image) {
+    return (
+      <>
+        <img className={`demo-art-photo ${className}`} src={image} alt="" loading="lazy" />
+        <span className="demo-art-photo-shade" aria-hidden="true" />
+      </>
+    )
+  }
+
   return (
     <svg className={className} viewBox="0 0 300 270" aria-hidden="true" focusable="false">
       <TemplateScene template={template} />
@@ -138,9 +151,55 @@ function DemoSections({ template }: { template: WebsiteTemplate }) {
   )
 }
 
-export default function TemplateDetailPage() {
+function StandalonePreviewExplorer({ template }: { template: WebsiteTemplate }) {
+  const currentIndex = templates.findIndex((item) => item.id === template.id)
+  const previousTemplate = templates[(currentIndex + templates.length - 1) % templates.length]
+  const nextTemplate = templates[(currentIndex + 1) % templates.length]
+
+  return (
+    <section className="standalone-preview-explorer" aria-labelledby="standalone-preview-title">
+      <div className="standalone-preview-explorer__inner">
+        <div className="standalone-preview-explorer__copy">
+          <span>PRÉ-VISUALIZAÇÃO DE MODELO</span>
+          <h2 id="standalone-preview-title">Continue a explorar ideias.</h2>
+          <p>Esta demonstração é conceptual. A marca, os conteúdos, os contactos e as funcionalidades devem ser adaptados ao projecto real.</p>
+        </div>
+        <nav className="standalone-preview-explorer__nav" aria-label="Explorar outros modelos de website">
+          <Link className="standalone-preview-explorer__step" to={`/preview/${previousTemplate.id}`}>
+            <span aria-hidden="true">←</span><span><small>ANTERIOR</small><b>{previousTemplate.name}</b></span>
+          </Link>
+          <Link className="standalone-preview-explorer__all" to="/templates">Ver os 20 modelos</Link>
+          <Link className="standalone-preview-explorer__step standalone-preview-explorer__step--next" to={`/preview/${nextTemplate.id}`}>
+            <span><small>SEGUINTE</small><b>{nextTemplate.name}</b></span><span aria-hidden="true">→</span>
+          </Link>
+        </nav>
+      </div>
+    </section>
+  )
+}
+
+export default function TemplateDetailPage({ standalone = false }: { standalone?: boolean }) {
   const { slug } = useParams<{ slug: string }>()
   const template = templates.find((item) => item.id === slug)
+
+  useEffect(() => {
+    if (!template) return
+
+    const previousTitle = document.title
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    const previousDescription = description?.content
+    document.title = standalone ? `${template.wordmark} — ${template.category}` : `${template.name} | Modelos Angobot`
+    if (description) {
+      description.content = standalone
+        ? `Pré-visualização conceptual do modelo de website ${template.name}, para ${template.category.toLowerCase()}.`
+        : `Explore a demonstração conceptual do modelo ${template.name} da Angobot Digital AO.`
+    }
+
+    return () => {
+      document.title = previousTitle
+      if (description && previousDescription !== undefined) description.content = previousDescription
+    }
+  }, [standalone, template?.id])
 
   if (!template) return <Navigate to="/templates" replace />
 
@@ -148,12 +207,17 @@ export default function TemplateDetailPage() {
   const theme = { '--template-accent': template.accent, '--template-tint': template.tint } as CSSProperties
 
   return (
-    <main className="template-demo-page" style={theme}>
-      <div className="template-demo-toolbar">
-        <Link className="template-demo-back" to="/templates"><span aria-hidden="true">←</span> Voltar à biblioteca</Link>
-        <span className="template-demo-badge"><i /> Demonstração conceptual</span>
-        <a className="template-demo-request" href={requestHref} target="_blank" rel="noreferrer">Solicitar website com este modelo <span aria-hidden="true">↗</span></a>
-      </div>
+    <main className={`template-demo-page${standalone ? ' template-demo-page--standalone' : ''}`} style={theme}>
+      {!standalone && (
+        <div className="template-demo-toolbar">
+          <Link className="template-demo-back" to="/templates"><span aria-hidden="true">←</span> Voltar à biblioteca</Link>
+          <span className="template-demo-badge"><i /> Demonstração conceptual</span>
+          <div className="template-demo-toolbar-actions">
+            <a className="template-demo-open" href={`/preview/${template.id}`} target="_blank" rel="noreferrer">Abrir site completo <span aria-hidden="true">↗</span></a>
+            <a className="template-demo-request" href={requestHref} target="_blank" rel="noreferrer">Solicitar website com este modelo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      )}
 
       <div className={`template-demo-site demo-layout--${template.layout}`}>
         <DemoSiteHeader template={template} />
@@ -172,7 +236,9 @@ export default function TemplateDetailPage() {
           <a href="#demo-inicio" className="demo-site-top">Voltar ao topo ↑</a>
         </footer>
       </div>
-      <div className="template-demo-disclaimer"><span>CONTEÚDO DEMONSTRATIVO</span><span>Marca, textos e elementos visuais são conceptuais; não representam um negócio real.</span></div>
+      {standalone
+        ? <StandalonePreviewExplorer template={template} />
+        : <div className="template-demo-disclaimer"><span>CONTEÚDO DEMONSTRATIVO</span><span>Marca, textos e elementos visuais são conceptuais; não representam um negócio real.</span></div>}
     </main>
   )
 }

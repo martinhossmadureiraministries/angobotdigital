@@ -10,14 +10,21 @@ interface TemplateCardProps {
 
 export default function TemplateCard({ template }: TemplateCardProps) {
   const detailPath = `/templates/${template.id}`
+  const fullPreviewPath = `/preview/${template.id}`
   const requestHref = whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo ${template.name}.`)
   const theme = { '--template-accent': template.accent, '--template-tint': template.tint } as CSSProperties
 
   return (
     <article className="template-card" style={theme}>
-      <Link className="template-card-preview" to={detailPath} aria-label={`Ver demonstração: ${template.name}`}>
+      <Link
+        className="template-card-preview"
+        to={fullPreviewPath}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Abrir o site demonstrativo ${template.name} numa nova aba, sem a navegação da Angobot`}
+      >
         <TemplatePreview template={template} />
-        <span className="template-card-preview-open">Ver demonstração <span aria-hidden="true">↗</span></span>
+        <span className="template-card-preview-open">Abrir site completo <span aria-hidden="true">↗</span></span>
       </Link>
       <div className="template-card-content">
         <div className="template-card-heading">
