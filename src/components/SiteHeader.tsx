@@ -10,7 +10,9 @@ const navigation = [
   { label: 'Sobre nós', to: '/#sobre' },
   { label: 'Serviços', to: '/#servicos' },
   { label: 'Portfólio', to: '/#projectos' },
-  { label: 'Templates', to: '/templates' },
+  { label: 'Modelos', to: '/templates' },
+  { label: 'Processo', to: '/#processo' },
+  { label: 'Planos', to: '/#planos' },
   { label: 'Contactos', to: '/#contactos' },
 ]
 
@@ -82,12 +84,12 @@ export default function SiteHeader() {
             to="/#contactos"
             onClick={(event) => handleNavigationClick(event, '/#contactos')}
           >
-            Vamos conversar <ArrowUpRight size={16} />
+            Solicitar orçamento <ArrowUpRight size={16} />
           </Link>
         </nav>
-        <a className="header-cta" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre um projecto digital.')}
+        <a className="header-cta" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para um website.')}
           target="_blank" rel="noreferrer">
-          <span>Fale connosco</span><ArrowUpRight size={16} strokeWidth={1.8} />
+          <span>Solicitar orçamento</span><ArrowUpRight size={16} strokeWidth={1.8} />
         </a>
       </div>
     </header>

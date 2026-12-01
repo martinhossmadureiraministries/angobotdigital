@@ -10,7 +10,7 @@ interface TemplateCardProps {
 
 export default function TemplateCard({ template }: TemplateCardProps) {
   const detailPath = `/templates/${template.id}`
-  const requestHref = whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar o template ${template.name}.`)
+  const requestHref = whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo ${template.name}.`)
   const theme = { '--template-accent': template.accent, '--template-tint': template.tint } as CSSProperties
 
   return (
@@ -30,7 +30,7 @@ export default function TemplateCard({ template }: TemplateCardProps) {
         <p>{template.description}</p>
         <div className="template-card-actions">
           <Link className="button button--outline" to={detailPath} aria-label={`Ver demonstração do modelo ${template.name}`}>Ver demonstração <span aria-hidden="true">↗</span></Link>
-          <a className="button button--primary" href={requestHref} target="_blank" rel="noreferrer" aria-label={`Solicitar o template ${template.name} pelo WhatsApp`}>Solicitar este template <span aria-hidden="true">→</span></a>
+          <a className="button button--primary" href={requestHref} target="_blank" rel="noreferrer" aria-label={`Solicitar orçamento para um website com o modelo ${template.name} pelo WhatsApp`}>Solicitar website com este modelo <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>

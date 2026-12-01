@@ -4,6 +4,11 @@ import TemplateScene from '../components/TemplateScene'
 import { templates, type TemplateAction, type TemplateContentItem, type WebsiteTemplate } from '../data/templates'
 import { whatsappHref } from '../lib/contact'
 
+function templateQuoteMessage(templateName: string, subject?: string) {
+  const context = subject ? ` Estou especialmente interessado em: ${subject}.` : ''
+  return `Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo ${templateName}.${context}`
+}
+
 function DemoScene({ template, className = '' }: { template: WebsiteTemplate; className?: string }) {
   return (
     <svg className={className} viewBox="0 0 300 270" aria-hidden="true" focusable="false">
@@ -66,7 +71,7 @@ function DemoAction({ action, template, variant = 'primary' }: { action: Templat
     return <a className={className} href={`#${action.target ?? 'contacto'}`}>{action.label}<span aria-hidden="true">↗</span></a>
   }
 
-  const message = action.message ?? `Olá, ANGOBOT DIGITAL AO! Gostaria de saber mais sobre o template ${template.name}.`
+  const message = action.message ?? templateQuoteMessage(template.name)
   return <a className={className} href={whatsappHref(message)} target="_blank" rel="noreferrer">{action.label}<span aria-hidden="true">↗</span></a>
 }
 
@@ -103,7 +108,7 @@ function DemoHero({ template }: { template: WebsiteTemplate }) {
 }
 
 function ContentCard({ item, index, template }: { item: TemplateContentItem; index: number; template: WebsiteTemplate }) {
-  const message = item.actionMessage ?? `Olá, ANGOBOT DIGITAL AO! Gostaria de saber mais sobre o template ${template.name}.`
+  const message = item.actionMessage ?? templateQuoteMessage(template.name, item.title)
 
   return (
     <article className="demo-content-card">
@@ -139,7 +144,7 @@ export default function TemplateDetailPage() {
 
   if (!template) return <Navigate to="/templates" replace />
 
-  const requestHref = whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar o template ${template.name}.`)
+  const requestHref = whatsappHref(templateQuoteMessage(template.name))
   const theme = { '--template-accent': template.accent, '--template-tint': template.tint } as CSSProperties
 
   return (
@@ -147,7 +152,7 @@ export default function TemplateDetailPage() {
       <div className="template-demo-toolbar">
         <Link className="template-demo-back" to="/templates"><span aria-hidden="true">←</span> Voltar à biblioteca</Link>
         <span className="template-demo-badge"><i /> Demonstração conceptual</span>
-        <a className="template-demo-request" href={requestHref} target="_blank" rel="noreferrer">Solicitar este template <span aria-hidden="true">↗</span></a>
+        <a className="template-demo-request" href={requestHref} target="_blank" rel="noreferrer">Solicitar website com este modelo <span aria-hidden="true">↗</span></a>
       </div>
 
       <div className={`template-demo-site demo-layout--${template.layout}`}>
@@ -158,8 +163,8 @@ export default function TemplateDetailPage() {
         </div>
         <DemoSections template={template} />
         <section className="demo-site-cta" id="contacto">
-          <div><span className="demo-content-eyebrow">O PRÓXIMO PASSO</span><h2>Vamos dar forma à sua ideia.</h2><p>Este é um conceito visual. Podemos adaptar os conteúdos e a identidade à sua marca.</p></div>
-          <a className="button button--primary" href={requestHref} target="_blank" rel="noreferrer">Solicitar este template <span aria-hidden="true">↗</span></a>
+          <div><span className="demo-content-eyebrow">O PRÓXIMO PASSO</span><h2>Vamos dar forma à sua ideia.</h2><p>Esta é uma demonstração. A Angobot pode personalizar o modelo para a identidade do seu negócio.</p></div>
+          <a className="button button--primary" href={requestHref} target="_blank" rel="noreferrer">Solicitar website com este modelo <span aria-hidden="true">↗</span></a>
         </section>
         <footer className="demo-site-footer">
           <a className="demo-site-brand" href="#demo-inicio"><span className="demo-site-brand-mark" aria-hidden="true">{template.wordmark.slice(0, 1)}</span><span>{template.wordmark}<small>MODELO CONCEPTUAL</small></span></a>

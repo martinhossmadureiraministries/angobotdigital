@@ -25,9 +25,9 @@ export default function TemplatesPage() {
         <div className="container templates-page-hero__inner">
           <div className="templates-page-hero__copy">
             <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />BIBLIOTECA ANGOBOT</p>
-            <h1>Explorar<br /><span>Templates.</span></h1>
-            <p>Vinte conceitos de website, cada um pensado para um sector diferente. Explore as demonstrações e escolha um ponto de partida para a sua marca.</p>
-            <a className="button button--primary" href="#biblioteca">Ver a biblioteca <ArrowRight size={16} /></a>
+            <h1>20 modelos<br /><span>de websites.</span></h1>
+            <p>Explore 20 modelos demonstrativos por sector. Escolha um ponto de partida para a Angobot personalizar, ou solicite um website totalmente desenvolvido à sua medida.</p>
+            <a className="button button--primary" href="#biblioteca">Ver as demonstrações <ArrowRight size={16} /></a>
           </div>
           <div className="templates-page-hero__art">
             <div className="template-orbit template-orbit--outer" />
@@ -40,25 +40,25 @@ export default function TemplatesPage() {
               <span className="template-hero-card__mark"><Sparkles size={18} /></span>
               <span className="template-hero-card__foot">FEITO PARA A SUA PRÓXIMA IDEIA</span>
             </div>
-            <span className="templates-page-hero__caption">20 CONCEITOS <i /> 20 TIPOS <i /> 1 PRÓXIMO PASSO</span>
+            <span className="templates-page-hero__caption">20 DEMONSTRAÇÕES <i /> PERSONALIZAÇÃO <i /> PROJECTOS À MEDIDA</span>
           </div>
         </div>
-        <div className="templates-page-hero__bottom"><div className="container"><span>MODELOS DE WEBSITE</span><span>ANGOBOT DIGITAL AO <i /> 2026</span></div></div>
+        <div className="templates-page-hero__bottom"><div className="container"><span>DEMONSTRAÇÕES DE WEBSITES</span><span>ANGOBOT DIGITAL AO <i /> 20 MODELOS</span></div></div>
       </section>
 
       <section className="section template-library" id="biblioteca">
         <div className="container">
           <div className="template-library__heading">
             <SectionHeading
-              eyebrow="ENCONTRE O SEU PONTO DE PARTIDA"
-              title={<>Uma biblioteca.<br /><span className="text-accent">Muitas direcções.</span></>}
-              description="Cada modelo tem identidade visual, conteúdo e navegação próprios. Os exemplos são demonstrativos e podem ser adaptados à sua marca."
+              eyebrow="ESCOLHA UM PONTO DE PARTIDA"
+              title={<>Encontre o modelo<br /><span className="text-accent">certo para o seu negócio.</span></>}
+              description="Cada demonstração tem identidade visual, conteúdo e navegação próprios. A Angobot pode personalizar o website para a sua marca ou desenvolver outro projecto de raiz."
             />
-            <div className="template-library__count"><span>{String(filteredTemplates.length).padStart(2, '0')}</span><small>modelos<br />disponíveis</small></div>
+            <div className="template-library__count"><span>{String(filteredTemplates.length).padStart(2, '0')}</span><small>demonstrações<br />disponíveis</small></div>
           </div>
 
           <div className="template-toolbar">
-            <div className="template-filters" role="group" aria-label="Filtrar templates por categoria">
+            <div className="template-filters" role="group" aria-label="Filtrar demonstrações por categoria">
               {templateCategories.map((category) => (
                 <button
                   key={category}
@@ -73,14 +73,14 @@ export default function TemplatesPage() {
             </div>
             <label className="template-search">
               <Search size={17} aria-hidden="true" />
-              <span className="sr-only">Pesquisar templates</span>
+              <span className="sr-only">Pesquisar modelos de website</span>
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Pesquisar modelos" />
               {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar pesquisa"><X size={15} /></button>}
             </label>
           </div>
 
           <p className="template-results" aria-live="polite">
-            {filteredTemplates.length === templates.length ? 'A mostrar os 20 modelos' : `A mostrar ${filteredTemplates.length} ${filteredTemplates.length === 1 ? 'modelo' : 'modelos'}`}
+            {filteredTemplates.length === templates.length ? 'A mostrar as 20 demonstrações' : `A mostrar ${filteredTemplates.length} ${filteredTemplates.length === 1 ? 'demonstração' : 'demonstrações'}`}
             <span>Pré-visualizações conceptuais, não websites publicados.</span>
           </p>
 
@@ -100,18 +100,20 @@ export default function TemplatesPage() {
           )}
 
           <div className="template-library__bottom-note">
-            <div><span className="template-library__spark"><Sparkles size={17} /></span><span><b>Encontrou uma boa direcção?</b><small>Vamos adaptá-la à identidade e aos objectivos do seu negócio.</small></span></div>
-            <a className="text-link" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Encontrei um conceito na biblioteca e gostaria de conversar.')} target="_blank" rel="noreferrer">
-              Falar com a equipa <ArrowRight size={16} />
+            <div><span className="template-library__spark"><Sparkles size={17} /></span><span><b>Encontrou um modelo para começar?</b><small>A Angobot pode personalizá-lo para a identidade e os objectivos do seu negócio.</small></span></div>
+            <a className="text-link" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para personalizar um dos modelos de website.')}
+              target="_blank" rel="noreferrer">
+              Solicitar orçamento <ArrowRight size={16} />
             </a>
           </div>
         </div>
       </section>
       <section className="template-end-cta">
         <div className="container template-end-cta__inner">
-          <div><span className="eyebrow"><span className="eyebrow__line" />A SUA IDEIA NÃO CABE NUM MODELO?</span><h2>Criamos algo <span>à sua medida.</span></h2></div>
-          <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Quero conversar sobre um website feito à medida.')} target="_blank" rel="noreferrer">
-            Vamos conversar <ArrowRight size={16} />
+          <div><span className="eyebrow"><span className="eyebrow__line" />DESENVOLVIMENTO PERSONALIZADO</span><h2>Tem uma ideia diferente? <span>Criamos à sua medida.</span></h2></div>
+          <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para um website totalmente desenvolvido à minha medida.')}
+            target="_blank" rel="noreferrer">
+            Solicitar orçamento <ArrowRight size={16} />
           </a>
         </div>
       </section>
