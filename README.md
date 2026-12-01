@@ -20,9 +20,10 @@ npm run preview
 
 - `src/pages/HomePage.tsx` — página inicial, serviços, conceitos, vantagens e contacto.
 - `src/pages/TemplatesPage.tsx` — biblioteca pesquisável e filtrável com 20 modelos.
-- `src/data/templates.ts` — catálogo tipado dos templates e categorias.
-- `src/components/TemplatePreview.tsx` — pré-visualizações SVG originais, sem imagens de stock.
-- `src/components/TemplateDemoModal.tsx` — demonstração conceptual e CTA de personalização.
+- `src/data/templates.ts` — catálogo tipado dos modelos e categorias.
+- `src/components/TemplatePreview.tsx` — cartões visuais da biblioteca, com fotografia por sector.
+- `public/sites/<slug>/index.html` — páginas HTML independentes para explorar cada modelo sem a moldura da Angobot.
+- `public/sites/site-data.json`, `site.css` e `site.js` — conteúdo fictício, estilos e interacções das demonstrações autónomas.
 - `src/lib/contact.ts` — número comercial e construção dos links para WhatsApp.
 
-As demonstrações são identificadas como conceitos visuais (não websites publicados). O pedido de personalização abre uma conversa real no WhatsApp comercial.
+Os cartões abrem as páginas de demonstração em novas abas. As marcas, contactos e conteúdos dos 20 sites são exemplos fictícios; os formulários não enviam dados. Os pedidos de orçamento na biblioteca continuam a abrir o WhatsApp comercial.

@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import SiteFooter from './components/SiteFooter'
 import SiteHeader from './components/SiteHeader'
 import WhatsAppButton from './components/WhatsAppButton'
+import { templates } from './data/templates'
 import { whatsappHref } from './lib/contact'
 import HomePage from './pages/HomePage'
-import TemplateDetailPage from './pages/TemplateDetailPage'
 import TemplatesPage from './pages/TemplatesPage'
 
 function RouteScrollManager() {
@@ -23,6 +23,17 @@ function RouteScrollManager() {
   }, [pathname, hash])
 
   return null
+}
+
+function StandaloneSiteRedirect() {
+  const { slug } = useParams<{ slug: string }>()
+
+  useEffect(() => {
+    const template = templates.find((item) => item.id === slug)
+    window.location.replace(template ? `/sites/${template.id}/index.html` : '/templates')
+  }, [slug])
+
+  return <main aria-live="polite">A abrir o site demonstrativo...</main>
 }
 
 function NotFoundPage() {
@@ -44,21 +55,21 @@ function NotFoundPage() {
 
 export default function App() {
   const { pathname } = useLocation()
-  const isStandalonePreview = pathname.startsWith('/preview/')
+  const isStandaloneSiteRedirect = pathname.startsWith('/preview/') || /^\/templates\/[^/]+\/?$/.test(pathname)
 
   return (
     <>
       <RouteScrollManager />
-      {!isStandalonePreview && <SiteHeader />}
+      {!isStandaloneSiteRedirect && <SiteHeader />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/templates" element={<TemplatesPage />} />
-        <Route path="/templates/:slug" element={<TemplateDetailPage />} />
-        <Route path="/preview/:slug" element={<TemplateDetailPage standalone />} />
+        <Route path="/templates/:slug" element={<StandaloneSiteRedirect />} />
+        <Route path="/preview/:slug" element={<StandaloneSiteRedirect />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      {!isStandalonePreview && <SiteFooter />}
-      {!isStandalonePreview && <WhatsAppButton />}
+      {!isStandaloneSiteRedirect && <SiteFooter />}
+      {!isStandaloneSiteRedirect && <WhatsAppButton />}
     </>
   )
 }
