@@ -290,7 +290,7 @@ export default function HomePage() {
           <div className="container">
             <div className="projects-heading-row">
               <SectionHeading
-                eyebrow="EXPLORAÇÕES DIGITAIS"
+                eyebrow="PORTFÓLIO · ESTUDOS DE CONCEITO"
                 title={<>Ideias com espaço<br />para <span className="text-accent">crescer.</span></>}
                 description="Estudos de conceito para diferentes sectores. Uma amostra da atenção ao detalhe que levamos a cada projecto."
                 light
@@ -384,7 +384,7 @@ export default function HomePage() {
                 target="_blank" rel="noreferrer">{WHATSAPP_DISPLAY}<ArrowUpRight size={18} /></a>
               <div className="contact-card__location"><MapPin size={14} strokeWidth={1.8} /><span>Empresa angolana sediada no Cuíto, província do Bié.</span></div>
               <div className="contact-card__divider" />
-              <div className="contact-card__availability"><i /> Disponíveis para ouvir a sua ideia</div>
+              <div className="contact-card__availability"><i /> Fale com a equipa pelo WhatsApp</div>
               <div className="contact-card__signature">ANGOBOT <span>DIGITAL AO</span></div>
             </div>
           </div>
