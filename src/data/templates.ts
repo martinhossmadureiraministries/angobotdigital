@@ -80,7 +80,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Uma presença digital à altura do seu próximo passo.',
     lead: 'Explique o que a sua empresa faz, apresente as soluções e transforme visitas em conversas relevantes.',
     primaryAction: anchorAction('Conhecer soluções', 'servicos'),
-    secondaryAction: whatsappAction('Falar com a empresa', 'Olá, ANGOBOT DIGITAL AO! Tenho interesse no template Empresa.'),
+    secondaryAction: whatsappAction('Falar com a empresa', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Empresa.'),
     navigation: [{ label: 'Soluções', target: 'servicos' }, { label: 'Sobre', target: 'sobre' }],
     highlights: ['Clareza na oferta', 'Confiança na marca', 'Contacto directo'],
     sections: [
@@ -102,7 +102,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Sabores que pedem para ser descobertos.',
     lead: 'Uma experiência acolhedora para apresentar a cozinha, mostrar o menu e aproximar a sua mesa dos clientes.',
     primaryAction: anchorAction('Explorar o menu', 'menu'),
-    secondaryAction: whatsappAction('Conversar com a equipa', 'Olá! Gostaria de falar com a equipa sobre o template Restaurante.'),
+    secondaryAction: whatsappAction('Conversar com a equipa', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Restaurante.'),
     navigation: [{ label: 'Menu', target: 'menu' }, { label: 'Ambiente', target: 'ambiente' }],
     highlights: ['Menu demonstrativo', 'Identidade gastronómica', 'Contacto rápido'],
     sections: [
@@ -124,7 +124,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Um lugar para desacelerar.',
     lead: 'Mostre os espaços, os tipos de estadia e os detalhes que ajudam cada hóspede a imaginar a sua visita.',
     primaryAction: anchorAction('Descobrir os espaços', 'estadias'),
-    secondaryAction: whatsappAction('Pedir informação', 'Olá! Gostaria de pedir informações sobre o template Hotel.'),
+    secondaryAction: whatsappAction('Pedir informação', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Hotel.'),
     navigation: [{ label: 'Estadias', target: 'estadias' }, { label: 'Experiência', target: 'experiencia' }],
     highlights: ['Quartos', 'Espaços comuns', 'Informação clara'],
     sections: [
@@ -146,7 +146,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Cuidado atento, perto de si.',
     lead: 'Uma presença clara e tranquila para apresentar a clínica, as especialidades e os canais de contacto.',
     primaryAction: anchorAction('Ver especialidades', 'especialidades'),
-    secondaryAction: whatsappAction('Falar com a clínica', 'Olá! Gostaria de falar sobre o template Clínica.'),
+    secondaryAction: whatsappAction('Falar com a clínica', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Clínica.'),
     navigation: [{ label: 'Especialidades', target: 'especialidades' }, { label: 'Atendimento', target: 'atendimento' }],
     highlights: ['Especialidades', 'Equipa clínica', 'Contacto directo'],
     sections: [
@@ -168,7 +168,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Aprender abre novos caminhos.',
     lead: 'Organize níveis de ensino, programas e informação para famílias num espaço digital acessível.',
     primaryAction: anchorAction('Explorar programas', 'programas'),
-    secondaryAction: whatsappAction('Pedir informações', 'Olá! Gostaria de pedir informações sobre o template Escola.'),
+    secondaryAction: whatsappAction('Pedir informações', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Escola.'),
     navigation: [{ label: 'Programas', target: 'programas' }, { label: 'Método', target: 'metodo' }],
     highlights: ['Programas', 'Método de ensino', 'Informação para famílias'],
     sections: [
@@ -190,7 +190,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Encontre espaço para o que vem a seguir.',
     lead: 'Uma montra editorial para apresentar imóveis, empreendimentos e serviços com informação organizada.',
     primaryAction: anchorAction('Explorar imóveis-modelo', 'imoveis'),
-    secondaryAction: whatsappAction('Pedir informações', 'Olá! Gostaria de saber mais sobre o template Imobiliária.'),
+    secondaryAction: whatsappAction('Pedir informações', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Imobiliária.'),
     navigation: [{ label: 'Imóveis', target: 'imoveis' }, { label: 'Serviços', target: 'servico' }],
     highlights: ['Imóveis em destaque', 'Pesquisa visual', 'Contacto com consultor'],
     sections: [
@@ -212,7 +212,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Ideias cuidadas. Trabalho com intenção.',
     lead: 'Um portfólio pessoal com espaço para contar o seu percurso e mostrar projectos seleccionados.',
     primaryAction: anchorAction('Ver projectos demonstrativos', 'trabalhos'),
-    secondaryAction: whatsappAction('Falar com o profissional', 'Olá! Gostaria de saber mais sobre o template Portfólio pessoal.'),
+    secondaryAction: whatsappAction('Falar com o profissional', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Portfólio pessoal.'),
     navigation: [{ label: 'Projectos', target: 'trabalhos' }, { label: 'Percurso', target: 'perfil' }],
     highlights: ['Projectos', 'Percurso profissional', 'Contacto'],
     sections: [
@@ -234,14 +234,14 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Peças escolhidas para o seu dia a dia.',
     lead: 'Uma montra digital para apresentar colecções, destacar produtos e orientar o cliente para um contacto directo.',
     primaryAction: anchorAction('Ver produtos demonstrativos', 'colecao'),
-    secondaryAction: whatsappAction('Pedir informações', 'Olá! Tenho interesse no template Loja online.'),
+    secondaryAction: whatsappAction('Pedir informações', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Loja online.'),
     navigation: [{ label: 'Colecção', target: 'colecao' }, { label: 'Como funciona', target: 'detalhes' }],
     highlights: ['Catálogo visual', 'Detalhes do produto', 'Pedido via WhatsApp'],
     sections: [
       { id: 'colecao', eyebrow: 'PRODUTOS DEMONSTRATIVOS', title: 'Uma colecção para explorar.', intro: 'Apresente produtos, materiais, tamanhos e informação de entrega. Os artigos abaixo são apenas exemplos.', items: [
-        { kicker: 'DESTAQUE', title: 'Peça essencial 01', description: 'Inclua fotografias reais, variantes e detalhes do produto.', actionLabel: 'Consultar produto', actionMessage: 'Olá! Gostaria de consultar a Peça essencial 01 no conceito de Loja online.' },
-        { kicker: 'NOVA COLECÇÃO', title: 'Produto em destaque', description: 'Explique os materiais, a utilização e os cuidados recomendados.', actionLabel: 'Consultar produto', actionMessage: 'Olá! Gostaria de consultar o Produto em destaque no conceito de Loja online.' },
-        { kicker: 'ESCOLHA DA CASA', title: 'Artigo seleccionado', description: 'Dê contexto à selecção e ajude o cliente a fazer uma escolha informada.', actionLabel: 'Consultar produto', actionMessage: 'Olá! Gostaria de consultar o Artigo seleccionado no conceito de Loja online.' },
+        { kicker: 'DESTAQUE', title: 'Peça essencial 01', description: 'Inclua fotografias reais, variantes e detalhes do produto.', actionLabel: 'Consultar produto', actionMessage: 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Loja online, incluindo uma apresentação da Peça essencial 01.' },
+        { kicker: 'NOVA COLECÇÃO', title: 'Produto em destaque', description: 'Explique os materiais, a utilização e os cuidados recomendados.', actionLabel: 'Consultar produto', actionMessage: 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Loja online, incluindo uma apresentação do Produto em destaque.' },
+        { kicker: 'ESCOLHA DA CASA', title: 'Artigo seleccionado', description: 'Dê contexto à selecção e ajude o cliente a fazer uma escolha informada.', actionLabel: 'Consultar produto', actionMessage: 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Loja online, incluindo uma apresentação do Artigo seleccionado.' },
       ] },
       { id: 'detalhes', eyebrow: 'COMPRA INFORMADA', title: 'Informação antes de decidir.', intro: 'Explique entregas, trocas e condições reais. Esta demonstração não inclui carrinho, pagamentos ou processamento de encomendas.', items: [
         { title: 'Detalhes claros', description: 'Apresente medidas, composição e disponibilidade confirmada.' },
@@ -256,7 +256,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Um momento para cuidar de si.',
     lead: 'Um espaço digital elegante para mostrar serviços, ambiente e a atenção que distingue o seu salão.',
     primaryAction: anchorAction('Conhecer serviços', 'servicos'),
-    secondaryAction: whatsappAction('Conversar com o salão', 'Olá! Gostaria de saber mais sobre o template Salão de beleza.'),
+    secondaryAction: whatsappAction('Conversar com o salão', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Salão de beleza.'),
     navigation: [{ label: 'Serviços', target: 'servicos' }, { label: 'O espaço', target: 'espaco' }],
     highlights: ['Serviços', 'Ambiente', 'Contacto directo'],
     sections: [
@@ -278,7 +278,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Clássicos bem executados. Estilo à sua maneira.',
     lead: 'Uma página com carácter para mostrar os serviços, a equipa e o ambiente da barbearia.',
     primaryAction: anchorAction('Ver serviços', 'servicos'),
-    secondaryAction: whatsappAction('Falar com a barbearia', 'Olá! Gostaria de conhecer o template Barbearia.'),
+    secondaryAction: whatsappAction('Falar com a barbearia', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Barbearia.'),
     navigation: [{ label: 'Serviços', target: 'servicos' }, { label: 'A barbearia', target: 'estilo' }],
     highlights: ['Cortes', 'Barba', 'Estilo próprio'],
     sections: [
@@ -300,7 +300,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Movimento que se torna hábito.',
     lead: 'Uma presença enérgica para apresentar modalidades, espaços e formas de contacto com o ginásio.',
     primaryAction: anchorAction('Explorar modalidades', 'modalidades'),
-    secondaryAction: whatsappAction('Pedir informações', 'Olá! Gostaria de conhecer o template Ginásio.'),
+    secondaryAction: whatsappAction('Pedir informações', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Ginásio.'),
     navigation: [{ label: 'Modalidades', target: 'modalidades' }, { label: 'Abordagem', target: 'abordagem' }],
     highlights: ['Modalidades', 'Espaços', 'Acompanhamento'],
     sections: [
@@ -322,7 +322,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Bases fortes. Espaços com futuro.',
     lead: 'Uma apresentação robusta para explicar competências, processos e soluções na área da construção.',
     primaryAction: anchorAction('Ver áreas de actuação', 'atuacao'),
-    secondaryAction: whatsappAction('Falar sobre um projecto', 'Olá! Gostaria de conhecer o template Construção civil.'),
+    secondaryAction: whatsappAction('Falar sobre um projecto', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Construção civil.'),
     navigation: [{ label: 'Actuação', target: 'atuacao' }, { label: 'Processo', target: 'processo' }],
     highlights: ['Áreas de actuação', 'Processo de trabalho', 'Projectos conceptuais'],
     sections: [
@@ -345,7 +345,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Orientação jurídica com clareza.',
     lead: 'Uma presença sóbria para apresentar áreas de prática, profissionais e informação de contacto.',
     primaryAction: anchorAction('Ver áreas de prática', 'areas'),
-    secondaryAction: whatsappAction('Pedir contacto', 'Olá! Gostaria de pedir informações sobre o template Escritório jurídico.'),
+    secondaryAction: whatsappAction('Pedir contacto', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Escritório jurídico.'),
     navigation: [{ label: 'Áreas', target: 'areas' }, { label: 'Abordagem', target: 'abordagem' }],
     highlights: ['Áreas de prática', 'Equipa', 'Contacto confidencial'],
     sections: [
@@ -367,7 +367,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'A sua operação, em movimento.',
     lead: 'Organize serviços de transporte e logística com percursos, etapas e contactos apresentados com clareza.',
     primaryAction: anchorAction('Conhecer soluções', 'solucoes'),
-    secondaryAction: whatsappAction('Falar com a equipa', 'Olá! Gostaria de saber mais sobre o template Transportes e logística.'),
+    secondaryAction: whatsappAction('Falar com a equipa', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Transportes e logística.'),
     navigation: [{ label: 'Soluções', target: 'solucoes' }, { label: 'Fluxo', target: 'fluxo' }],
     highlights: ['Transporte', 'Distribuição', 'Contacto operacional'],
     sections: [
@@ -390,7 +390,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Descubra novos lugares ao seu ritmo.',
     lead: 'Uma montra inspiradora para apresentar destinos e experiências com informação preparada pela sua agência.',
     primaryAction: anchorAction('Explorar destinos', 'destinos'),
-    secondaryAction: whatsappAction('Pedir informações', 'Olá! Gostaria de pedir informações sobre o template Agência de turismo.'),
+    secondaryAction: whatsappAction('Pedir informações', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Agência de turismo.'),
     navigation: [{ label: 'Destinos', target: 'destinos' }, { label: 'Experiências', target: 'experiencias' }],
     highlights: ['Destinos', 'Roteiros', 'Contacto directo'],
     sections: [
@@ -412,7 +412,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Momentos pensados para reunir pessoas.',
     lead: 'Uma página de impacto para apresentar eventos, serviços de produção e informação útil para participantes.',
     primaryAction: anchorAction('Conhecer formatos', 'formatos'),
-    secondaryAction: whatsappAction('Conversar sobre um evento', 'Olá! Gostaria de conhecer o template Eventos.'),
+    secondaryAction: whatsappAction('Conversar sobre um evento', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Eventos.'),
     navigation: [{ label: 'Formatos', target: 'formatos' }, { label: 'Organização', target: 'organizacao' }],
     highlights: ['Eventos sociais', 'Eventos empresariais', 'Produção'],
     sections: [
@@ -435,7 +435,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Uma missão que cresce com a comunidade.',
     lead: 'Apresente a causa, as iniciativas e as formas de participação sem perder clareza e transparência.',
     primaryAction: anchorAction('Conhecer iniciativas', 'iniciativas'),
-    secondaryAction: whatsappAction('Falar sobre participação', 'Olá! Gostaria de conhecer o template ONG e as possibilidades de participação.'),
+    secondaryAction: whatsappAction('Falar sobre participação', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo ONG e as possibilidades de participação.'),
     navigation: [{ label: 'Iniciativas', target: 'iniciativas' }, { label: 'Participar', target: 'participar' }],
     highlights: ['Missão', 'Iniciativas', 'Participação'],
     sections: [
@@ -457,7 +457,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Valor que nasce da terra.',
     lead: 'Uma presença natural para apresentar culturas, práticas e produtos agrícolas da sua operação.',
     primaryAction: anchorAction('Conhecer a produção', 'producao'),
-    secondaryAction: whatsappAction('Pedir informações', 'Olá! Gostaria de conhecer o template Agricultura.'),
+    secondaryAction: whatsappAction('Pedir informações', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Agricultura.'),
     navigation: [{ label: 'Produção', target: 'producao' }, { label: 'Cadeia de valor', target: 'cadeia' }],
     highlights: ['Culturas', 'Produção', 'Contacto comercial'],
     sections: [
@@ -479,7 +479,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'Tecnologia que simplifica o trabalho.',
     lead: 'Apresente o produto, explique como ajuda e mostre funcionalidades sem depender de promessas vagas.',
     primaryAction: anchorAction('Explorar o produto', 'produto'),
-    secondaryAction: whatsappAction('Falar com a equipa', 'Olá! Gostaria de conhecer o template Startup tecnológica.'),
+    secondaryAction: whatsappAction('Falar com a equipa', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Startup tecnológica.'),
     navigation: [{ label: 'Produto', target: 'produto' }, { label: 'Funcionalidades', target: 'funcionalidades' }],
     highlights: ['Proposta de valor', 'Funcionalidades', 'Contacto'],
     sections: [
@@ -501,7 +501,7 @@ export const templates: WebsiteTemplate[] = [
     headline: 'O seu percurso, apresentado com clareza.',
     lead: 'Um currículo digital fácil de percorrer, com espaço para experiência, formação e competências.',
     primaryAction: anchorAction('Ver percurso', 'percurso'),
-    secondaryAction: whatsappAction('Contactar o profissional', 'Olá! Gostaria de conhecer o template Currículo digital.'),
+    secondaryAction: whatsappAction('Contactar o profissional', 'Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para desenvolver um website com o modelo Currículo digital.'),
     navigation: [{ label: 'Percurso', target: 'percurso' }, { label: 'Competências', target: 'competencias' }],
     highlights: ['Experiência', 'Formação', 'Competências'],
     sections: [

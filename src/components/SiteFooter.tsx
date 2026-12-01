@@ -10,20 +10,23 @@ export default function SiteFooter() {
         <div className="site-footer__top">
           <div className="site-footer__brand-block">
             <Brand light />
-            <p>Automação, transformação digital e desenvolvimento de soluções para PMEs e empreendedores em Angola.</p>
+            <p>Agência angolana de criação de websites, aplicações e soluções digitais para empresas, profissionais e empreendedores.</p>
           </div>
           <div className="site-footer__links">
             <div>
               <p className="site-footer__label">Navegação</p>
               <Link to="/#sobre">Sobre nós</Link>
               <Link to="/#servicos">Serviços</Link>
-              <Link to="/#projectos">Projectos</Link>
-              <Link to="/templates">Explorar templates</Link>
+              <Link to="/#projectos">Estudos de conceito</Link>
+              <Link to="/templates">Modelos de website</Link>
+              <Link to="/#desenvolvimento-personalizado">Desenvolvimento personalizado</Link>
+              <Link to="/#processo">Processo de trabalho</Link>
+              <Link to="/#planos">Planos e orçamento</Link>
             </div>
             <div>
-              <p className="site-footer__label">Contacto directo</p>
-              <a href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de falar sobre um projecto.')} target="_blank" rel="noreferrer">
-                <MessageCircle size={15} /> WhatsApp
+              <p className="site-footer__label">WhatsApp comercial</p>
+              <a href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para a criação de um website.')} target="_blank" rel="noreferrer">
+                <MessageCircle size={15} /> Solicitar orçamento
               </a>
               <span>{WHATSAPP_DISPLAY}</span>
             </div>
