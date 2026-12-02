@@ -1,15 +1,14 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
   Code2,
+  Database,
   Globe2,
   MessageCircle,
-  MousePointerClick,
-  RefreshCw,
-  ShoppingBag,
-  UserRound,
+  Share2,
+  ShieldCheck,
   X,
+  Zap,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { WHATSAPP_DISPLAY, whatsappHref } from '../../lib/contact'
@@ -21,43 +20,43 @@ interface UniverseCommercialPanelProps {
 
 const services: Array<{ title: string; description: string; icon: LucideIcon }> = [
   {
-    title: 'Websites institucionais',
-    description: 'Apresente a sua empresa, actividade e marca.',
-    icon: Building2,
+    title: 'Websites e presença online',
+    description: 'Criação, redesign, lojas online, domínio e alojamento.',
+    icon: Globe2,
   },
   {
-    title: 'Lojas online',
-    description: 'Uma presença de comércio online pensada para o seu negócio.',
-    icon: ShoppingBag,
-  },
-  {
-    title: 'Landing pages',
-    description: 'Uma página focada numa oferta, campanha ou iniciativa.',
-    icon: MousePointerClick,
-  },
-  {
-    title: 'Profissionais e empreendedores',
-    description: 'Apresente serviços, experiência e actividade profissional.',
-    icon: UserRound,
-  },
-  {
-    title: 'Desenvolvimento personalizado',
-    description: 'Um website definido em conjunto a partir das necessidades do projecto.',
+    title: 'Aplicações digitais',
+    description: 'Aplicações à medida para necessidades específicas do negócio.',
     icon: Code2,
   },
   {
-    title: 'Redesign de websites',
-    description: 'Renovação visual e estrutural de um website existente.',
-    icon: RefreshCw,
+    title: 'Sistemas à medida',
+    description: 'Sistemas digitais com funcionalidades definidas para o seu negócio.',
+    icon: Database,
+  },
+  {
+    title: 'Automação de processos',
+    description: 'Tarefas e fluxos digitais simplificados para a sua operação.',
+    icon: Zap,
+  },
+  {
+    title: 'Automação de redes sociais',
+    description: 'Automação de rotinas nas redes sociais, ajustada aos seus objectivos.',
+    icon: Share2,
+  },
+  {
+    title: 'Suporte de TI e segurança digital',
+    description: 'Apoio técnico, instalação de software e utilização segura.',
+    icon: ShieldCheck,
   },
 ]
 
-const personalizedWebsiteHref = whatsappHref(
-  'Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre o desenvolvimento personalizado de um website para o meu negócio, sem partir necessariamente de um modelo.',
+const projectInquiryHref = whatsappHref(
+  'Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre uma solução digital para o meu negócio.',
 )
 
 const contactHref = whatsappHref(
-  'Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços de website, domínio e alojamento.',
+  'Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços digitais.',
 )
 
 export default function UniverseCommercialPanel({ onClose, onExploreModels }: UniverseCommercialPanelProps) {
@@ -65,9 +64,9 @@ export default function UniverseCommercialPanel({ onClose, onExploreModels }: Un
     <aside className="universe-commercial-panel" id="universe-commercial-panel" aria-labelledby="universe-commercial-title">
       <header className="universe-commercial-panel__header">
         <div>
-          <span className="universe-commercial-panel__eyebrow"><Globe2 size={12} /> ANGOBOT DIGITAL AO · SOLUÇÕES WEB</span>
-          <h2 id="universe-commercial-title">Criamos websites profissionais que fazem o seu negócio crescer.</h2>
-          <p>Criamos websites completos e personalizados para empresas, profissionais e empreendedores em Angola — a partir de um modelo ou desenvolvidos de raiz.</p>
+          <span className="universe-commercial-panel__eyebrow"><Globe2 size={12} /> ANGOBOT DIGITAL AO · SOLUÇÕES DIGITAIS</span>
+          <h2 id="universe-commercial-title">Tecnologia para o seu negócio avançar.</h2>
+          <p>Websites, aplicações, sistemas, automação e suporte de TI — soluções definidas a partir das necessidades do seu negócio.</p>
         </div>
         <button className="universe-commercial-panel__close" type="button" onClick={onClose} aria-label="Fechar serviços e contacto" autoFocus>
           <X size={17} />
@@ -115,8 +114,8 @@ export default function UniverseCommercialPanel({ onClose, onExploreModels }: Un
               <MessageCircle size={15} /> {WHATSAPP_DISPLAY} <ArrowUpRight size={14} />
             </a>
           </div>
-          <a className="universe-commercial-contact__custom" href={personalizedWebsiteHref} target="_blank" rel="noreferrer">
-            Pedir website personalizado <ArrowUpRight size={15} />
+          <a className="universe-commercial-contact__custom" href={projectInquiryHref} target="_blank" rel="noreferrer">
+            Falar sobre um projecto <ArrowUpRight size={15} />
           </a>
         </section>
       </div>

@@ -18,7 +18,7 @@ function UniverseRouteFallback() {
       aria-live="polite"
       style={{ display: 'grid', minHeight: '100vh', placeItems: 'center', color: '#c7e3ff', background: '#08152D' }}
     >
-      A preparar o universo…
+      A preparar o mapa interactivo…
     </main>
   )
 }

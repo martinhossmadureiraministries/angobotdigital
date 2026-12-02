@@ -26,7 +26,6 @@ import {
   Truck,
   Utensils,
   UserRound,
-  Zap,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
@@ -43,19 +42,13 @@ import {
   type UniverseWorldIconKey,
   type UniverseWorldId,
 } from './universeWorlds'
-import type { GraphicsMode } from './UniverseExperience'
-
 interface UniverseHUDProps {
   activeRegionId: UniverseRegionId
   selectedWorld: UniverseWorldId | null
-  graphicsMode: GraphicsMode
-  canTry3d: boolean
   onSelectRegion: (id: UniverseRegionId) => void
   onSelectWorld: (id: UniverseWorldId) => void
   onEnterDemo: (id: UniverseWorldId) => void
   onReturnToMap: () => void
-  onUseLightMode: () => void
-  onTry3d: () => void
 }
 
 const worldIcons: Record<UniverseWorldIconKey, LucideIcon> = {
@@ -89,14 +82,10 @@ function WorldIcon({ icon, size = 16 }: { icon: UniverseWorldIconKey; size?: num
 export default function UniverseHUD({
   activeRegionId,
   selectedWorld,
-  graphicsMode,
-  canTry3d,
   onSelectRegion,
   onSelectWorld,
   onEnterDemo,
   onReturnToMap,
-  onUseLightMode,
-  onTry3d,
 }: UniverseHUDProps) {
   const activeWorld = getUniverseWorld(selectedWorld)
   const activeRegion = universeRegions.find((region) => region.id === activeRegionId) ?? universeRegions[0]
@@ -155,17 +144,9 @@ export default function UniverseHUD({
         <div className="universe-explorer-panel__heading">
           <div>
             <span className="universe-explorer-panel__eyebrow"><Map size={12} /> CARTOGRAFIA DIGITAL</span>
-            <strong>20 mundos <i /> 5 regiões</strong>
+            <strong>20 modelos <i /> 5 sectores</strong>
           </div>
-          {graphicsMode === '3d' ? (
-            <button className="universe-light-mode" type="button" onClick={onUseLightMode}>
-              <Zap size={13} /> Leve
-            </button>
-          ) : canTry3d ? (
-            <button className="universe-light-mode" type="button" onClick={onTry3d}>
-              <Zap size={13} /> Tentar 3D
-            </button>
-          ) : null}
+          <span className="universe-map-status"><Map size={12} /> MAPA INTERACTIVO</span>
         </div>
 
         <nav ref={regionTabsRef} className="universe-region-tabs" aria-label="Regiões do universo">
@@ -209,7 +190,7 @@ export default function UniverseHUD({
         </div>
 
         <p className="universe-explorer-panel__hint">
-          Arraste o mapa. Deslize a lista para ver mais mundos.
+          Seleccione um ponto no mapa ou deslize a lista para explorar os modelos.
         </p>
       </aside>
 
@@ -267,8 +248,8 @@ export default function UniverseHUD({
               <span>20 MUNDOS</span>
             </div>
             <h1 id="universe-world-title">Um universo de possibilidades.</h1>
-            <p>{activeRegion.description} Escolha um mundo no mapa ou na lista para ver os detalhes e abrir o website real.</p>
-            <span className="universe-world-card__hint">O mapa responde ao rato, ao toque e ao deslize.</span>
+            <p>{activeRegion.description} Escolha um modelo no mapa ou na lista para ver os detalhes e abrir a demonstração.</p>
+            <span className="universe-world-card__hint">Explore pelo mapa, pelos sectores ou pela lista de modelos.</span>
           </>
         )}
       </section>

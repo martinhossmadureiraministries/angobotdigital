@@ -4,15 +4,14 @@ import {
   Check,
   Code2,
   Compass,
+  Database,
   Globe,
   MapPin,
   MessageCircle,
   MousePointerClick,
+  Share2,
   ShieldCheck,
-  ShoppingBag,
-  RefreshCw,
   Sparkles,
-  UserRound,
   Zap,
 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
@@ -25,49 +24,61 @@ import { Link } from 'react-router-dom'
 const services = [
   {
     number: '01',
-    title: 'Websites institucionais',
-    text: 'Uma presença digital profissional para apresentar a sua empresa, actividade e marca.',
+    title: 'Websites e presença online',
+    text: 'Criamos e renovamos a presença online da sua empresa, do primeiro website a projectos personalizados.',
+    details: ['Websites institucionais, lojas online e landing pages', 'Sites para profissionais e projectos personalizados', 'Redesign, domínio e alojamento'],
+    request: 'um website, loja online, landing page, redesign, domínio ou alojamento',
     icon: Globe,
   },
   {
     number: '02',
-    title: 'Lojas online',
-    text: 'Websites de comércio online adaptados à identidade e às necessidades do seu negócio.',
-    icon: ShoppingBag,
-  },
-  {
-    number: '03',
-    title: 'Landing pages',
-    text: 'Páginas dedicadas a apresentar uma oferta, campanha ou iniciativa específica.',
-    icon: MousePointerClick,
-  },
-  {
-    number: '04',
-    title: 'Websites para profissionais e empreendedores',
-    text: 'Uma forma clara de apresentar serviços, experiência e actividade profissional.',
-    icon: UserRound,
-  },
-  {
-    number: '05',
-    title: 'Websites personalizados',
-    text: 'Projectos de raiz com identidade visual, estrutura e funcionalidades definidas consigo.',
+    title: 'Aplicações digitais',
+    text: 'Desenvolvemos aplicações digitais para responder a necessidades específicas de empresas e profissionais.',
+    details: ['Criação de aplicações digitais à medida', 'Funcionalidades pensadas para o seu negócio', 'Acompanhamento da definição à implementação'],
+    request: 'uma aplicação digital à medida',
     icon: Code2,
   },
   {
+    number: '03',
+    title: 'Sistemas à medida',
+    text: 'Criamos sistemas digitais personalizados, com funcionalidades definidas a partir dos processos do seu negócio.',
+    details: ['Desenvolvimento de sistemas digitais personalizados', 'Funcionalidades alinhadas aos requisitos do projecto', 'Implementação ajustada à sua operação'],
+    request: 'um sistema digital à medida',
+    icon: Database,
+  },
+  {
+    number: '04',
+    title: 'Automação de processos',
+    text: 'Automatizamos tarefas e fluxos de trabalho para simplificar operações e reduzir trabalho manual.',
+    details: ['Análise de tarefas e processos repetitivos', 'Simplificação de fluxos de trabalho digitais', 'Soluções definidas após conhecer a sua operação'],
+    request: 'automação dos processos do meu negócio',
+    icon: Zap,
+  },
+  {
+    number: '05',
+    title: 'Automação de redes sociais',
+    text: 'Automatizamos tarefas e rotinas nas redes sociais, com fluxos adaptados à actividade e aos objectivos da sua marca.',
+    details: ['Automação de tarefas recorrentes nas redes sociais', 'Fluxos ajustados aos seus canais e objectivos', 'Configuração definida consigo'],
+    request: 'automação das minhas redes sociais',
+    icon: Share2,
+  },
+  {
     number: '06',
-    title: 'Redesign e modernização de websites',
-    text: 'Actualizamos websites existentes de acordo com a identidade e as necessidades actuais do negócio.',
-    icon: RefreshCw,
+    title: 'Suporte de TI e segurança digital',
+    text: 'Apoiamos a instalação, configuração e utilização segura das ferramentas digitais do seu negócio.',
+    details: ['Suporte e diagnóstico técnico de TI', 'Instalação e configuração de software', 'Segurança digital e orientação preventiva'],
+    request: 'suporte de TI, instalação de software ou segurança digital',
+    icon: ShieldCheck,
   },
 ]
 
 const processSteps = [
-  { number: '01', title: 'Primeiro contacto', text: 'Falamos sobre a sua ideia, actividade e objectivos para o website.' },
-  { number: '02', title: 'Levantamento das necessidades', text: 'Reunimos as informações que vão orientar o projecto.' },
-  { number: '03', title: 'Proposta e orçamento', text: 'Apresentamos uma proposta de trabalho e o orçamento correspondente.' },
-  { number: '04', title: 'Design e desenvolvimento', text: 'Damos forma ao website de acordo com o que foi definido.' },
-  { number: '05', title: 'Revisão e aprovação', text: 'Revemos o projecto consigo e recolhemos a aprovação.' },
-  { number: '06', title: 'Entrega do website', text: 'Entregamos o website concluído conforme o âmbito acordado.' },
+  { number: '01', title: 'Primeiro contacto', text: 'Falamos sobre o desafio, a actividade e os resultados que procura.' },
+  { number: '02', title: 'Levantamento das necessidades', text: 'Percebemos os seus objectivos, processos, ferramentas e prioridades.' },
+  { number: '03', title: 'Proposta e orçamento', text: 'Apresentamos a abordagem, o âmbito do trabalho e o orçamento.' },
+  { number: '04', title: 'Implementação da solução', text: 'Desenvolvemos, configuramos ou automatizamos conforme o projecto acordado.' },
+  { number: '05', title: 'Testes e validação', text: 'Revemos o trabalho consigo e confirmamos os pontos definidos.' },
+  { number: '06', title: 'Entrega e orientação', text: 'Apresentamos a solução e orientamos a equipa para os próximos passos.' },
 ]
 
 const projectCategories = [
@@ -176,18 +187,18 @@ export default function HomePage() {
           <div className="container hero-section__inner">
             <div className="hero-copy">
               <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />AGÊNCIA ANGOLANA <i /> CUÍTO · BIÉ</p>
-              <h1>Criamos websites <span>profissionais que fazem o seu negócio crescer.</span></h1>
-              <p className="hero-copy__lead">Escolha um dos nossos modelos e personalize-o para o seu negócio, ou solicite um website totalmente desenvolvido à sua medida.</p>
+              <h1>Tecnologia para <span>o seu negócio avançar.</span></h1>
+              <p className="hero-copy__lead">Criamos websites, aplicações e sistemas; automatizamos processos e tarefas nas redes sociais; e prestamos suporte de TI.</p>
               <div className="hero-copy__actions">
-                <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para a criação de um website.')}
+                <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços digitais para o meu negócio.')}
                   target="_blank" rel="noreferrer">
-                  Solicitar orçamento <ArrowUpRight size={17} />
+                  Falar sobre um projecto <ArrowUpRight size={17} />
                 </a>
-                <a className="button button--ghost" href="#templates">Ver modelos <ArrowRight size={16} /></a>
+                <a className="button button--ghost" href="#servicos">Conhecer serviços <ArrowRight size={16} /></a>
               </div>
               <div className="hero-note">
                 <span className="hero-note__icon"><Zap size={15} /></span>
-                <span>Websites, aplicações e soluções digitais.<br /><b>Um parceiro para o seu próximo passo.</b></span>
+                <span>Websites, aplicações, sistemas e automação digital.<br /><b>Tecnologia ao serviço do seu negócio.</b></span>
               </div>
             </div>
             <HeroRobot />
@@ -198,13 +209,17 @@ export default function HomePage() {
 
         <div className="capability-strip" aria-label="Áreas de actuação">
           <div className="container capability-strip__inner">
-            <span>TECNOLOGIA COM PROPÓSITO</span>
+            <span>WEBSITES</span>
             <i />
-            <span>DESIGN QUE LIGA</span>
+            <span>APLICAÇÕES E SISTEMAS</span>
             <i />
-            <span>SOLUÇÕES PARA CRESCER</span>
+            <span>AUTOMAÇÃO DE PROCESSOS</span>
             <i />
-            <span>FEITO EM ANGOLA</span>
+            <span>AUTOMAÇÃO DE REDES SOCIAIS</span>
+            <i />
+            <span>SUPORTE DE TI</span>
+            <i />
+            <span>SEGURANÇA DIGITAL</span>
           </div>
         </div>
 
@@ -215,8 +230,8 @@ export default function HomePage() {
                 eyebrow="QUEM SOMOS"
                 title={<>O seu negócio merece<br /><span className="text-accent">um futuro sem limites.</span></>}
               />
-              <p className="about-copy__lead">A ANGOBOT DIGITAL AO é uma agência angolana de desenvolvimento web. Criamos websites profissionais para empresas, profissionais e empreendedores.</p>
-              <p className="about-copy__text">Partimos de uma das nossas demonstrações — ou desenvolvemos uma solução de raiz — e trabalhamos consigo na identidade visual, estrutura e conteúdos do projecto. Também criamos aplicações e outras soluções digitais.</p>
+              <p className="about-copy__lead">A ANGOBOT DIGITAL AO é uma empresa angolana de tecnologia. Criamos websites, aplicações e sistemas; automatizamos processos e tarefas nas redes sociais; e prestamos suporte de TI.</p>
+              <p className="about-copy__text">Também ajudamos com instalação de software e segurança digital. Começamos por compreender o desafio e os objectivos do seu negócio para definir consigo a solução mais adequada.</p>
               <a className="text-link" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Quero conhecer melhor a vossa abordagem.')}
                 target="_blank" rel="noreferrer">Conheça a nossa abordagem <ArrowUpRight size={16} /></a>
             </div>
@@ -255,29 +270,32 @@ export default function HomePage() {
           <div className="container">
             <div className="services-heading-row">
               <SectionHeading
-                eyebrow="SERVIÇOS DE CRIAÇÃO WEB"
-                title={<>Websites para cada<br /><span className="text-accent">momento do negócio.</span></>}
-                description="Escolha um dos nossos modelos ou fale connosco sobre um website desenvolvido de raiz, redesign ou modernização."
+                eyebrow="SOLUÇÕES DIGITAIS"
+                title={<>Tecnologia para cada<br /><span className="text-accent">etapa do seu negócio.</span></>}
+                description="Websites, aplicações e sistemas; automação de processos e tarefas nas redes sociais; suporte de TI — soluções definidas a partir das necessidades da sua empresa."
               />
-              <div className="services-heading-aside"><span className="services-heading-aside__number">06</span><span>serviços<br />para avançar</span><ArrowUpRight size={17} /></div>
+              <div className="services-heading-aside"><span className="services-heading-aside__number">06</span><span>áreas de<br />actuação</span><ArrowUpRight size={17} /></div>
             </div>
             <div className="services-grid">
               {services.map((service) => {
                 const Icon = service.icon
                 return (
                   <article className="service-card" key={service.number}>
-                    <div className="service-card__top"><span>{service.number}</span><span className="service-card__icon"><Icon size={20} strokeWidth={1.7} /></span></div>
+                    <div className="service-card__top"><span>{service.number}</span><span className="service-card__icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span></div>
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
-                    <a href={whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para ${service.title.toLowerCase()}.`)} target="_blank" rel="noreferrer" aria-label={`Solicitar orçamento para ${service.title}`}>
+                    <ul className="service-card__details">
+                      {service.details.map((detail) => <li key={detail}><Check size={13} aria-hidden="true" /><span>{detail}</span></li>)}
+                    </ul>
+                    <a href={whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para ${service.request}.`)} target="_blank" rel="noreferrer" aria-label={`Solicitar orçamento para ${service.title}`}>
                       <span>Solicitar orçamento</span><ArrowUpRight size={15} />
                     </a>
                   </article>
                 )
               })}
             </div>
-            <div className="services-footer-note"><span className="services-footer-note__line" /><span>Um projecto começa com uma conversa.</span><a href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para um website à medida.')}
-              target="_blank" rel="noreferrer">Solicitar orçamento <ArrowUpRight size={15} /></a></div>
+            <div className="services-footer-note"><span className="services-footer-note__line" /><span>Não sabe qual solução se enquadra? Conte-nos o desafio.</span><a href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os serviços digitais mais adequados ao meu negócio.')}
+              target="_blank" rel="noreferrer">Falar connosco <ArrowUpRight size={15} /></a></div>
           </div>
         </section>
 
@@ -333,30 +351,30 @@ export default function HomePage() {
         <section className="section custom-development-section" id="desenvolvimento-personalizado">
           <div className="container custom-development-grid">
             <div className="custom-development-copy">
-              <p className="eyebrow"><span className="eyebrow__line" />DESENVOLVIMENTO PERSONALIZADO</p>
-              <h2>Tem uma ideia diferente?<br /><span>Criamos à sua medida.</span></h2>
-              <p>Podemos desenvolver projectos com identidade visual, estrutura e funcionalidades personalizadas — mesmo que não partam de um dos modelos da biblioteca.</p>
+              <p className="eyebrow"><span className="eyebrow__line" />SOLUÇÕES DIGITAIS À MEDIDA</p>
+              <h2>Tem um desafio diferente?<br /><span>Criamos uma solução consigo.</span></h2>
+              <p>Se precisa de um website, aplicação, sistema ou automação, analisamos o contexto e definimos consigo a abordagem para o projecto.</p>
               <ul className="custom-development-points">
-                <li><Check size={16} /> Identidade visual própria</li>
-                <li><Check size={16} /> Estrutura adaptada ao projecto</li>
-                <li><Check size={16} /> Funcionalidades definidas consigo</li>
+                <li><Check size={16} /> Objectivos e âmbito definidos consigo</li>
+                <li><Check size={16} /> Tecnologia ajustada à necessidade</li>
+                <li><Check size={16} /> Implementação e orientação técnica</li>
               </ul>
               <div className="custom-development-actions">
-                <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para o desenvolvimento personalizado de um website.')}
-                  target="_blank" rel="noreferrer">Solicitar orçamento <ArrowUpRight size={16} /></a>
-                <Link className="text-link" to="/templates">Ver as demonstrações <ArrowRight size={15} /></Link>
+                <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre uma solução digital à medida para o meu negócio.')}
+                  target="_blank" rel="noreferrer">Falar sobre o projecto <ArrowUpRight size={16} /></a>
+                <Link className="text-link" to="/templates">Ver os modelos de website <ArrowRight size={15} /></Link>
               </div>
             </div>
-            <div className="custom-development-visual" role="img" aria-label="Identidade visual, estrutura e funcionalidades de um projecto personalizado">
-              <div className="custom-development-visual__top"><span>PROJECTO À MEDIDA</span><span>ANGOBOT · AO</span></div>
+            <div className="custom-development-visual" role="img" aria-label="Etapas de uma solução digital personalizada: objectivos, solução e implementação">
+              <div className="custom-development-visual__top"><span>SOLUÇÃO PERSONALIZADA</span><span>ANGOBOT · AO</span></div>
               <div className="custom-development-visual__content">
                 <span className="custom-development-visual__mark">A<span>·</span></span>
-                <p>UMA IDEIA.<br /><b>UMA PRESENÇA DIGITAL PRÓPRIA.</b></p>
+                <p>UM DESAFIO.<br /><b>A SOLUÇÃO DIGITAL CERTA.</b></p>
               </div>
               <div className="custom-development-visual__steps">
-                <span><i>01</i> IDENTIDADE VISUAL</span>
-                <span><i>02</i> ESTRUTURA</span>
-                <span><i>03</i> FUNCIONALIDADES</span>
+                <span><i>01</i> OBJECTIVOS</span>
+                <span><i>02</i> SOLUÇÃO</span>
+                <span><i>03</i> IMPLEMENTAÇÃO</span>
               </div>
             </div>
           </div>
@@ -367,8 +385,8 @@ export default function HomePage() {
             <div className="process-heading-row">
               <SectionHeading
                 eyebrow="PROCESSO DE TRABALHO"
-                title={<>Da primeira conversa<br /><span className="text-accent">à entrega do website.</span></>}
-                description="Trabalhamos consigo em cada etapa, da compreensão das necessidades à aprovação do projecto."
+                title={<>Da primeira conversa<br /><span className="text-accent">à solução implementada.</span></>}
+                description="Avaliamos a necessidade, alinhamos o âmbito e acompanhamos a implementação da solução acordada."
               />
               <span className="process-heading-count">06 <small>ETAPAS</small></span>
             </div>
@@ -388,7 +406,7 @@ export default function HomePage() {
           <div className="container">
             <div className="plans-heading-row">
               <SectionHeading
-                eyebrow="PLANOS · CATEGORIAS DE PROJECTO"
+                eyebrow="WEBSITES · CATEGORIAS DE PROJECTO"
                 title={<>Um website adequado<br /><span className="text-accent">à sua necessidade.</span></>}
                 description="Estas categorias ajudam a enquadrar o projecto. O âmbito e o orçamento são definidos depois de conhecermos as suas necessidades."
               />
@@ -442,11 +460,11 @@ export default function HomePage() {
           <div className="container contact-section__inner">
             <div className="contact-section__copy">
               <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />WHATSAPP COMERCIAL · ANGOLA</p>
-              <h2>Vamos criar um website<br /><span>para o seu negócio?</span></h2>
-              <p>Fale connosco pelo WhatsApp comercial para partilhar a sua ideia e solicitar um orçamento.</p>
-              <a className="button button--primary button--contact" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para a criação de um website para o meu negócio.')}
+              <h2>Vamos encontrar<br /><span>a solução certa?</span></h2>
+              <p>Fale connosco pelo WhatsApp sobre websites, aplicações, sistemas, automação ou suporte de TI.</p>
+              <a className="button button--primary button--contact" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços para o meu negócio.')}
                 target="_blank" rel="noreferrer">
-                <MessageCircle size={18} /> Solicitar orçamento no WhatsApp <ArrowUpRight size={17} />
+                <MessageCircle size={18} /> Falar connosco pelo WhatsApp <ArrowUpRight size={17} />
               </a>
               <div className="contact-socials" aria-label="Redes sociais da ANGOBOT DIGITAL AO">
                 <span className="contact-socials__label">ACOMPANHE A ANGOBOT</span>
@@ -478,11 +496,11 @@ export default function HomePage() {
                 </div>
               </div>
               <p>WhatsApp comercial</p>
-              <a href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para a criação de um website.')}
-                target="_blank" rel="noreferrer" aria-label={`Solicitar orçamento pelo WhatsApp comercial ${WHATSAPP_DISPLAY}`}>{WHATSAPP_DISPLAY}<ArrowUpRight size={18} /></a>
+              <a href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços digitais.')}
+                target="_blank" rel="noreferrer" aria-label={`Contactar a ANGOBOT DIGITAL AO pelo WhatsApp comercial ${WHATSAPP_DISPLAY}`}>{WHATSAPP_DISPLAY}<ArrowUpRight size={18} /></a>
               <div className="contact-card__location"><MapPin size={14} strokeWidth={1.8} /><span>Agência angolana sediada no Cuíto, província do Bié.</span></div>
               <div className="contact-card__divider" />
-              <div className="contact-card__availability"><i /> Pedidos de orçamento e projectos pelo WhatsApp</div>
+              <div className="contact-card__availability"><i /> Pedidos de informação e orçamento pelo WhatsApp</div>
               <div className="contact-card__signature">ANGOBOT <span>DIGITAL AO</span></div>
             </div>
           </div>

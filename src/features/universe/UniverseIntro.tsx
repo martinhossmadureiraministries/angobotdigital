@@ -2,15 +2,13 @@ import { ArrowDownRight, ArrowUpRight, MessageCircle, Sparkles } from 'lucide-re
 import { Link } from 'react-router-dom'
 import Brand from '../../components/Brand'
 import { whatsappHref } from '../../lib/contact'
-import type { GraphicsMode } from './UniverseExperience'
 
 interface UniverseIntroProps {
   entering: boolean
-  graphicsMode: GraphicsMode
   onEnter: () => void
 }
 
-export default function UniverseIntro({ entering, graphicsMode, onEnter }: UniverseIntroProps) {
+export default function UniverseIntro({ entering, onEnter }: UniverseIntroProps) {
   return (
     <section className={`universe-intro${entering ? ' universe-intro--leaving' : ''}`} aria-labelledby="universe-title">
       <div className="universe-intro__topline">
@@ -21,16 +19,16 @@ export default function UniverseIntro({ entering, graphicsMode, onEnter }: Unive
         <span className="universe-intro__eyebrow"><Sparkles size={14} /> EXPERIÊNCIA DIGITAL · 001</span>
         <div className="universe-intro__brand"><Brand light /></div>
         <h1 id="universe-title">O futuro digital<br /><span>começa aqui.</span></h1>
-        <p className="universe-intro__lead">Uma nova forma de explorar websites, comércio digital e soluções criadas à sua medida.</p>
+        <p className="universe-intro__lead">Uma nova forma de explorar websites, aplicações, sistemas digitais e soluções de automação.</p>
         <button className="universe-enter" type="button" onClick={onEnter} disabled={entering}>
-          <span>{entering ? 'A ABRIR O UNIVERSO' : 'ENTRAR NO UNIVERSO'}</span>
+          <span>{entering ? 'A ABRIR O UNIVERSO' : 'EXPLORAR SOLUÇÕES'}</span>
           {entering ? <span className="universe-enter__loader" aria-hidden="true" /> : <ArrowDownRight size={18} aria-hidden="true" />}
         </button>
         <div className="universe-intro__links">
           <Link className="universe-intro__secondary" to="/templates">Explorar os 20 modelos <ArrowUpRight size={14} /></Link>
           <a
             className="universe-intro__secondary"
-            href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre um website para o meu negócio.')}
+            href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre uma solução digital para o meu negócio.')}
             target="_blank"
             rel="noreferrer"
           >
@@ -38,9 +36,9 @@ export default function UniverseIntro({ entering, graphicsMode, onEnter }: Unive
           </a>
         </div>
       </div>
-      <div className="universe-intro__footer" role="status" aria-live="polite">
-        <span>{graphicsMode === '3d' ? 'UNIVERSO 3D · INTERACÇÃO POR TOQUE OU RATO' : 'MODO LEVE · EXPERIÊNCIA ADAPTADA AO DISPOSITIVO'}</span>
-        <span>ANGOBOT DIGITAL AO <i /> {graphicsMode === '3d' ? 'SINAL ESTÁVEL' : 'PRONTO A EXPLORAR'}</span>
+      <div className="universe-intro__footer">
+        <span>MAPA INTERACTIVO · 20 MODELOS · 5 SECTORES</span>
+        <span>ANGOBOT DIGITAL AO <i /> PRONTO A EXPLORAR</span>
       </div>
     </section>
   )

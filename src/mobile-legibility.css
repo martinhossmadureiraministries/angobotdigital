@@ -15,6 +15,7 @@
   .about-copy__text { font-size: 14px; line-height: 1.7; }
   .about-values b { font-size: 14px; }
   .service-card p { font-size: 14px; line-height: 1.65; }
+  .service-card__details li { font-size: 14px; line-height: 1.55; }
   .service-card > a { min-height: 44px; font-size: 14px; }
   .services-footer-note { font-size: 12px; line-height: 1.55; }
   .services-footer-note > a { font-size: 14px; }
