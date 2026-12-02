@@ -12,7 +12,7 @@ const navigation = [
   { label: 'Portfólio', to: '/#projectos' },
   { label: 'Modelos', to: '/templates' },
   { label: 'Processo', to: '/#processo' },
-  { label: 'Planos', to: '/#planos' },
+  { label: 'Websites', to: '/#planos' },
   { label: 'Contactos', to: '/#contactos' },
 ]
 
@@ -87,7 +87,7 @@ export default function SiteHeader() {
             Solicitar orçamento <ArrowUpRight size={16} />
           </Link>
         </nav>
-        <a className="header-cta" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para um website.')}
+        <a className="header-cta" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços digitais para o meu negócio.')}
           target="_blank" rel="noreferrer">
           <span>Solicitar orçamento</span><ArrowUpRight size={16} strokeWidth={1.8} />
         </a>

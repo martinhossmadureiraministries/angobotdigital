@@ -5,7 +5,7 @@ export default function WhatsAppButton() {
   return (
     <a
       className="whatsapp-float"
-      href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para a criação de um website.')}
+      href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços digitais para o meu negócio.')}
       target="_blank"
       rel="noreferrer"
       aria-label="Solicitar orçamento pelo WhatsApp comercial"

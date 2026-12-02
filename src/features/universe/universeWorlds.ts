@@ -2,7 +2,6 @@ import { templates, type WebsiteTemplate } from '../../data/templates'
 
 export type UniverseWorldId = WebsiteTemplate['id']
 export type UniverseRegionId = 'business-innovation' | 'hospitality-experiences' | 'health-wellbeing' | 'knowledge-impact' | 'spaces-operations'
-export type UniverseWorldShape = 'box' | 'cone' | 'cylinder' | 'dodecahedron' | 'icosahedron' | 'octahedron' | 'sphere' | 'tetrahedron'
 export type UniverseWorldIconKey =
   | 'building' | 'utensils' | 'hotel' | 'medical' | 'school' | 'home' | 'person' | 'shop'
   | 'beauty' | 'barber' | 'fitness' | 'construction' | 'law' | 'transport' | 'travel'
@@ -15,7 +14,7 @@ export interface UniverseRegion {
   shortName: string
   description: string
   color: string
-  center: [number, number, number]
+  center: [number, number]
   worldIds: UniverseWorldId[]
 }
 
@@ -30,9 +29,7 @@ export interface UniverseWorld {
   regionName: string
   regionCode: string
   icon: UniverseWorldIconKey
-  shape: UniverseWorldShape
-  position: [number, number, number]
-  scale: number
+  position: [number, number]
   href: string
 }
 
@@ -44,7 +41,7 @@ const regionDefinitions: UniverseRegion[] = [
     shortName: 'Negócios',
     description: 'Marcas, produtos e ideias que fazem novos negócios avançar.',
     color: '#168BFF',
-    center: [-5.05, 2.75, -0.45],
+    center: [-5.05, 2.75],
     worldIds: ['empresa', 'portfolio-pessoal', 'loja-online', 'startup-tecnologica'],
   },
   {
@@ -54,7 +51,7 @@ const regionDefinitions: UniverseRegion[] = [
     shortName: 'Experiências',
     description: 'Lugares, sabores, viagens e momentos para descobrir.',
     color: '#65C8FF',
-    center: [0, 3.75, -0.45],
+    center: [0, 3.75],
     worldIds: ['restaurante', 'hotel', 'agencia-turismo', 'eventos'],
   },
   {
@@ -64,7 +61,7 @@ const regionDefinitions: UniverseRegion[] = [
     shortName: 'Bem-estar',
     description: 'Cuidados, movimento e serviços pensados para as pessoas.',
     color: '#57D6C8',
-    center: [5.05, 2.75, -0.45],
+    center: [5.05, 2.75],
     worldIds: ['clinica', 'salao-beleza', 'barbearia', 'ginasio'],
   },
   {
@@ -74,7 +71,7 @@ const regionDefinitions: UniverseRegion[] = [
     shortName: 'Conhecimento',
     description: 'Aprendizagem, orientação e iniciativas com propósito.',
     color: '#9B91FF',
-    center: [-3.25, -3.15, -0.45],
+    center: [-3.25, -3.15],
     worldIds: ['escola', 'escritorio-juridico', 'ong', 'curriculo-digital'],
   },
   {
@@ -84,39 +81,39 @@ const regionDefinitions: UniverseRegion[] = [
     shortName: 'Operações',
     description: 'Estruturas, produção e ligações que mantêm tudo em movimento.',
     color: '#FFC978',
-    center: [3.25, -3.15, -0.45],
+    center: [3.25, -3.15],
     worldIds: ['imobiliaria', 'construcao-civil', 'transportes-logistica', 'agricultura'],
   },
 ]
 
-const worldPresentation: Record<string, { icon: UniverseWorldIconKey; shape: UniverseWorldShape }> = {
-  empresa: { icon: 'building', shape: 'box' },
-  restaurante: { icon: 'utensils', shape: 'octahedron' },
-  hotel: { icon: 'hotel', shape: 'dodecahedron' },
-  clinica: { icon: 'medical', shape: 'tetrahedron' },
-  escola: { icon: 'school', shape: 'icosahedron' },
-  imobiliaria: { icon: 'home', shape: 'box' },
-  'portfolio-pessoal': { icon: 'person', shape: 'icosahedron' },
-  'loja-online': { icon: 'shop', shape: 'octahedron' },
-  'salao-beleza': { icon: 'beauty', shape: 'sphere' },
-  barbearia: { icon: 'barber', shape: 'cylinder' },
-  ginasio: { icon: 'fitness', shape: 'dodecahedron' },
-  'construcao-civil': { icon: 'construction', shape: 'tetrahedron' },
-  'escritorio-juridico': { icon: 'law', shape: 'octahedron' },
-  'transportes-logistica': { icon: 'transport', shape: 'box' },
-  'agencia-turismo': { icon: 'travel', shape: 'cone' },
-  eventos: { icon: 'events', shape: 'icosahedron' },
-  ong: { icon: 'community', shape: 'dodecahedron' },
-  agricultura: { icon: 'agriculture', shape: 'cone' },
-  'startup-tecnologica': { icon: 'technology', shape: 'octahedron' },
-  'curriculo-digital': { icon: 'resume', shape: 'cylinder' },
+const worldIcons: Record<string, UniverseWorldIconKey> = {
+  empresa: 'building',
+  restaurante: 'utensils',
+  hotel: 'hotel',
+  clinica: 'medical',
+  escola: 'school',
+  imobiliaria: 'home',
+  'portfolio-pessoal': 'person',
+  'loja-online': 'shop',
+  'salao-beleza': 'beauty',
+  barbearia: 'barber',
+  ginasio: 'fitness',
+  'construcao-civil': 'construction',
+  'escritorio-juridico': 'law',
+  'transportes-logistica': 'transport',
+  'agencia-turismo': 'travel',
+  eventos: 'events',
+  ong: 'community',
+  agricultura: 'agriculture',
+  'startup-tecnologica': 'technology',
+  'curriculo-digital': 'resume',
 }
 
-const nodeOffsets: [number, number, number][] = [
-  [-0.82, 0.68, 0.12],
-  [0.82, 0.68, -0.08],
-  [-0.82, -0.68, -0.18],
-  [0.82, -0.68, 0.06],
+const nodeOffsets: [number, number][] = [
+  [-0.82, 0.68],
+  [0.82, 0.68],
+  [-0.82, -0.68],
+  [0.82, -0.68],
 ]
 
 const templateById = new Map(templates.map((template) => [template.id, template]))
@@ -127,7 +124,7 @@ if (
   assignedIds.length !== templates.length
   || uniqueAssignedIds.size !== templates.length
   || templates.some((template) => !uniqueAssignedIds.has(template.id))
-  || templates.some((template) => !worldPresentation[template.id])
+  || templates.some((template) => !worldIcons[template.id])
 ) {
   throw new Error('Cada template existente deve corresponder a um único mundo do universo.')
 }
@@ -137,10 +134,10 @@ export const universeRegions = regionDefinitions
 export const universeWorlds: UniverseWorld[] = regionDefinitions.flatMap((region) => (
   region.worldIds.map((id, regionIndex) => {
     const template = templateById.get(id)
-    const presentation = worldPresentation[id]
+    const icon = worldIcons[id]
     const offset = nodeOffsets[regionIndex]
 
-    if (!template || !presentation || !offset) {
+    if (!template || !icon || !offset) {
       throw new Error(`Não foi possível preparar o mundo ${id}.`)
     }
 
@@ -154,10 +151,8 @@ export const universeWorlds: UniverseWorld[] = regionDefinitions.flatMap((region
       regionId: region.id,
       regionName: region.name,
       regionCode: region.code,
-      icon: presentation.icon,
-      shape: presentation.shape,
-      position: [region.center[0] + offset[0], region.center[1] + offset[1], region.center[2] + offset[2]],
-      scale: 0.76 + ((templates.findIndex((item) => item.id === id) % 4) * 0.035),
+      icon,
+      position: [region.center[0] + offset[0], region.center[1] + offset[1]],
       href: `/sites/${id}/index.html`,
     }
   })
