@@ -25,48 +25,42 @@ const services = [
   {
     number: '01',
     title: 'Websites e presença online',
-    text: 'Criamos e renovamos a presença online da sua empresa, do primeiro website a projectos personalizados.',
-    details: ['Websites institucionais, lojas online e landing pages', 'Sites para profissionais e projectos personalizados', 'Redesign, domínio e alojamento'],
+    text: 'Websites para apresentar, vender e crescer online.',
     request: 'um website, loja online, landing page, redesign, domínio ou alojamento',
     icon: Globe,
   },
   {
     number: '02',
     title: 'Aplicações digitais',
-    text: 'Desenvolvemos aplicações digitais para responder a necessidades específicas de empresas e profissionais.',
-    details: ['Criação de aplicações digitais à medida', 'Funcionalidades pensadas para o seu negócio', 'Acompanhamento da definição à implementação'],
+    text: 'Aplicações feitas à medida do seu negócio.',
     request: 'uma aplicação digital à medida',
     icon: Code2,
   },
   {
     number: '03',
     title: 'Sistemas à medida',
-    text: 'Criamos sistemas digitais personalizados, com funcionalidades definidas a partir dos processos do seu negócio.',
-    details: ['Desenvolvimento de sistemas digitais personalizados', 'Funcionalidades alinhadas aos requisitos do projecto', 'Implementação ajustada à sua operação'],
+    text: 'Sistemas personalizados para simplificar processos.',
     request: 'um sistema digital à medida',
     icon: Database,
   },
   {
     number: '04',
     title: 'Automação de processos',
-    text: 'Automatizamos tarefas e fluxos de trabalho para simplificar operações e reduzir trabalho manual.',
-    details: ['Análise de tarefas e processos repetitivos', 'Simplificação de fluxos de trabalho digitais', 'Soluções definidas após conhecer a sua operação'],
+    text: 'Menos tarefas repetitivas. Mais tempo para o que importa.',
     request: 'automação dos processos do meu negócio',
     icon: Zap,
   },
   {
     number: '05',
     title: 'Automação de redes sociais',
-    text: 'Automatizamos tarefas e rotinas nas redes sociais, com fluxos adaptados à actividade e aos objectivos da sua marca.',
-    details: ['Automação de tarefas recorrentes nas redes sociais', 'Fluxos ajustados aos seus canais e objectivos', 'Configuração definida consigo'],
+    text: 'Simplifique tarefas e rotinas nas redes sociais.',
     request: 'automação das minhas redes sociais',
     icon: Share2,
   },
   {
     number: '06',
     title: 'Suporte de TI e segurança digital',
-    text: 'Apoiamos a instalação, configuração e utilização segura das ferramentas digitais do seu negócio.',
-    details: ['Suporte e diagnóstico técnico de TI', 'Instalação e configuração de software', 'Segurança digital e orientação preventiva'],
+    text: 'Assistência técnica, instalação de software e segurança digital.',
     request: 'suporte de TI, instalação de software ou segurança digital',
     icon: ShieldCheck,
   },
@@ -187,18 +181,14 @@ export default function HomePage() {
           <div className="container hero-section__inner">
             <div className="hero-copy">
               <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />AGÊNCIA ANGOLANA <i /> CUÍTO · BIÉ</p>
-              <h1>Tecnologia para <span>o seu negócio avançar.</span></h1>
-              <p className="hero-copy__lead">Criamos websites, aplicações e sistemas; automatizamos processos e tarefas nas redes sociais; e prestamos suporte de TI.</p>
+              <h1>Mais tecnologia.<br /><span>Menos complicação.</span></h1>
+              <p className="hero-copy__lead">Soluções digitais e suporte de TI para fazer o seu negócio avançar.</p>
               <div className="hero-copy__actions">
-                <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços digitais para o meu negócio.')}
+                <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre a solução certa para o meu negócio.')}
                   target="_blank" rel="noreferrer">
-                  Falar sobre um projecto <ArrowUpRight size={17} />
+                  Falar com a Angobot <ArrowUpRight size={17} />
                 </a>
-                <a className="button button--ghost" href="#servicos">Conhecer serviços <ArrowRight size={16} /></a>
-              </div>
-              <div className="hero-note">
-                <span className="hero-note__icon"><Zap size={15} /></span>
-                <span>Websites, aplicações, sistemas e automação digital.<br /><b>Tecnologia ao serviço do seu negócio.</b></span>
+                <a className="button button--ghost" href="#servicos">Ver soluções <ArrowRight size={16} /></a>
               </div>
             </div>
             <HeroRobot />
@@ -213,13 +203,9 @@ export default function HomePage() {
             <i />
             <span>APLICAÇÕES E SISTEMAS</span>
             <i />
-            <span>AUTOMAÇÃO DE PROCESSOS</span>
-            <i />
-            <span>AUTOMAÇÃO DE REDES SOCIAIS</span>
+            <span>AUTOMAÇÃO</span>
             <i />
             <span>SUPORTE DE TI</span>
-            <i />
-            <span>SEGURANÇA DIGITAL</span>
           </div>
         </div>
 
@@ -228,12 +214,9 @@ export default function HomePage() {
             <div className="about-copy">
               <SectionHeading
                 eyebrow="QUEM SOMOS"
-                title={<>O seu negócio merece<br /><span className="text-accent">um futuro sem limites.</span></>}
+                title={<>Uma equipa<br /><span className="text-accent">ao seu lado.</span></>}
               />
-              <p className="about-copy__lead">A ANGOBOT DIGITAL AO é uma empresa angolana de tecnologia. Criamos websites, aplicações e sistemas; automatizamos processos e tarefas nas redes sociais; e prestamos suporte de TI.</p>
-              <p className="about-copy__text">Também ajudamos com instalação de software e segurança digital. Começamos por compreender o desafio e os objectivos do seu negócio para definir consigo a solução mais adequada.</p>
-              <a className="text-link" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Quero conhecer melhor a vossa abordagem.')}
-                target="_blank" rel="noreferrer">Conheça a nossa abordagem <ArrowUpRight size={16} /></a>
+              <p className="about-copy__lead">Somos uma empresa angolana de tecnologia, próxima de cada cliente.</p>
             </div>
             <div className="about-visual about-visual--brand">
               <img
@@ -270,9 +253,8 @@ export default function HomePage() {
           <div className="container">
             <div className="services-heading-row">
               <SectionHeading
-                eyebrow="SOLUÇÕES DIGITAIS"
-                title={<>Tecnologia para cada<br /><span className="text-accent">etapa do seu negócio.</span></>}
-                description="Websites, aplicações e sistemas; automação de processos e tarefas nas redes sociais; suporte de TI — soluções definidas a partir das necessidades da sua empresa."
+                eyebrow="SERVIÇOS"
+                title={<>O que fazemos<br /><span className="text-accent">pelo seu negócio.</span></>}
               />
               <div className="services-heading-aside"><span className="services-heading-aside__number">06</span><span>áreas de<br />actuação</span><ArrowUpRight size={17} /></div>
             </div>
@@ -284,9 +266,6 @@ export default function HomePage() {
                     <div className="service-card__top"><span>{service.number}</span><span className="service-card__icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span></div>
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
-                    <ul className="service-card__details">
-                      {service.details.map((detail) => <li key={detail}><Check size={13} aria-hidden="true" /><span>{detail}</span></li>)}
-                    </ul>
                     <a href={whatsappHref(`Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para ${service.request}.`)} target="_blank" rel="noreferrer" aria-label={`Solicitar orçamento para ${service.title}`}>
                       <span>Solicitar orçamento</span><ArrowUpRight size={15} />
                     </a>
