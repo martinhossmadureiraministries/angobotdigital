@@ -1852,12 +1852,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .startup-hero__proof { display:flex; flex-wrap:wrap; gap:18px; margin-top:41px; color:rgba(248,248,255,.51); font-size:7px; font-weight:800; letter-spacing:.1em; }
 .startup-hero__proof span:first-child { color:#c4c7ff; }
 .startup-hero__proof i,.startup-demo-badge i { display:inline-block; width:6px; height:6px; margin-right:5px; border-radius:50%; background:#81d7b0; }
-.startup-hero__orb { position:relative; display:grid; width:245px; height:245px; place-items:center; justify-self:center; border:1px solid rgba(168,170,255,.55); border-radius:50%; background:radial-gradient(circle at 38% 32%,rgba(168,170,255,.2),rgba(98,106,219,.06) 48%,transparent 70%); box-shadow:0 0 0 20px rgba(168,170,255,.035),0 0 0 50px rgba(168,170,255,.025); }
-.startup-hero__orb > span { display:grid; width:94px; height:94px; place-items:center; color:#171b38; border-radius:26px; background:#a8aaff; box-shadow:0 18px 45px rgba(168,170,255,.27); font:800 32px 'Manrope',sans-serif; letter-spacing:-.1em; }
-.startup-hero__orb > i { position:absolute; width:14px; height:14px; border:1px solid rgba(255,255,255,.8); border-radius:50%; background:#6bdaaf; }
-.startup-hero__orb > i:nth-of-type(1) { top:22px; left:51px; }
-.startup-hero__orb > i:nth-of-type(2) { right:21px; bottom:64px; width:9px; height:9px; background:#f5a878; }
-.startup-hero__orb > i:nth-of-type(3) { bottom:25px; left:51px; width:7px; height:7px; background:#b8b9ff; }
+.startup-hero__visual { position:relative; width:100%; height:315px; margin:0; overflow:hidden; border:1px solid rgba(168,170,255,.32); border-radius:9px; background:#242848; box-shadow:0 25px 60px rgba(0,0,0,.3); }
+.startup-hero__visual > img { display:block; width:100%; height:100%; object-fit:cover; object-position:66% center; filter:saturate(.82); }
+.startup-hero__visual::after { position:absolute; inset:0; background:linear-gradient(180deg,rgba(23,27,56,.04) 36%,rgba(18,21,48,.9) 100%); content:''; }
+.startup-hero__visual figcaption { position:absolute; z-index:1; right:16px; bottom:16px; left:16px; display:grid; gap:6px; }
+.startup-hero__visual figcaption span { color:#c4c7ff; font-size:7px; font-weight:800; letter-spacing:.13em; }
+.startup-hero__visual figcaption b { color:#fff; font:700 15px 'Manrope',sans-serif; letter-spacing:-.035em; }
+.startup-hero__visual-mark { position:absolute; z-index:2; top:13px; right:13px; display:grid; width:43px; height:43px; place-items:center; color:#171b38; border:1px solid rgba(255,255,255,.48); border-radius:13px; background:#a8aaff; box-shadow:0 10px 27px rgba(0,0,0,.23); font:800 17px 'Manrope',sans-serif; letter-spacing:-.1em; }
 .startup-product { padding:72px 0 82px; }
 .startup-product__heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,.7fr); align-items:end; gap:38px; margin-bottom:28px; }
 .startup-product__heading h2,.startup-roadmap h2,.startup-contact h2 { max-width:720px; margin:14px 0 0; font:700 clamp(34px,4.3vw,52px)/1.06 'Manrope',sans-serif; letter-spacing:-.065em; }
@@ -2025,8 +2026,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .ngo-explorer { grid-template-columns:minmax(185px,.65fr) minmax(0,1.35fr); }
   .ngo-panel ul { grid-template-columns:1fr; }
   .startup-hero__inner { grid-template-columns:minmax(0,1fr) 210px; gap:32px; }
-  .startup-hero__orb { width:185px; height:185px; }
-  .startup-hero__orb > span { width:75px; height:75px; font-size:26px; }
+  .startup-hero__visual { height:255px; }
   .resume-entry { grid-template-columns:1fr; gap:9px; }
   .resume-entry__date { display:flex; align-items:center; gap:10px; }
   .resume-timeline::before,.resume-entry__node { display:none; }
@@ -2069,8 +2069,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .agri-stage { min-height:145px; padding:14px 12px 0 0; border-bottom:1px solid rgba(255,255,255,.14); }
   .startup-hero__inner { min-height:0; grid-template-columns:1fr; gap:26px; padding-block:49px; }
   .startup-hero h1 { font-size:clamp(43px,10vw,62px); }
-  .startup-hero__orb { position:absolute; top:15px; right:-48px; width:130px; height:130px; opacity:.34; }
-  .startup-hero__orb > span { width:55px; height:55px; border-radius:16px; font-size:19px; }
+  .startup-hero__visual { width:min(100%,440px); height:clamp(230px,68vw,330px); justify-self:start; }
+  .startup-hero__visual-mark { width:39px; height:39px; }
   .startup-hero__proof { flex-direction:column; gap:8px; margin-top:26px; }
   .startup-demo { grid-template-columns:1fr; }
   .startup-sidebar { display:none; }
@@ -2108,3 +2108,585 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .startup-header .site-nav { background:#171b38; }
   .resume-header .site-nav { background:#fbfbfa; }
 }
+
+/* Touch controls stay comfortably operable across every standalone template. */
+@media (max-width: 980px) {
+  .site-shell button,
+  .site-shell form > button,
+  .site-shell select,
+  .site-shell input[type="button"],
+  .site-shell input[type="submit"],
+  .site-shell .tour-shortlist > a { min-height: 44px; }
+  .site-brand { min-height: 44px; }
+  .site-nav a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
+  .startup-sidebar__brand { min-height: 44px; }
+  .site-header__cta { min-height: 44px; }
+  .site-menu-toggle { width: 44px; height: 44px; }
+  .estate-save { width: 44px; min-width: 44px; height: 44px; }
+  .site-footer__top { display: inline-flex; min-height: 44px; align-items: center; }
+  .skip-link { display: flex; min-height: 44px; align-items: center; }
+  .company-text-link,
+  .restaurant-link,
+  .school-text-link,
+  .barber-text-link,
+  .gym-text-link,
+  .agri-link,
+  .startup-text-link,
+  .resume-link,
+  .hotel-hero__link,
+  .portfolio-link,
+  .event-link { display: inline-flex; min-height: 44px; align-items: center; }
+  .tour-hero__actions a:not(.tour-button) { display: inline-flex; min-height: 44px; align-items: center; }
+}
+
+
+
+
+
+
+/* WCAG text-contrast adjustments from the 20-route mobile/desktop Axe audit (320px and 1440px). */
+body[data-site="empresa"] .site-header__cta,
+body[data-site="empresa"] figcaption > span,
+body[data-site="empresa"] figcaption > i,
+body[data-site="empresa"] .company-section-heading > div > .company-kicker,
+body[data-site="empresa"] #company-tab-operacoes > span,
+body[data-site="empresa"] #company-tab-transformacao > span,
+body[data-site="empresa"] .company-process__heading > .company-kicker,
+body[data-site="empresa"] .company-process__step:nth-child(1) > p,
+body[data-site="empresa"] .company-process__step:nth-child(2) > p,
+body[data-site="empresa"] .company-process__step:nth-child(3) > p,
+body[data-site="empresa"] .company-process__step:nth-child(4) > p,
+body[data-site="empresa"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="empresa"] .company-hero__signature > span:nth-child(1),
+body[data-site="empresa"] .company-hero__signature > span:nth-child(3),
+body[data-site="empresa"] div > small,
+body[data-site="empresa"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="restaurante"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"],
+body[data-site="restaurante"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="restaurante"] .site-header__cta,
+body[data-site="restaurante"] .restaurant-button[href$="#servicos"],
+body[data-site="restaurante"] .site-container > .restaurant-eyebrow,
+body[data-site="restaurante"] .restaurant-menu__heading > div > .restaurant-eyebrow,
+body[data-site="restaurante"] #menu-panel-entradas > article:nth-child(1) > div > p,
+body[data-site="restaurante"] #menu-panel-entradas > article:nth-child(2) > div > p,
+body[data-site="restaurante"] #menu-panel-entradas > article:nth-child(3) > div > p,
+body[data-site="restaurante"] button[type="submit"],
+body[data-site="restaurante"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="restaurante"] aside > small,
+body[data-site="restaurante"] #restaurant-reservation-form > small,
+body[data-site="restaurante"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="hotel"] label:nth-child(1),
+body[data-site="hotel"] #hotel-search-form > label:nth-child(2),
+body[data-site="hotel"] #hotel-search-form > label:nth-child(3),
+body[data-site="hotel"] #servicos > .site-container > .hotel-heading > span,
+body[data-site="hotel"] .hotel-heading > p,
+body[data-site="hotel"] .is-selected > .hotel-room__body > .hotel-room__title > span,
+body[data-site="hotel"] article[data-room-card="varanda"] > .hotel-room__body > .hotel-room__title > span,
+body[data-site="hotel"] article[data-room-card="familia"] > .hotel-room__body > .hotel-room__title > span,
+body[data-site="hotel"] #sobre > .site-container > .hotel-heading > span,
+body[data-site="hotel"] article:nth-child(1) > p,
+body[data-site="hotel"] article:nth-child(2) > p,
+body[data-site="hotel"] article:nth-child(3) > p,
+body[data-site="hotel"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="hotel"] #hotel-inquiry-form > small,
+body[data-site="hotel"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="clinica"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"],
+body[data-site="clinica"] .site-header__cta,
+body[data-site="clinica"] .clinic-hero__copy > .clinic-kicker,
+body[data-site="clinica"] #servicos > .site-container > .clinic-heading > p,
+body[data-site="clinica"] button[data-specialty="medicina-geral"] > p,
+body[data-site="clinica"] button[data-specialty="pediatria"] > p,
+body[data-site="clinica"] button[data-specialty="saude-da-mulher"] > p,
+body[data-site="clinica"] button[data-specialty="enfermagem"] > p,
+body[data-site="clinica"] .clinic-demo-note,
+body[data-site="clinica"] .clinic-appointment__inner > div > .clinic-kicker,
+body[data-site="clinica"] .clinic-appointment__inner > div > p,
+body[data-site="clinica"] span:nth-child(1) > b,
+body[data-site="clinica"] .clinic-appointment__steps > span:nth-child(2) > b,
+body[data-site="clinica"] span:nth-child(3) > b,
+body[data-site="clinica"] #clinic-appointment-form > small,
+body[data-site="clinica"] .clinic-faq-section__inner > .clinic-heading > p,
+body[data-site="clinica"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="clinica"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="escola"] .school-hero__copy > .school-kicker,
+body[data-site="escola"] #servicos > .site-container > .school-heading > span,
+body[data-site="escola"] #school-tab-primario > span,
+body[data-site="escola"] #school-tab-secundario > span,
+body[data-site="escola"] #school-panel-inicial > div > span,
+body[data-site="escola"] #sobre > .site-container > .school-heading > span,
+body[data-site="escola"] #sobre > .site-container > .school-heading > p,
+body[data-site="escola"] .school-admission-step:nth-child(1) > div > p,
+body[data-site="escola"] .school-admission-step:nth-child(2) > div > p,
+body[data-site="escola"] .school-admission-step:nth-child(3) > div > p,
+body[data-site="escola"] .school-admission-step:nth-child(4) > div > p,
+body[data-site="escola"] #school-visit-form > small { color: #000000 !important; }
+
+body[data-site="escola"] .school-visit__stamp,
+body[data-site="escola"] .site-brand--footer > .site-brand__copy > small,
+body[data-site="escola"] .site-footer__inner > p,
+body[data-site="escola"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="imobiliaria"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="imobiliaria"] .estate-hero__copy > .estate-kicker,
+body[data-site="imobiliaria"] .estate-hero__copy > p,
+body[data-site="imobiliaria"] .estate-hero__note > span,
+body[data-site="imobiliaria"] figcaption > span,
+body[data-site="imobiliaria"] #servicos > .site-container > .estate-heading > div > .estate-kicker,
+body[data-site="imobiliaria"] #servicos > .site-container > .estate-heading > p,
+body[data-site="imobiliaria"] #estate-results-count,
+body[data-site="imobiliaria"] #estate-saved-count,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-talatona"] > .estate-property__body > .estate-property__meta > span,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-talatona"] > .estate-property__body > .estate-property__meta > small,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-talatona"] > .estate-property__body > .estate-property__price > span,
+body[data-site="imobiliaria"] article[data-property-card="casa-talatona"] > .estate-property__body > .estate-property__meta > span,
+body[data-site="imobiliaria"] article[data-property-card="casa-talatona"] > .estate-property__body > .estate-property__meta > small,
+body[data-site="imobiliaria"] article[data-property-card="casa-talatona"] > .estate-property__body > .estate-property__price > span,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-ingombota"] > .estate-property__body > .estate-property__meta > span,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-ingombota"] > .estate-property__body > .estate-property__meta > small,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-ingombota"] > .estate-property__body > .estate-property__price > span,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-kilamba"] > .estate-property__body > .estate-property__meta > span,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-kilamba"] > .estate-property__body > .estate-property__meta > small,
+body[data-site="imobiliaria"] article[data-property-card="apartamento-kilamba"] > .estate-property__body > .estate-property__price > span,
+body[data-site="imobiliaria"] article[data-property-card="escritorio-viana"] > .estate-property__body > .estate-property__meta > span,
+body[data-site="imobiliaria"] article[data-property-card="escritorio-viana"] > .estate-property__body > .estate-property__meta > small,
+body[data-site="imobiliaria"] article[data-property-card="escritorio-viana"] > .estate-property__body > .estate-property__price > span,
+body[data-site="imobiliaria"] article[data-property-card="moradia-viana"] > .estate-property__body > .estate-property__meta > span,
+body[data-site="imobiliaria"] article[data-property-card="moradia-viana"] > .estate-property__body > .estate-property__meta > small,
+body[data-site="imobiliaria"] article[data-property-card="moradia-viana"] > .estate-property__body > .estate-property__price > span,
+body[data-site="imobiliaria"] .estate-demo-note,
+body[data-site="imobiliaria"] #sobre > .site-container > .estate-heading > div > .estate-kicker,
+body[data-site="imobiliaria"] #sobre > .site-container > .estate-heading > p,
+body[data-site="imobiliaria"] .estate-process__step:nth-child(1) > span,
+body[data-site="imobiliaria"] .estate-process__step:nth-child(2) > span,
+body[data-site="imobiliaria"] .estate-process__step:nth-child(3) > span,
+body[data-site="imobiliaria"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="imobiliaria"] .estate-contact__inner > div > small,
+body[data-site="imobiliaria"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="portfolio-pessoal"] .portfolio-hero__byline > span:nth-child(1),
+body[data-site="portfolio-pessoal"] .portfolio-hero__byline > span:nth-child(3),
+body[data-site="portfolio-pessoal"] .portfolio-contact__inner > div > small,
+body[data-site="portfolio-pessoal"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="portfolio-pessoal"] .portfolio-work__heading > div > .portfolio-kicker,
+body[data-site="portfolio-pessoal"] .portfolio-work__heading > p,
+body[data-site="portfolio-pessoal"] button[data-project-select="lume-identidade"] > .portfolio-project__art > i,
+body[data-site="portfolio-pessoal"] button[data-project-select="lume-identidade"] > .portfolio-project__art > b,
+body[data-site="portfolio-pessoal"] button[data-project-select="lume-identidade"] > .portfolio-project__art > small,
+body[data-site="portfolio-pessoal"] button[data-project-select="lume-identidade"] > .portfolio-project__art > span,
+body[data-site="portfolio-pessoal"] button[data-project-select="lume-identidade"] > .portfolio-project__caption > small,
+body[data-site="portfolio-pessoal"] button[data-project-select="mesa-direccao"] > .portfolio-project__art > i,
+body[data-site="portfolio-pessoal"] button[data-project-select="mesa-direccao"] > .portfolio-project__art > b,
+body[data-site="portfolio-pessoal"] button[data-project-select="mesa-direccao"] > .portfolio-project__art > small,
+body[data-site="portfolio-pessoal"] button[data-project-select="mesa-direccao"] > .portfolio-project__art > span,
+body[data-site="portfolio-pessoal"] button[data-project-select="mesa-direccao"] > .portfolio-project__caption > small,
+body[data-site="portfolio-pessoal"] button[data-project-select="kalu-digital"] > .portfolio-project__art > i,
+body[data-site="portfolio-pessoal"] button[data-project-select="kalu-digital"] > .portfolio-project__art > b,
+body[data-site="portfolio-pessoal"] button[data-project-select="kalu-digital"] > .portfolio-project__art > small,
+body[data-site="portfolio-pessoal"] button[data-project-select="kalu-digital"] > .portfolio-project__art > span,
+body[data-site="portfolio-pessoal"] button[data-project-select="kalu-digital"] > .portfolio-project__caption > small,
+body[data-site="portfolio-pessoal"] button[data-project-select="raiz-campanha"] > .portfolio-project__caption > small,
+body[data-site="portfolio-pessoal"] .portfolio-case__visual > span,
+body[data-site="portfolio-pessoal"] .portfolio-case__visual > i,
+body[data-site="portfolio-pessoal"] .portfolio-case__copy > .portfolio-kicker,
+body[data-site="portfolio-pessoal"] div:nth-child(1) > dt,
+body[data-site="portfolio-pessoal"] div:nth-child(2) > dt,
+body[data-site="portfolio-pessoal"] .portfolio-case__copy > small,
+body[data-site="portfolio-pessoal"] .portfolio-demo-note,
+body[data-site="portfolio-pessoal"] .portfolio-profile__inner > div:nth-child(2) > .portfolio-kicker,
+body[data-site="portfolio-pessoal"] .portfolio-profile__facts > span:nth-child(1) > b,
+body[data-site="portfolio-pessoal"] .portfolio-profile__facts > span:nth-child(2) > b,
+body[data-site="portfolio-pessoal"] span:nth-child(3) > b,
+body[data-site="portfolio-pessoal"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="loja-online"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="loja-online"] .shop-hero__copy > small,
+body[data-site="loja-online"] .shop-product__art--vase > b,
+body[data-site="loja-online"] article[data-product-card="vaso-luena"] > .shop-product__meta > span:nth-child(1),
+body[data-site="loja-online"] article[data-product-card="vaso-luena"] > .shop-product__meta > span:nth-child(2),
+body[data-site="loja-online"] .shop-product__art--lamp > b,
+body[data-site="loja-online"] article[data-product-card="candeeiro-kasa"] > .shop-product__meta > span:nth-child(1),
+body[data-site="loja-online"] article[data-product-card="candeeiro-kasa"] > .shop-product__meta > span:nth-child(2),
+body[data-site="loja-online"] .shop-product__art--tray > b,
+body[data-site="loja-online"] article[data-product-card="tabuleiro-muxima"] > .shop-product__meta > span:nth-child(1),
+body[data-site="loja-online"] article[data-product-card="tabuleiro-muxima"] > .shop-product__meta > span:nth-child(2),
+body[data-site="loja-online"] .shop-product__art--jug > b,
+body[data-site="loja-online"] article[data-product-card="jarra-muxima"] > .shop-product__meta > span:nth-child(1),
+body[data-site="loja-online"] article[data-product-card="jarra-muxima"] > .shop-product__meta > span:nth-child(2),
+body[data-site="loja-online"] .shop-product__art--basket > b,
+body[data-site="loja-online"] article[data-product-card="cesto-kilombo"] > .shop-product__meta > span:nth-child(1),
+body[data-site="loja-online"] article[data-product-card="cesto-kilombo"] > .shop-product__meta > span:nth-child(2),
+body[data-site="loja-online"] .shop-product__art--cushion > b,
+body[data-site="loja-online"] article[data-product-card="almofada-ndala"] > .shop-product__meta > span:nth-child(1),
+body[data-site="loja-online"] article[data-product-card="almofada-ndala"] > .shop-product__meta > span:nth-child(2),
+body[data-site="loja-online"] .shop-demo-note,
+body[data-site="loja-online"] .shop-story__inner > div:nth-child(2) > p { color: #000000 !important; }
+
+body[data-site="loja-online"] .shop-contact__inner > div > small,
+body[data-site="loja-online"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="salao-beleza"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"],
+body[data-site="salao-beleza"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="salao-beleza"] .site-header__cta,
+body[data-site="salao-beleza"] .beauty-hero__copy > .beauty-kicker,
+body[data-site="salao-beleza"] .beauty-hero__copy > p,
+body[data-site="salao-beleza"] .beauty-hero__signature > span,
+body[data-site="salao-beleza"] article[data-beauty-card="corte-ritual"] > .beauty-service__top > span,
+body[data-site="salao-beleza"] article[data-beauty-card="corte-ritual"] > .beauty-service__top > b,
+body[data-site="salao-beleza"] article[data-beauty-card="cor-luz"] > .beauty-service__top > span,
+body[data-site="salao-beleza"] article[data-beauty-card="cor-luz"] > .beauty-service__top > b,
+body[data-site="salao-beleza"] article[data-beauty-card="ritual-rosto"] > .beauty-service__top > span,
+body[data-site="salao-beleza"] article[data-beauty-card="ritual-rosto"] > .beauty-service__top > b,
+body[data-site="salao-beleza"] article[data-beauty-card="sobrancelhas"] > .beauty-service__top > span,
+body[data-site="salao-beleza"] article[data-beauty-card="sobrancelhas"] > .beauty-service__top > b,
+body[data-site="salao-beleza"] article[data-beauty-card="pausa-maos"] > .beauty-service__top > span,
+body[data-site="salao-beleza"] article[data-beauty-card="pausa-maos"] > .beauty-service__top > b,
+body[data-site="salao-beleza"] .beauty-demo-note,
+body[data-site="salao-beleza"] #sobre > .site-container > .beauty-section-head > div > .beauty-kicker,
+body[data-site="salao-beleza"] #sobre > .site-container > .beauty-section-head > p,
+body[data-site="salao-beleza"] article:nth-child(1) > span,
+body[data-site="salao-beleza"] .beauty-steps > article:nth-child(1) > p,
+body[data-site="salao-beleza"] article:nth-child(2) > span,
+body[data-site="salao-beleza"] .beauty-steps > article:nth-child(2) > p,
+body[data-site="salao-beleza"] article:nth-child(3) > span,
+body[data-site="salao-beleza"] .beauty-steps > article:nth-child(3) > p,
+body[data-site="salao-beleza"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="salao-beleza"] #beauty-booking-form > small,
+body[data-site="salao-beleza"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="barbearia"] #servicos > .site-container > .barber-section-heading > div > .barber-kicker,
+body[data-site="barbearia"] article[data-barber-service-card="corte-classico"] > span,
+body[data-site="barbearia"] article[data-barber-service-card="corte-classico"] > div:nth-child(3) > small,
+body[data-site="barbearia"] article[data-barber-service-card="degrade"] > span,
+body[data-site="barbearia"] article[data-barber-service-card="degrade"] > div:nth-child(3) > small,
+body[data-site="barbearia"] article[data-barber-service-card="barba"] > span,
+body[data-site="barbearia"] article[data-barber-service-card="barba"] > div:nth-child(3) > small,
+body[data-site="barbearia"] article[data-barber-service-card="ritual-completo"] > span,
+body[data-site="barbearia"] article[data-barber-service-card="ritual-completo"] > div:nth-child(3) > small,
+body[data-site="barbearia"] .barber-note,
+body[data-site="barbearia"] #sobre > .site-container > .barber-section-heading > div > .barber-kicker,
+body[data-site="barbearia"] #sobre > .site-container > .barber-section-heading > p,
+body[data-site="barbearia"] .barber-team > div:nth-child(1) > .barber-kicker,
+body[data-site="barbearia"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="barbearia"] #barber-booking-form > small,
+body[data-site="barbearia"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="ginasio"] #servicos > .site-container > .gym-heading > div > .gym-kicker,
+body[data-site="ginasio"] .gym-program:nth-child(1) > span,
+body[data-site="ginasio"] .gym-program:nth-child(2) > span,
+body[data-site="ginasio"] .gym-program:nth-child(3) > span,
+body[data-site="ginasio"] #horarios > .site-container > .gym-heading > div > .gym-kicker,
+body[data-site="ginasio"] #horarios > .site-container > .gym-heading > p,
+body[data-site="ginasio"] button[data-gym-day="Terça"] > span,
+body[data-site="ginasio"] button[data-gym-day="Quarta"] > span,
+body[data-site="ginasio"] button[data-gym-day="Quinta"] > span,
+body[data-site="ginasio"] #gym-day-status,
+body[data-site="ginasio"] article[data-gym-class-card="forca-base"] > div > span,
+body[data-site="ginasio"] article[data-gym-class-card="forca-base"] > div > p,
+body[data-site="ginasio"] .gym-note,
+body[data-site="ginasio"] .gym-space__inner > div:nth-child(1) > .gym-kicker,
+body[data-site="ginasio"] .gym-space__points > article:nth-child(1) > span,
+body[data-site="ginasio"] .gym-space__points > article:nth-child(1) > div > p,
+body[data-site="ginasio"] .gym-space__points > article:nth-child(2) > span,
+body[data-site="ginasio"] .gym-space__points > article:nth-child(2) > div > p,
+body[data-site="ginasio"] .gym-space__points > article:nth-child(3) > span,
+body[data-site="ginasio"] .gym-space__points > article:nth-child(3) > div > p,
+body[data-site="ginasio"] button[data-gym-day="Sexta"] > span,
+body[data-site="ginasio"] button[data-gym-day="Sábado"] > span { color: #000000 !important; }
+
+body[data-site="ginasio"] #gym-trial-form > small,
+body[data-site="ginasio"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="construcao-civil"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"],
+body[data-site="construcao-civil"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="construcao-civil"] .site-header__cta,
+body[data-site="construcao-civil"] figcaption > span,
+body[data-site="construcao-civil"] button[data-build-scope="obra-nova"] > span,
+body[data-site="construcao-civil"] button[data-build-scope="obra-nova"] > small,
+body[data-site="construcao-civil"] button[data-build-scope="obra-nova"] > i,
+body[data-site="construcao-civil"] button[data-build-scope="reabilitacao"] > span,
+body[data-site="construcao-civil"] button[data-build-scope="reabilitacao"] > small,
+body[data-site="construcao-civil"] button[data-build-scope="reabilitacao"] > i,
+body[data-site="construcao-civil"] button[data-build-scope="engenharia"] > span,
+body[data-site="construcao-civil"] button[data-build-scope="engenharia"] > small,
+body[data-site="construcao-civil"] button[data-build-scope="engenharia"] > i,
+body[data-site="construcao-civil"] button[data-build-scope="fiscalizacao"] > span,
+body[data-site="construcao-civil"] button[data-build-scope="fiscalizacao"] > small,
+body[data-site="construcao-civil"] button[data-build-scope="fiscalizacao"] > i,
+body[data-site="construcao-civil"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="construcao-civil"] .site-container > small,
+body[data-site="construcao-civil"] #build-project-form > small,
+body[data-site="construcao-civil"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="escritorio-juridico"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="escritorio-juridico"] .legal-hero__copy > .legal-kicker,
+body[data-site="escritorio-juridico"] .legal-hero__copy > p,
+body[data-site="escritorio-juridico"] .legal-hero__seal > b,
+body[data-site="escritorio-juridico"] .legal-hero__seal > span,
+body[data-site="escritorio-juridico"] .legal-heading > div > .legal-kicker,
+body[data-site="escritorio-juridico"] .legal-heading > p,
+body[data-site="escritorio-juridico"] #legal-panel-empresarial > div > span,
+body[data-site="escritorio-juridico"] .site-container > small,
+body[data-site="escritorio-juridico"] .legal-faq__inner > div:nth-child(1) > .legal-kicker,
+body[data-site="escritorio-juridico"] .legal-faq__inner > div:nth-child(1) > p,
+body[data-site="escritorio-juridico"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="escritorio-juridico"] .legal-contact__warning > span,
+body[data-site="escritorio-juridico"] #legal-contact-form > small,
+body[data-site="escritorio-juridico"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="transportes-logistica"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"],
+body[data-site="transportes-logistica"] #servicos > .site-container > .route-heading > div > .route-kicker,
+body[data-site="transportes-logistica"] #servicos > .site-container > .route-heading > p,
+body[data-site="transportes-logistica"] button[data-route-service="carga"] > span,
+body[data-site="transportes-logistica"] button[data-route-service="carga"] > i,
+body[data-site="transportes-logistica"] button[data-route-service="distribuicao"] > span,
+body[data-site="transportes-logistica"] button[data-route-service="distribuicao"] > i,
+body[data-site="transportes-logistica"] button[data-route-service="operacao"] > span,
+body[data-site="transportes-logistica"] button[data-route-service="operacao"] > i,
+body[data-site="transportes-logistica"] #sobre > .site-container > .route-heading > div > .route-kicker,
+body[data-site="transportes-logistica"] #sobre > .site-container > .route-heading > p,
+body[data-site="transportes-logistica"] article:nth-child(1) > span,
+body[data-site="transportes-logistica"] article:nth-child(2) > span,
+body[data-site="transportes-logistica"] article:nth-child(3) > span,
+body[data-site="transportes-logistica"] .site-container > small,
+body[data-site="transportes-logistica"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="transportes-logistica"] #route-quote-form > small,
+body[data-site="transportes-logistica"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="agencia-turismo"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"],
+body[data-site="agencia-turismo"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="agencia-turismo"] .site-header__cta,
+body[data-site="agencia-turismo"] .tour-hero__copy > .tour-kicker,
+body[data-site="agencia-turismo"] .tour-hero__copy > p,
+body[data-site="agencia-turismo"] .tour-hero__route > span:nth-child(1),
+body[data-site="agencia-turismo"] .tour-hero__route > span:nth-child(3),
+body[data-site="agencia-turismo"] .tour-heading > div > .tour-kicker,
+body[data-site="agencia-turismo"] .tour-heading > p,
+body[data-site="agencia-turismo"] .is-selected > .tour-destination__symbol,
+body[data-site="agencia-turismo"] .is-selected > .tour-destination__body > small,
+body[data-site="agencia-turismo"] .is-selected > .tour-destination__body > span,
+body[data-site="agencia-turismo"] .is-selected > i,
+body[data-site="agencia-turismo"] button[data-tour-destination="kalandula"] > .tour-destination__symbol,
+body[data-site="agencia-turismo"] button[data-tour-destination="kalandula"] > .tour-destination__body > small,
+body[data-site="agencia-turismo"] button[data-tour-destination="kalandula"] > .tour-destination__body > span,
+body[data-site="agencia-turismo"] button[data-tour-destination="kalandula"] > i,
+body[data-site="agencia-turismo"] button[data-tour-destination="benguela"] > .tour-destination__symbol,
+body[data-site="agencia-turismo"] button[data-tour-destination="benguela"] > .tour-destination__body > small,
+body[data-site="agencia-turismo"] button[data-tour-destination="benguela"] > .tour-destination__body > span,
+body[data-site="agencia-turismo"] button[data-tour-destination="benguela"] > i,
+body[data-site="agencia-turismo"] button[data-tour-destination="namibe"] > .tour-destination__symbol,
+body[data-site="agencia-turismo"] button[data-tour-destination="namibe"] > .tour-destination__body > small,
+body[data-site="agencia-turismo"] button[data-tour-destination="namibe"] > .tour-destination__body > span,
+body[data-site="agencia-turismo"] button[data-tour-destination="namibe"] > i,
+body[data-site="agencia-turismo"] button[data-tour-destination="lubango"] > .tour-destination__symbol,
+body[data-site="agencia-turismo"] button[data-tour-destination="lubango"] > .tour-destination__body > small,
+body[data-site="agencia-turismo"] button[data-tour-destination="lubango"] > .tour-destination__body > span,
+body[data-site="agencia-turismo"] button[data-tour-destination="lubango"] > i,
+body[data-site="agencia-turismo"] div > small,
+body[data-site="agencia-turismo"] div:nth-child(2) > .tour-kicker,
+body[data-site="agencia-turismo"] div:nth-child(2) > p,
+body[data-site="agencia-turismo"] .tour-story__steps > span:nth-child(1),
+body[data-site="agencia-turismo"] span:nth-child(1) > b,
+body[data-site="agencia-turismo"] .tour-story__steps > span:nth-child(2),
+body[data-site="agencia-turismo"] .tour-story__steps > span:nth-child(2) > b,
+body[data-site="agencia-turismo"] .tour-story__steps > span:nth-child(3),
+body[data-site="agencia-turismo"] span:nth-child(3) > b,
+body[data-site="agencia-turismo"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="agencia-turismo"] .tour-story__seal,
+body[data-site="agencia-turismo"] #tour-plan-form > small,
+body[data-site="agencia-turismo"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="eventos"] .event-heading > div > .event-kicker,
+body[data-site="eventos"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="eventos"] .site-container > small,
+body[data-site="eventos"] #event-plan-form > small,
+body[data-site="eventos"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="ong"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"],
+body[data-site="ong"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="ong"] .ngo-hero__copy > .ngo-kicker,
+body[data-site="ong"] .ngo-hero__copy > p,
+body[data-site="ong"] .ngo-hero__principles > span:nth-child(1),
+body[data-site="ong"] span:nth-child(1) > b,
+body[data-site="ong"] .ngo-hero__principles > span:nth-child(3),
+body[data-site="ong"] span:nth-child(3) > b,
+body[data-site="ong"] span:nth-child(5),
+body[data-site="ong"] span:nth-child(5) > b,
+body[data-site="ong"] .ngo-hero__seal,
+body[data-site="ong"] .ngo-heading > p,
+body[data-site="ong"] #ngo-panel-educacao > span,
+body[data-site="ong"] .site-container > small,
+body[data-site="ong"] .ngo-approach__inner > div:nth-child(1) > .ngo-kicker,
+body[data-site="ong"] .ngo-approach__inner > div:nth-child(1) > p,
+body[data-site="ong"] article:nth-child(1) > b,
+body[data-site="ong"] article:nth-child(1) > div > p,
+body[data-site="ong"] article:nth-child(2) > b,
+body[data-site="ong"] article:nth-child(2) > div > p,
+body[data-site="ong"] article:nth-child(3) > b,
+body[data-site="ong"] article:nth-child(3) > div > p,
+body[data-site="ong"] .ngo-approach__steps > small,
+body[data-site="ong"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="ong"] .ngo-no-donation > span,
+body[data-site="ong"] #ngo-interest-form > small,
+body[data-site="ong"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="agricultura"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"],
+body[data-site="agricultura"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small,
+body[data-site="agricultura"] .agri-hero__copy > .agri-kicker,
+body[data-site="agricultura"] .agri-hero__copy > p,
+body[data-site="agricultura"] .agri-hero__coordinates > span,
+body[data-site="agricultura"] .agri-hero__coordinates > b,
+body[data-site="agricultura"] #servicos > .site-container > .agri-heading > div > .agri-kicker,
+body[data-site="agricultura"] #servicos > .site-container > .agri-heading > p,
+body[data-site="agricultura"] .agri-stock-label,
+body[data-site="agricultura"] article[data-agri-crop-card="milho"] > .agri-crop__mark[aria-hidden="true"] > i,
+body[data-site="agricultura"] article[data-agri-crop-card="milho"] > .agri-crop__body > span,
+body[data-site="agricultura"] article[data-agri-crop-card="milho"] > .agri-crop__body > p,
+body[data-site="agricultura"] article[data-agri-crop-card="milho"] > .agri-crop__bottom > small,
+body[data-site="agricultura"] article[data-agri-crop-card="feijao"] > .agri-crop__mark[aria-hidden="true"] > i,
+body[data-site="agricultura"] article[data-agri-crop-card="feijao"] > .agri-crop__body > span,
+body[data-site="agricultura"] article[data-agri-crop-card="feijao"] > .agri-crop__body > p,
+body[data-site="agricultura"] article[data-agri-crop-card="feijao"] > .agri-crop__bottom > small,
+body[data-site="agricultura"] article[data-agri-crop-card="mandioca"] > .agri-crop__mark[aria-hidden="true"] > i,
+body[data-site="agricultura"] article[data-agri-crop-card="mandioca"] > .agri-crop__body > span,
+body[data-site="agricultura"] article[data-agri-crop-card="mandioca"] > .agri-crop__body > p,
+body[data-site="agricultura"] article[data-agri-crop-card="mandioca"] > .agri-crop__bottom > small,
+body[data-site="agricultura"] article[data-agri-crop-card="batata-doce"] > .agri-crop__mark[aria-hidden="true"] > i,
+body[data-site="agricultura"] article[data-agri-crop-card="batata-doce"] > .agri-crop__body > span,
+body[data-site="agricultura"] article[data-agri-crop-card="batata-doce"] > .agri-crop__body > p,
+body[data-site="agricultura"] article[data-agri-crop-card="batata-doce"] > .agri-crop__bottom > small,
+body[data-site="agricultura"] article[data-agri-crop-card="horticolas"] > .agri-crop__mark[aria-hidden="true"] > i,
+body[data-site="agricultura"] article[data-agri-crop-card="horticolas"] > .agri-crop__body > span,
+body[data-site="agricultura"] article[data-agri-crop-card="horticolas"] > .agri-crop__body > p,
+body[data-site="agricultura"] article[data-agri-crop-card="horticolas"] > .agri-crop__bottom > small,
+body[data-site="agricultura"] article[data-agri-crop-card="banana"] > .agri-crop__mark[aria-hidden="true"] > i,
+body[data-site="agricultura"] article[data-agri-crop-card="banana"] > .agri-crop__body > span,
+body[data-site="agricultura"] article[data-agri-crop-card="banana"] > .agri-crop__body > p,
+body[data-site="agricultura"] article[data-agri-crop-card="banana"] > .agri-crop__bottom > small,
+body[data-site="agricultura"] #servicos > .site-container > small,
+body[data-site="agricultura"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="agricultura"] #sobre > .site-container > small,
+body[data-site="agricultura"] .agri-request__notice > span,
+body[data-site="agricultura"] #agri-order-form > small,
+body[data-site="agricultura"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="startup-tecnologica"] #servicos > .site-container > .startup-product__heading > div > .startup-kicker,
+body[data-site="startup-tecnologica"] .startup-workspace__top > span:nth-child(1),
+body[data-site="startup-tecnologica"] .startup-demo-badge,
+body[data-site="startup-tecnologica"] .startup-workspace__welcome > div > span,
+body[data-site="startup-tecnologica"] .startup-workspace__date,
+body[data-site="startup-tecnologica"] #startup-tab-visao-geral > span,
+body[data-site="startup-tecnologica"] #startup-tab-projectos,
+body[data-site="startup-tecnologica"] #startup-tab-projectos > span,
+body[data-site="startup-tecnologica"] #startup-tab-equipa,
+body[data-site="startup-tecnologica"] #startup-tab-equipa > span,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-panel__head > div > span,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > p,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-metric-grid > article:nth-child(1) > span,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-metric-grid > article:nth-child(1) > small,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-metric-grid > article:nth-child(2) > span,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-metric-grid > article:nth-child(2) > small,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-task-list > div > small,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-task-list > .startup-task[data-startup-task=""][type="button"]:nth-child(2) > b,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-task-list > .startup-task[data-startup-task=""][type="button"]:nth-child(3) > b,
+body[data-site="startup-tecnologica"] #startup-panel-visao-geral > .startup-task-list > .startup-task[data-startup-task=""][type="button"]:nth-child(4) > b,
+body[data-site="startup-tecnologica"] .startup-demo-note,
+body[data-site="startup-tecnologica"] .startup-step:nth-child(1) > span,
+body[data-site="startup-tecnologica"] .startup-step:nth-child(1) > p,
+body[data-site="startup-tecnologica"] .startup-step:nth-child(2) > span,
+body[data-site="startup-tecnologica"] .startup-step:nth-child(2) > p,
+body[data-site="startup-tecnologica"] .startup-step:nth-child(3) > span,
+body[data-site="startup-tecnologica"] .startup-step:nth-child(3) > p,
+body[data-site="startup-tecnologica"] .site-container > small,
+body[data-site="startup-tecnologica"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="startup-tecnologica"] #startup-demo-form > small,
+body[data-site="startup-tecnologica"] .site-footer__disclaimer,
+body[data-site="startup-tecnologica"] .startup-sidebar__label { color: #ffffff !important; }
+
+body[data-site="curriculo-digital"] .resume-hero__copy > .resume-kicker,
+body[data-site="curriculo-digital"] .resume-hero__copy > p,
+body[data-site="curriculo-digital"] .resume-hero__signature > span:nth-child(1),
+body[data-site="curriculo-digital"] .resume-hero__signature > span:nth-child(3),
+body[data-site="curriculo-digital"] .resume-hero__signature > span:nth-child(5),
+body[data-site="curriculo-digital"] figcaption > span,
+body[data-site="curriculo-digital"] article:nth-child(1) > p,
+body[data-site="curriculo-digital"] article:nth-child(2) > p,
+body[data-site="curriculo-digital"] article:nth-child(3) > p,
+body[data-site="curriculo-digital"] #sobre > .site-container > .resume-section-heading > div > .resume-kicker,
+body[data-site="curriculo-digital"] #sobre > .site-container > .resume-section-heading > p,
+body[data-site="curriculo-digital"] article[data-resume-entry="experiencia-01"] > .resume-entry__body > p,
+body[data-site="curriculo-digital"] article[data-resume-entry="formacao-01"] > .resume-entry__body > p,
+body[data-site="curriculo-digital"] article[data-resume-entry="projecto-01"] > .resume-entry__body > p,
+body[data-site="curriculo-digital"] article[data-resume-entry="experiencia-02"] > .resume-entry__body > p,
+body[data-site="curriculo-digital"] article[data-resume-entry="projecto-02"] > .resume-entry__body > p,
+body[data-site="curriculo-digital"] #resume-filter-status,
+body[data-site="curriculo-digital"] .site-container > small { color: #000000 !important; }
+
+body[data-site="curriculo-digital"] .resume-contact__note > span,
+body[data-site="curriculo-digital"] #resume-contact-form > small,
+body[data-site="curriculo-digital"] .site-footer__disclaimer { color: #ffffff !important; }
+
+/* Keep demo text legible after tabs, filters, cards, and panels change state. */
+body[data-site="restaurante"] .restaurant-menu-item > div > p { color: #6b6259 !important; }
+body[data-site="hotel"] .hotel-room__title > span { color: #626f5e !important; }
+
+body[data-site="escola"] .school-program-tab:not(.is-active) > span { color: #714519 !important; }
+body[data-site="escola"] .school-program-tab.is-active > span { color: #183143 !important; }
+body[data-site="escola"] .school-program-panel > div > span { color: #7b4a1f !important; }
+
+body[data-site="empresa"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small { color: #526176 !important; }
+body[data-site="empresa"] .company-tab:not(.is-active) > span { color: #52645f !important; }
+body[data-site="empresa"] .company-tab.is-active > span { color: #2b796f !important; }
+
+body[data-site="loja-online"] .shop-cart-item > div:first-child > span,
+body[data-site="loja-online"] .shop-cart__note { color: #655c69 !important; }
+body[data-site="barbearia"] .barber-service p { color: #5f564e !important; }
+
+body[data-site="ginasio"] .gym-day > span { color: #506031 !important; }
+body[data-site="ginasio"] .gym-day.is-active > span { color: #d7eaa4 !important; }
+body[data-site="ginasio"] .gym-class > div > span,
+body[data-site="ginasio"] .gym-class > div > p { color: #4a5749 !important; }
+
+body[data-site="escritorio-juridico"] .legal-tab:not(.is-active) > span { color: #514a36 !important; }
+body[data-site="escritorio-juridico"] .legal-tab.is-active > span { color: #d3c793 !important; }
+body[data-site="escritorio-juridico"] .legal-panel > div > span { color: #62593b !important; }
+
+body[data-site="ong"] .ngo-tab:not(.is-active) > span { color: #3d6043 !important; }
+body[data-site="ong"] .ngo-tab.is-active > span { color: #ffffff !important; }
+body[data-site="ong"] .ngo-panel > span { color: #426b4b !important; }
+
+body[data-site="portfolio-pessoal"] .portfolio-hero__index { color: #cbd3b1 !important; }
+body[data-site="curriculo-digital"] .resume-hero__side { color: #526176 !important; }
+body[data-site="curriculo-digital"] .resume-hero__side b { color: #405f91 !important; }
+
+body[data-site="startup-tecnologica"] .startup-tab:not(.is-active),
+body[data-site="startup-tecnologica"] .startup-tab:not(.is-active) > span { color: #525b75 !important; }
+body[data-site="startup-tecnologica"] .startup-tab.is-active { color: #3f4aa7 !important; }
+body[data-site="startup-tecnologica"] .startup-tab.is-active > span { color: #4f5ab5 !important; }
+body[data-site="startup-tecnologica"] .startup-panel__head > div > span,
+body[data-site="startup-tecnologica"] .startup-panel > p,
+body[data-site="startup-tecnologica"] .startup-metric-grid article > span,
+body[data-site="startup-tecnologica"] .startup-metric-grid article > small,
+body[data-site="startup-tecnologica"] .startup-task-list > div > small,
+body[data-site="startup-tecnologica"] .startup-task > span,
+body[data-site="startup-tecnologica"] .startup-task > b,
+body[data-site="startup-tecnologica"] .startup-demo-note { color: #525b75 !important; }
