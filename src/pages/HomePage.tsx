@@ -460,6 +460,23 @@ export default function HomePage() {
             </div>
             <div className="contact-card">
               <div className="contact-card__top"><span>SEDE · CUÍTO, BIÉ, ANGOLA</span><span className="contact-card__pulse" /></div>
+              <div className="contact-card__welcome">
+                <div className="contact-card__welcome-copy">
+                  <span>ANGOBOT DIGITAL AO</span>
+                  <strong>Olá! Vamos conversar sobre a sua ideia?</strong>
+                </div>
+                <div className="contact-card__mascot-wrap" aria-hidden="true">
+                  <img
+                    className="contact-card__mascot"
+                    src="/images/brand/robot-mascot.webp"
+                    alt=""
+                    width={497}
+                    height={777}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
               <p>WhatsApp comercial</p>
               <a href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de solicitar um orçamento para a criação de um website.')}
                 target="_blank" rel="noreferrer" aria-label={`Solicitar orçamento pelo WhatsApp comercial ${WHATSAPP_DISPLAY}`}>{WHATSAPP_DISPLAY}<ArrowUpRight size={18} /></a>
