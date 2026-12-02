@@ -53,9 +53,9 @@ function detectGraphicsMode(): GraphicsMode {
     deviceMemory?: number
     connection?: { saveData?: boolean }
   }
-  const lowMemory = navigatorWithHints.deviceMemory !== undefined && navigatorWithHints.deviceMemory <= 4
-  const fewerCores = navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4
-  if (lowMemory || fewerCores || navigatorWithHints.connection?.saveData) return 'lite'
+  const lowMemory = navigatorWithHints.deviceMemory !== undefined && navigatorWithHints.deviceMemory <= 2
+  // Core counts are often privacy-clamped, so don't disable 3D on capable devices based on that hint.
+  if (lowMemory || navigatorWithHints.connection?.saveData) return 'lite'
 
   try {
     const probe = document.createElement('canvas')
