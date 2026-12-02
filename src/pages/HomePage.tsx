@@ -5,17 +5,14 @@ import {
   Code2,
   Compass,
   Globe,
-  LayoutDashboard,
   MapPin,
   MessageCircle,
   MousePointerClick,
-  PenTool,
   ShieldCheck,
   ShoppingBag,
   RefreshCw,
   Sparkles,
   UserRound,
-  Workflow,
   Zap,
 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
@@ -147,65 +144,23 @@ const conceptProjects = [
   },
 ]
 
-function HeroDashboard() {
+function HeroRobot() {
   return (
-    <div className="hero-visual" aria-label="Ilustração de uma interface digital ANGOBOT">
-      <div className="hero-visual__halo hero-visual__halo--one" />
-      <div className="hero-visual__halo hero-visual__halo--two" />
-      <div className="hero-visual__grid" />
-      <div className="floating-chip floating-chip--top">
-        <span className="floating-chip__icon"><Sparkles size={15} /></span>
-        <span><b>Ideias em movimento</b><small>do conceito ao lançamento</small></span>
+    <div className="hero-visual hero-visual--robot">
+      <img
+        className="hero-visual__image"
+        src="/images/brand/clean-tech-robot.webp"
+        alt="Robot ANGOBOT branco e azul num cenário tecnológico claro."
+        width={1400}
+        height={1400}
+        fetchPriority="high"
+        decoding="async"
+      />
+      <div className="hero-robot-badge">
+        <span className="hero-robot-badge__icon"><Sparkles size={16} aria-hidden="true" /></span>
+        <span><b>Ideias em movimento</b><small>Do conceito à solução digital</small></span>
       </div>
-      <div className="dashboard-mockup">
-        <div className="dashboard-mockup__topbar">
-          <span className="dashboard-mockup__brandmark">A<span>·</span></span>
-          <span className="dashboard-mockup__crumb">ESPAÇO DE TRABALHO <b>/</b> VISÃO GERAL</span>
-          <span className="dashboard-mockup__avatar">A</span>
-        </div>
-        <div className="dashboard-mockup__body">
-          <div className="dashboard-mockup__rail">
-            <span className="rail-dot rail-dot--active"><LayoutDashboard size={14} /></span>
-            <span className="rail-dot"><Globe size={14} /></span>
-            <span className="rail-dot"><Zap size={14} /></span>
-            <span className="rail-divider" />
-            <span className="rail-dot"><Workflow size={14} /></span>
-          </div>
-          <div className="dashboard-mockup__content">
-            <div className="dashboard-mockup__heading">
-              <div><span>O PRÓXIMO PASSO</span><h3>Começa com uma boa ideia.</h3></div>
-              <span className="dashboard-mockup__date">PROJECTO 01 <ArrowUpRight size={13} /></span>
-            </div>
-            <div className="dashboard-mockup__cards">
-              <div className="dash-tile dash-tile--blue">
-                <span className="dash-tile__top"><span>01 / ESTRATÉGIA</span><Compass size={15} /></span>
-                <b>Visão clara.<br />Direcção certa.</b>
-                <span className="dash-tile__bar"><i /></span>
-              </div>
-              <div className="dash-tile dash-tile--light">
-                <span className="dash-tile__top"><span>02 / DESIGN</span><PenTool size={15} /></span>
-                <div className="dash-design-art"><i /><i /><i /><b /></div>
-                <span className="dash-tile__caption">A experiência ganha forma</span>
-              </div>
-              <div className="dash-tile dash-tile--dark">
-                <span className="dash-tile__top"><span>03 / TECNOLOGIA</span><Code2 size={15} /></span>
-                <div className="dash-code"><span>&lt;idea</span> <b>becomes</b><br /><span>&nbsp; digital /&gt;</span></div>
-                <span className="dash-tile__caption">Pronto para o que vem a seguir</span>
-              </div>
-            </div>
-            <div className="dashboard-mockup__footer">
-              <span><i className="status-dot" /> A ideia está a ganhar forma.</span>
-              <span>ANGOBOT DIGITAL AO <b>·</b> 2026</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="floating-chip floating-chip--bottom">
-        <span className="floating-chip__check"><Check size={15} /></span>
-        <span><b>Experiências digitais</b><small>feitas à medida</small></span>
-      </div>
-      <div className="hero-visual__orbit hero-visual__orbit--one" />
-      <div className="hero-visual__orbit hero-visual__orbit--two" />
+      <div className="hero-robot-caption"><span>TECNOLOGIA COM PROPÓSITO</span><i /> FEITO EM ANGOLA</div>
     </div>
   )
 }
@@ -235,7 +190,7 @@ export default function HomePage() {
                 <span>Websites, aplicações e soluções digitais.<br /><b>Um parceiro para o seu próximo passo.</b></span>
               </div>
             </div>
-            <HeroDashboard />
+            <HeroRobot />
           </div>
           <a className="hero-scroll" href="#sobre"><span className="hero-scroll__line" />Desça para descobrir</a>
           <div className="hero-index"><span>01</span><i /> 04</div>
@@ -265,17 +220,27 @@ export default function HomePage() {
               <a className="text-link" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Quero conhecer melhor a vossa abordagem.')}
                 target="_blank" rel="noreferrer">Conheça a nossa abordagem <ArrowUpRight size={16} /></a>
             </div>
-            <div className="about-visual">
+            <div className="about-visual about-visual--brand">
+              <img
+                className="about-visual__image"
+                src="/images/brand/robot-flyer.webp"
+                alt=""
+                width={1400}
+                height={1400}
+                loading="lazy"
+                decoding="async"
+              />
               <div className="about-visual__topline"><span>UMA IDEIA, NOVAS POSSIBILIDADES</span><span>AO · 01</span></div>
-              <div className="about-orbit about-orbit--outer" />
-              <div className="about-orbit about-orbit--inner" />
-              <div className="about-visual__core">
-                <span className="about-visual__symbol">A<span>·</span></span>
-                <span>ANGOBOT<br />DIGITAL AO</span>
+              <div className="about-visual__logo-card">
+                <img
+                  src="/images/brand/angobot-logo.webp"
+                  alt="Logótipo ANGOBOT DIGITAL AO"
+                  width={900}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <div className="about-visual__node about-visual__node--one"><Sparkles size={17} /><span>Ideia</span></div>
-              <div className="about-visual__node about-visual__node--two"><PenTool size={17} /><span>Design</span></div>
-              <div className="about-visual__node about-visual__node--three"><Code2 size={17} /><span>Tecnologia</span></div>
               <div className="about-visual__foot"><span>ESTRATÉGIA <i /> EXECUÇÃO <i /> EVOLUÇÃO</span><ArrowUpRight size={17} /></div>
             </div>
           </div>
