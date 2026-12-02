@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import SiteFooter from './components/SiteFooter'
@@ -8,6 +8,20 @@ import { templates } from './data/templates'
 import { whatsappHref } from './lib/contact'
 import HomePage from './pages/HomePage'
 import TemplatesPage from './pages/TemplatesPage'
+
+const UniversePage = lazy(() => import('./pages/UniversePage'))
+
+function UniverseRouteFallback() {
+  return (
+    <main
+      aria-busy="true"
+      aria-live="polite"
+      style={{ display: 'grid', minHeight: '100vh', placeItems: 'center', color: '#c7e3ff', background: '#08152D' }}
+    >
+      A preparar o universo…
+    </main>
+  )
+}
 
 function RouteScrollManager() {
   const { pathname, hash } = useLocation()
@@ -56,20 +70,30 @@ function NotFoundPage() {
 export default function App() {
   const { pathname } = useLocation()
   const isStandaloneSiteRedirect = pathname.startsWith('/preview/') || /^\/templates\/[^/]+\/?$/.test(pathname)
+  const isUniversePage = /^\/universo\/?$/.test(pathname)
+  const showSiteChrome = !isStandaloneSiteRedirect && !isUniversePage
 
   return (
     <>
       <RouteScrollManager />
-      {!isStandaloneSiteRedirect && <SiteHeader />}
+      {showSiteChrome && <SiteHeader />}
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route
+          path="/universo"
+          element={
+            <Suspense fallback={<UniverseRouteFallback />}>
+              <UniversePage />
+            </Suspense>
+          }
+        />
         <Route path="/templates" element={<TemplatesPage />} />
         <Route path="/templates/:slug" element={<StandaloneSiteRedirect />} />
         <Route path="/preview/:slug" element={<StandaloneSiteRedirect />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      {!isStandaloneSiteRedirect && <SiteFooter />}
-      {!isStandaloneSiteRedirect && <WhatsAppButton />}
+      {showSiteChrome && <SiteFooter />}
+      {showSiteChrome && <WhatsAppButton />}
     </>
   )
 }

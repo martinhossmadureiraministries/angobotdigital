@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { WebsiteTemplate } from '../data/templates'
-import { getTemplateImage } from '../data/templateImages'
+import { getTemplateImage, getTemplatePreviewImage } from '../data/templateImages'
 import TemplateScene from './TemplateScene'
 
 interface TemplatePreviewProps {
@@ -10,6 +10,7 @@ interface TemplatePreviewProps {
 
 export default function TemplatePreview({ template, className = '' }: TemplatePreviewProps) {
   const image = getTemplateImage(template.id)
+  const previewImage = getTemplatePreviewImage(template.id)
   const theme = {
     '--template-accent': template.accent,
     '--template-tint': template.tint,
@@ -43,7 +44,12 @@ export default function TemplatePreview({ template, className = '' }: TemplatePr
           </div>
           <div className={`template-preview-media${image ? '' : ' template-preview-media--illustration'}`}>
             {image
-              ? <img src={image} alt="" loading="lazy" />
+              ? (
+                <picture>
+                  {previewImage && <source srcSet={previewImage} type="image/webp" />}
+                  <img src={image} alt="" loading="lazy" decoding="async" />
+                </picture>
+              )
               : <TemplateScene template={template} />}
             <span className="template-preview-media-label">{template.highlights[0]}</span>
           </div>

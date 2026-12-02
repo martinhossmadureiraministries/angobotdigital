@@ -3,8 +3,8 @@
   .menu-toggle { width: 44px; height: 44px; }
   .site-nav__link { font-size: 16px; }
   .site-nav__mobile-cta { min-height: 48px; font-size: 14px; }
-  .site-footer__links a, .site-footer__links span { min-height: 42px; padding-block: 5px; }
-  .site-footer__bottom a { min-height: 40px; }
+  .site-footer__links a, .site-footer__links span { min-height: 44px; padding-block: 5px; }
+  .site-footer__bottom a { min-height: 44px; }
   .section-heading__description { font-size: 15px; line-height: 1.7; }
   .eyebrow { font-size: 11px; }
   .hero-copy__lead { font-size: 15px; line-height: 1.7; }

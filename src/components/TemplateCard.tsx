@@ -19,7 +19,6 @@ export default function TemplateCard({ template }: TemplateCardProps) {
         href={sitePath}
         target="_blank"
         rel="noreferrer"
-        aria-label={`Abrir o site demonstrativo independente ${template.name} numa nova aba`}
       >
         <TemplatePreview template={template} />
         <span className="template-card-preview-open">Abrir site completo <span aria-hidden="true">↗</span></span>
@@ -35,7 +34,7 @@ export default function TemplateCard({ template }: TemplateCardProps) {
         <p>{template.description}</p>
         <div className="template-card-actions">
           <a className="button button--outline" href={sitePath} target="_blank" rel="noreferrer" aria-label={`Explorar o site demonstrativo independente ${template.name} numa nova aba`}>Explorar o site <span aria-hidden="true">↗</span></a>
-          <a className="button button--primary" href={requestHref} target="_blank" rel="noreferrer" aria-label={`Solicitar orçamento para um website com o modelo ${template.name} pelo WhatsApp`}>Solicitar website com este modelo <span aria-hidden="true">→</span></a>
+          <a className="button button--primary" href={requestHref} target="_blank" rel="noreferrer" aria-label={`Solicitar website com este modelo ${template.name} pelo WhatsApp`}>Solicitar website com este modelo <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
