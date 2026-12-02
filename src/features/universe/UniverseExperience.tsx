@@ -43,11 +43,29 @@ class CanvasBoundary extends Component<CanvasBoundaryProps, { failed: boolean }>
   }
 }
 
+function prefersReducedMotion() {
+  return typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function supportsWebGL2(failIfMajorPerformanceCaveat = false) {
+  if (typeof document === 'undefined') return false
+
+  try {
+    const probe = document.createElement('canvas')
+    const context = probe.getContext('webgl2', { failIfMajorPerformanceCaveat })
+    const supported = Boolean(context)
+    context?.getExtension('WEBGL_lose_context')?.loseContext()
+    return supported
+  } catch {
+    return false
+  }
+}
+
 function detectGraphicsMode(): GraphicsMode {
   if (typeof window === 'undefined' || typeof document === 'undefined') return 'lite'
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reducedMotion) return 'lite'
+  if (prefersReducedMotion()) return 'lite'
 
   const navigatorWithHints = navigator as Navigator & {
     deviceMemory?: number
@@ -57,15 +75,7 @@ function detectGraphicsMode(): GraphicsMode {
   // Core counts are often privacy-clamped, so don't disable 3D on capable devices based on that hint.
   if (lowMemory || navigatorWithHints.connection?.saveData) return 'lite'
 
-  try {
-    const probe = document.createElement('canvas')
-    const context = probe.getContext('webgl2', { failIfMajorPerformanceCaveat: true })
-    const supported = Boolean(context)
-    context?.getExtension('WEBGL_lose_context')?.loseContext()
-    return supported ? '3d' : 'lite'
-  } catch {
-    return 'lite'
-  }
+  return supportsWebGL2(true) ? '3d' : 'lite'
 }
 
 function clamp(value: number, minimum: number, maximum: number) {
@@ -79,6 +89,7 @@ export default function UniverseExperience() {
   const routeDemoId = routeDemoWorld?.id ?? null
   const [phase, setPhase] = useState<ExperiencePhase>(() => routeDemoWorld ? 'explore' : 'intro')
   const [graphicsMode, setGraphicsMode] = useState<GraphicsMode>('lite')
+  const [canTry3d, setCanTry3d] = useState(false)
   const [pageVisible, setPageVisible] = useState(() => typeof document === 'undefined' || document.visibilityState === 'visible')
   const [canvasRequested, setCanvasRequested] = useState(false)
   const [canvasReady, setCanvasReady] = useState(false)
@@ -104,18 +115,31 @@ export default function UniverseExperience() {
   }, [])
 
   useEffect(() => {
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const motionPreference = typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null
     const syncMotionPreference = () => {
-      if (motionPreference.matches) {
+      const reducedMotion = Boolean(motionPreference?.matches)
+      setCanTry3d(!reducedMotion && supportsWebGL2())
+      if (reducedMotion) {
         setGraphicsMode('lite')
         setCanvasRequested(false)
         setPhase((current) => current === 'intro' ? 'intro' : 'explore')
       }
     }
 
+    setCanTry3d(!Boolean(motionPreference?.matches) && supportsWebGL2())
     setGraphicsMode(detectGraphicsMode())
-    motionPreference.addEventListener('change', syncMotionPreference)
-    return () => motionPreference.removeEventListener('change', syncMotionPreference)
+    if (!motionPreference) return
+
+    if (typeof motionPreference.addEventListener === 'function') {
+      motionPreference.addEventListener('change', syncMotionPreference)
+      return () => motionPreference.removeEventListener('change', syncMotionPreference)
+    }
+
+    // Legacy Safari versions expose addListener instead of EventTarget listeners.
+    motionPreference.addListener(syncMotionPreference)
+    return () => motionPreference.removeListener(syncMotionPreference)
   }, [])
 
   useEffect(() => {
@@ -197,7 +221,7 @@ export default function UniverseExperience() {
       setPhase('entering')
     } else {
       setCanvasRequested(false)
-      setPhase(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'explore' : 'entering')
+      setPhase(prefersReducedMotion() ? 'explore' : 'entering')
     }
   }, [])
 
@@ -343,6 +367,13 @@ export default function UniverseExperience() {
     setCanvasRequested(false)
     setPhase('explore')
   }, [])
+  const try3dMode = useCallback(() => {
+    if (!canTry3d) return
+    setCanvasReady(false)
+    setCanvasRequested(true)
+    setGraphicsMode('3d')
+    setPhase('entering')
+  }, [canTry3d])
   const handleCanvasError = useCallback(() => {
     setGraphicsMode('lite')
     setCanvasRequested(false)
@@ -417,11 +448,13 @@ export default function UniverseExperience() {
             activeRegionId={activeRegionId}
             selectedWorld={selectedWorld}
             graphicsMode={graphicsMode}
+            canTry3d={canTry3d}
             onSelectRegion={handleSelectRegion}
             onSelectWorld={handleSelectWorld}
             onEnterDemo={openDemo}
             onReturnToMap={returnToMap}
             onUseLightMode={switchToLightMode}
+            onTry3d={try3dMode}
           />
         )}
       </div>

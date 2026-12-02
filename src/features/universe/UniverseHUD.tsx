@@ -49,11 +49,13 @@ interface UniverseHUDProps {
   activeRegionId: UniverseRegionId
   selectedWorld: UniverseWorldId | null
   graphicsMode: GraphicsMode
+  canTry3d: boolean
   onSelectRegion: (id: UniverseRegionId) => void
   onSelectWorld: (id: UniverseWorldId) => void
   onEnterDemo: (id: UniverseWorldId) => void
   onReturnToMap: () => void
   onUseLightMode: () => void
+  onTry3d: () => void
 }
 
 const worldIcons: Record<UniverseWorldIconKey, LucideIcon> = {
@@ -88,11 +90,13 @@ export default function UniverseHUD({
   activeRegionId,
   selectedWorld,
   graphicsMode,
+  canTry3d,
   onSelectRegion,
   onSelectWorld,
   onEnterDemo,
   onReturnToMap,
   onUseLightMode,
+  onTry3d,
 }: UniverseHUDProps) {
   const activeWorld = getUniverseWorld(selectedWorld)
   const activeRegion = universeRegions.find((region) => region.id === activeRegionId) ?? universeRegions[0]
@@ -153,11 +157,15 @@ export default function UniverseHUD({
             <span className="universe-explorer-panel__eyebrow"><Map size={12} /> CARTOGRAFIA DIGITAL</span>
             <strong>20 mundos <i /> 5 regiões</strong>
           </div>
-          {graphicsMode === '3d' && (
-            <button className="universe-light-mode" type="button" onClick={onUseLightMode} aria-label="Usar modo gráfico leve">
+          {graphicsMode === '3d' ? (
+            <button className="universe-light-mode" type="button" onClick={onUseLightMode}>
               <Zap size={13} /> Leve
             </button>
-          )}
+          ) : canTry3d ? (
+            <button className="universe-light-mode" type="button" onClick={onTry3d}>
+              <Zap size={13} /> Tentar 3D
+            </button>
+          ) : null}
         </div>
 
         <nav ref={regionTabsRef} className="universe-region-tabs" aria-label="Regiões do universo">
