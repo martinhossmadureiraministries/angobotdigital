@@ -1,0 +1,115 @@
+{
+  "brand": "VÉRTICE LEGAL",
+  "mark": "VL",
+  "descriptor": "Consultoria jurídica",
+  "layout": "legal",
+  "accent": "#9D8754",
+  "image": "/images/templates/detail-escritorio-juridico.jpg",
+  "imageAlt": "Advogada conversa com um colega num escritório jurídico contemporâneo.",
+  "eyebrow": "DIREITO · RIGOR · PROXIMIDADE",
+  "headline": "Clareza jurídica para decisões importantes.",
+  "lead": "Apoio jurídico prestado com rigor, confidencialidade e explicações compreensíveis em cada etapa.",
+  "primary": "Conhecer as áreas de prática",
+  "secondary": "Solicitar uma conversa",
+  "nav": [
+    [
+      "Áreas de prática",
+      "servicos"
+    ],
+    [
+      "O escritório",
+      "sobre"
+    ],
+    [
+      "Contactos",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Análise cuidada",
+    "Comunicação clara",
+    "Acompanhamento responsável"
+  ],
+  "sectionEyebrow": "ÁREAS DE PRÁTICA",
+  "sectionTitle": "Orientação adequada ao contexto de cada caso.",
+  "sectionIntro": "Conheça as áreas de apoio e confirme com um profissional habilitado se o escritório pode acompanhar a sua situação.",
+  "cards": [
+    {
+      "eyebrow": "EMPRESARIAL",
+      "title": "Apoio a organizações",
+      "text": "Orientação em matérias societárias, contratuais e de funcionamento empresarial."
+    },
+    {
+      "eyebrow": "CÍVEL",
+      "title": "Aconselhamento e representação",
+      "text": "Análise de questões e preparação de próximos passos, de acordo com a lei aplicável."
+    },
+    {
+      "eyebrow": "CONTRATOS",
+      "title": "Relações bem documentadas",
+      "text": "Revisão e elaboração de documentos para apoiar decisões informadas."
+    }
+  ],
+  "storyEyebrow": "O ESCRITÓRIO",
+  "storyTitle": "Rigor profissional com espaço para ouvir.",
+  "storyCopy": "Cada situação merece análise própria e informação confidencial. Este exemplo não presta aconselhamento jurídico e as áreas de prática e credenciais devem ser confirmadas pelo escritório real.",
+  "contactTitle": "Como podemos orientar a sua questão?",
+  "contactCopy": "Partilhe apenas informação inicial. Não inclua dados sensíveis neste formulário demonstrativo.",
+  "legalAreas": [
+    {
+      "id": "empresarial",
+      "name": "Direito empresarial",
+      "summary": "Apoio a decisões e relações jurídicas de organizações.",
+      "topics": [
+        "Sociedades e governação",
+        "Contratos comerciais",
+        "Questões de funcionamento empresarial"
+      ]
+    },
+    {
+      "id": "civil",
+      "name": "Direito civil",
+      "summary": "Análise de situações entre pessoas e entidades privadas.",
+      "topics": [
+        "Obrigações e contratos",
+        "Responsabilidade civil",
+        "Orientação sobre procedimentos"
+      ]
+    },
+    {
+      "id": "trabalho",
+      "name": "Direito do trabalho",
+      "summary": "Informação sobre relações laborais e documentação associada.",
+      "topics": [
+        "Relações de trabalho",
+        "Políticas internas",
+        "Questões laborais"
+      ]
+    },
+    {
+      "id": "imobiliario",
+      "name": "Direito imobiliário",
+      "summary": "Acompanhamento jurídico relacionado com imóveis e documentação.",
+      "topics": [
+        "Análise documental",
+        "Contratos de uso ou transmissão",
+        "Diligências a confirmar"
+      ]
+    }
+  ],
+  "legalQuestions": [
+    {
+      "question": "Este formulário cria uma relação advogado-cliente?",
+      "answer": "Não. É apenas uma demonstração e não estabelece uma relação profissional nem qualquer mandato."
+    },
+    {
+      "question": "Devo enviar documentos ou dados confidenciais?",
+      "answer": "Não. Não envie documentos, dados sensíveis, prazos processuais ou informação confidencial através desta demonstração."
+    },
+    {
+      "question": "O conteúdo deste site é aconselhamento jurídico?",
+      "answer": "Não. O conteúdo é informativo e não substitui aconselhamento prestado por um profissional habilitado após análise do caso."
+    }
+  ],
+  "legalNote": "Áreas de prática, credenciais e serviços devem ser confirmados pelo escritório. Não inclua informação confidencial neste pedido demonstrativo."
+}

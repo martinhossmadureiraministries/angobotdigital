@@ -1,0 +1,4 @@
+/* Harvest catalogue filters and crop requests. */
+.site-agriculture .agri-filters button:focus-visible,.site-agriculture .agri-crop:focus-visible,.site-agriculture .agri-request :is(input,select,textarea,button):focus-visible{outline:3px solid #728d48;outline-offset:3px}
+.site-agriculture .agri-filters button[aria-pressed="true"]{color:#fff;background:#5b7640}.site-agriculture .agri-crop[aria-pressed="true"],.site-agriculture .agri-crop.is-selected{background:#f0f2e7;border-color:#829451}
+.site-agriculture .agri-stock-label{display:inline-flex;align-items:center;gap:6px}

@@ -1,0 +1,13 @@
+/* 02 · Restaurante — fotografia imersiva, menu de revista, ritmo quente. */
+.site-restaurante { --demo-reveal-offset:18px; --demo-reveal-ease:cubic-bezier(.22,.68,0,1.2); }
+.site-restaurante .restaurant-hero { min-height:min(780px,90svh); }
+.site-restaurante .restaurant-hero__copy { max-width:670px;animation:restaurant-title-in .9s cubic-bezier(.2,.8,.2,1) both; }
+.site-restaurante .restaurant-hero h1 { max-width:9.5ch;font-size:clamp(54px,7.3vw,94px); }
+.site-restaurante .restaurant-hero__photo img { transform-origin:70% 48%;animation:restaurant-photo-drift 28s ease-in-out infinite alternate; }
+.site-restaurante .restaurant-menu { background:linear-gradient(180deg,#fbf8f2,#f3ecdf); }
+.site-restaurante .restaurant-menu__heading h2 { max-width:10ch; }
+.site-restaurante .restaurant-menu-item { border-bottom-style:dotted; }
+.site-restaurante .restaurant-hours { border:1px solid rgba(229,173,128,.24);box-shadow:0 18px 45px rgba(51,38,30,.15); }
+@keyframes restaurant-title-in { from {opacity:0;transform:translateY(24px)} to {opacity:1;transform:translateY(0)} }
+@keyframes restaurant-photo-drift { from {transform:scale(1)} to {transform:scale(1.08)} }
+@media(prefers-reduced-motion:reduce) { .site-restaurante .restaurant-hero__copy,.site-restaurante .restaurant-hero__photo img {animation:none} }

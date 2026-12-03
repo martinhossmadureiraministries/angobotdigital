@@ -1,0 +1,110 @@
+{
+  "brand": "CASA LUENA",
+  "mark": "CL",
+  "descriptor": "Estadia com tempo e tranquilidade",
+  "layout": "hotel",
+  "accent": "#66836F",
+  "image": "/images/templates/detail-hotel.jpg",
+  "imageAlt": "Quarto de hotel tranquilo com cama branca, luz natural e vista para o jardim.",
+  "eyebrow": "HOSPITALIDADE · CONFORTO · PAUSA",
+  "headline": "Chegue. Respire. Sinta-se em casa.",
+  "lead": "Um espaço tranquilo para descansar, trabalhar e descobrir o que existe à sua volta, com atenção aos detalhes de cada estadia.",
+  "primary": "Ver os quartos",
+  "secondary": "Consultar datas",
+  "nav": [
+    [
+      "A estadia",
+      "servicos"
+    ],
+    [
+      "A casa",
+      "sobre"
+    ],
+    [
+      "Disponibilidade",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Ambientes serenos",
+    "Acolhimento próximo",
+    "Estadia flexível"
+  ],
+  "sectionEyebrow": "A ESTADIA",
+  "sectionTitle": "Tudo o que precisa para abrandar.",
+  "sectionIntro": "Conheça os espaços e serviços pensados para que cada visita tenha o seu próprio ritmo.",
+  "cards": [
+    {
+      "eyebrow": "QUARTOS",
+      "title": "Conforto para descansar",
+      "text": "Quartos acolhedores, luz natural e o essencial para uma noite tranquila."
+    },
+    {
+      "eyebrow": "ESPAÇOS",
+      "title": "Lugares para estar",
+      "text": "Áreas comuns para uma pausa, uma leitura ou uma conversa sem pressa."
+    },
+    {
+      "eyebrow": "SERVIÇO",
+      "title": "Apoio ao longo da estadia",
+      "text": "Uma equipa disponível para ajudar a planear a visita e responder a questões."
+    }
+  ],
+  "storyEyebrow": "A CASA LUENA",
+  "storyTitle": "O cuidado sente-se nos pequenos detalhes.",
+  "storyCopy": "Da recepção à preparação do quarto, cada gesto procura tornar a estadia simples e confortável. A Casa Luena é um conceito de hospitalidade criado para receber diferentes formas de viajar.",
+  "contactTitle": "Encontre as datas certas para si.",
+  "contactCopy": "Envie-nos as datas pretendidas e o tipo de estadia. A disponibilidade deve ser confirmada pela equipa.",
+  "rooms": [
+    {
+      "id": "jardim",
+      "name": "Quarto Jardim",
+      "kind": "Clássico",
+      "capacity": 2,
+      "description": "Um espaço sereno, com luz natural e uma pequena área de estar.",
+      "amenities": [
+        "Cama de casal",
+        "Área de leitura",
+        "Pequeno-almoço"
+      ]
+    },
+    {
+      "id": "varanda",
+      "name": "Quarto Varanda",
+      "kind": "Vista aberta",
+      "capacity": 2,
+      "description": "Mais espaço para abrandar, trabalhar ou simplesmente apreciar a manhã.",
+      "amenities": [
+        "Varanda privada",
+        "Cama de casal",
+        "Pequeno-almoço"
+      ]
+    },
+    {
+      "id": "familia",
+      "name": "Suite Familiar",
+      "kind": "Estadia prolongada",
+      "capacity": 4,
+      "description": "Uma configuração flexível para famílias ou pequenas estadias em grupo.",
+      "amenities": [
+        "Quarto e sala",
+        "Até quatro hóspedes",
+        "Pequeno-almoço"
+      ]
+    }
+  ],
+  "stayFeatures": [
+    {
+      "title": "Recepção atenta",
+      "text": "Apoio antes da chegada e durante a estadia."
+    },
+    {
+      "title": "Pequeno-almoço",
+      "text": "Opções a confirmar de acordo com a época e a reserva."
+    },
+    {
+      "title": "Espaço de pausa",
+      "text": "Áreas comuns para ler, conversar ou planear o dia."
+    }
+  ]
+}

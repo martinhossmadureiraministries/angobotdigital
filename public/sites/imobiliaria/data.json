@@ -1,0 +1,192 @@
+{
+  "brand": "MARGEM URBANA",
+  "mark": "MU",
+  "descriptor": "Imobiliário e consultoria",
+  "layout": "real-estate",
+  "accent": "#B68B60",
+  "image": "/images/templates/detail-imobiliaria.jpg",
+  "imageAlt": "Sala contemporânea e luminosa com vista para a cidade e o mar.",
+  "eyebrow": "ESPAÇOS · PROJECTOS · POSSIBILIDADES",
+  "headline": "O próximo capítulo começa num espaço.",
+  "lead": "Ajudamos a explorar imóveis e oportunidades com informação organizada, acompanhamento próximo e atenção ao que realmente procura.",
+  "primary": "Explorar oportunidades",
+  "secondary": "Conversar com um consultor",
+  "nav": [
+    [
+      "Imóveis",
+      "servicos"
+    ],
+    [
+      "A equipa",
+      "sobre"
+    ],
+    [
+      "Contactos",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Pesquisa acompanhada",
+    "Informação organizada",
+    "Decisões com contexto"
+  ],
+  "sectionEyebrow": "IMÓVEIS E SERVIÇOS",
+  "sectionTitle": "Encontre opções que fazem sentido para si.",
+  "sectionIntro": "Cada imóvel deve ser apresentado com dados verificáveis, imagens actuais e condições claramente explicadas.",
+  "cards": [
+    {
+      "eyebrow": "COMPRA",
+      "title": "Explore com orientação",
+      "text": "Organize preferências, localização e orçamento antes de comparar opções."
+    },
+    {
+      "eyebrow": "ARRENDAMENTO",
+      "title": "Procure o espaço certo",
+      "text": "Conheça os elementos importantes a confirmar antes de visitar ou candidatar-se."
+    },
+    {
+      "eyebrow": "CONSULTORIA",
+      "title": "Acompanhamento em cada etapa",
+      "text": "Receba apoio para compreender os passos e documentos envolvidos na decisão."
+    }
+  ],
+  "storyEyebrow": "MARGEM URBANA",
+  "storyTitle": "O valor de um imóvel também está na forma como se vive nele.",
+  "storyCopy": "A nossa abordagem começa por compreender a finalidade, o estilo de vida e as prioridades de cada cliente. As imagens e informações desta demonstração não correspondem a imóveis anunciados.",
+  "contactTitle": "Conte-nos o que procura.",
+  "contactCopy": "Partilhe o tipo de espaço e as características que são importantes para si.",
+  "propertyPurposeOptions": [
+    "Comprar",
+    "Arrendar"
+  ],
+  "propertyTypeOptions": [
+    "Apartamento",
+    "Moradia",
+    "Escritório"
+  ],
+  "propertyAreaOptions": [
+    "Talatona",
+    "Ingombota",
+    "Kilamba",
+    "Viana"
+  ],
+  "properties": [
+    {
+      "id": "apartamento-talatona",
+      "title": "Apartamento com varanda ampla",
+      "type": "Apartamento",
+      "purpose": "Comprar",
+      "areaName": "Talatona",
+      "size": "148 m²",
+      "bedrooms": 3,
+      "price": "Sob consulta",
+      "reference": "MU-031",
+      "features": [
+        "Varanda",
+        "Estacionamento",
+        "Portaria"
+      ],
+      "visual": "apartment"
+    },
+    {
+      "id": "casa-talatona",
+      "title": "Moradia com pátio interior",
+      "type": "Moradia",
+      "purpose": "Comprar",
+      "areaName": "Talatona",
+      "size": "260 m²",
+      "bedrooms": 4,
+      "price": "Sob consulta",
+      "reference": "MU-024",
+      "features": [
+        "Pátio",
+        "Suite principal",
+        "Garagem"
+      ],
+      "visual": "house"
+    },
+    {
+      "id": "apartamento-ingombota",
+      "title": "Apartamento renovado perto do centro",
+      "type": "Apartamento",
+      "purpose": "Arrendar",
+      "areaName": "Ingombota",
+      "size": "96 m²",
+      "bedrooms": 2,
+      "price": "Condições a confirmar",
+      "reference": "MU-018",
+      "features": [
+        "Varanda",
+        "Elevador",
+        "Boa luz natural"
+      ],
+      "visual": "apartment"
+    },
+    {
+      "id": "apartamento-kilamba",
+      "title": "Apartamento familiar com áreas generosas",
+      "type": "Apartamento",
+      "purpose": "Comprar",
+      "areaName": "Kilamba",
+      "size": "112 m²",
+      "bedrooms": 3,
+      "price": "Sob consulta",
+      "reference": "MU-042",
+      "features": [
+        "Arrumação",
+        "Estacionamento",
+        "Zona residencial"
+      ],
+      "visual": "apartment"
+    },
+    {
+      "id": "escritorio-viana",
+      "title": "Espaço de trabalho versátil",
+      "type": "Escritório",
+      "purpose": "Arrendar",
+      "areaName": "Viana",
+      "size": "175 m²",
+      "bedrooms": 0,
+      "price": "Condições a confirmar",
+      "reference": "MU-055",
+      "features": [
+        "Área aberta",
+        "Acesso fácil",
+        "Configuração flexível"
+      ],
+      "visual": "office"
+    },
+    {
+      "id": "moradia-viana",
+      "title": "Moradia térrea com espaço exterior",
+      "type": "Moradia",
+      "purpose": "Arrendar",
+      "areaName": "Viana",
+      "size": "205 m²",
+      "bedrooms": 3,
+      "price": "Condições a confirmar",
+      "reference": "MU-063",
+      "features": [
+        "Espaço exterior",
+        "Cozinha ampla",
+        "Estacionamento"
+      ],
+      "visual": "house"
+    }
+  ],
+  "realEstateSteps": [
+    {
+      "title": "Perceber o que procura",
+      "text": "Defina finalidade, zonas e características importantes para si."
+    },
+    {
+      "title": "Organizar possibilidades",
+      "text": "Compare informação e prepare perguntas antes de visitar."
+    },
+    {
+      "title": "Confirmar cada detalhe",
+      "text": "Verifique documentos, condições e disponibilidade com o responsável."
+    }
+  ],
+  "propertyNote": "Exemplos demonstrativos; não representam anúncios. Localização, preço, documentação e disponibilidade devem ser confirmados."
+}

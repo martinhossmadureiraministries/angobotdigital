@@ -1,0 +1,134 @@
+{
+  "brand": "TERRA NOBRE",
+  "mark": "TN",
+  "descriptor": "Produção agrícola & abastecimento",
+  "layout": "agriculture",
+  "accent": "#648747",
+  "image": "/images/templates/detail-agricultura.jpg",
+  "imageAlt": "Agricultores angolanos a acompanhar culturas verdes na província do Bié.",
+  "eyebrow": "TERRA · PRODUÇÃO · FUTURO",
+  "headline": "Da terra para a mesa, com cuidado em cada etapa.",
+  "lead": "Uma operação agrícola que valoriza o solo, o trabalho no campo e relações de abastecimento bem planeadas.",
+  "primary": "Conhecer a produção",
+  "secondary": "Falar com a equipa",
+  "nav": [
+    [
+      "Produção",
+      "servicos"
+    ],
+    [
+      "A empresa",
+      "sobre"
+    ],
+    [
+      "Parcerias",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Gestão responsável",
+    "Produção planeada",
+    "Relações de proximidade"
+  ],
+  "sectionEyebrow": "O QUE CULTIVAMOS",
+  "sectionTitle": "Produzir com atenção à origem.",
+  "sectionIntro": "Conheça as áreas de produção e confirme épocas, volumes e condições de fornecimento com a equipa.",
+  "cards": [
+    {
+      "eyebrow": "CULTIVO",
+      "title": "Planeamento da produção",
+      "text": "Organização de culturas e recursos de acordo com o calendário e as condições locais."
+    },
+    {
+      "eyebrow": "ABASTECIMENTO",
+      "title": "Ligação a parceiros",
+      "text": "Coordenação entre produção, armazenamento e necessidades dos compradores."
+    },
+    {
+      "eyebrow": "DESENVOLVIMENTO",
+      "title": "Cuidar do ciclo produtivo",
+      "text": "Atenção às práticas, aos recursos e à melhoria contínua de cada etapa."
+    }
+  ],
+  "storyEyebrow": "O NOSSO COMPROMISSO",
+  "storyTitle": "Valorizar a terra é valorizar quem dela vive.",
+  "storyCopy": "A Terra Nobre é um conceito de empresa agrícola que procura equilibrar produção, cuidado e relações comerciais transparentes. Culturas, certificações e capacidade de fornecimento devem ser confirmadas pela empresa real.",
+  "contactTitle": "Procura um parceiro de produção?",
+  "contactCopy": "Indique os produtos, quantidades e períodos de que precisa para iniciarmos uma conversa.",
+  "agriCategories": [
+    "Todos",
+    "Grãos",
+    "Raízes e tubérculos",
+    "Hortícolas",
+    "Fruta"
+  ],
+  "agriCrops": [
+    {
+      "id": "milho",
+      "name": "Milho",
+      "category": "Grãos",
+      "description": "Exemplo de produto para planeamento de fornecimento e distribuição.",
+      "unit": "Sacos ou kg",
+      "symbol": "M"
+    },
+    {
+      "id": "feijao",
+      "name": "Feijão",
+      "category": "Grãos",
+      "description": "Converse sobre formato, volume e requisitos de acondicionamento.",
+      "unit": "Sacos ou kg",
+      "symbol": "F"
+    },
+    {
+      "id": "mandioca",
+      "name": "Mandioca",
+      "category": "Raízes e tubérculos",
+      "description": "Uma linha de produto demonstrativa para pedidos por volume.",
+      "unit": "Kg ou tonelada",
+      "symbol": "M"
+    },
+    {
+      "id": "batata-doce",
+      "name": "Batata-doce",
+      "category": "Raízes e tubérculos",
+      "description": "Planeie a procura e confirme disponibilidade antes de qualquer acordo.",
+      "unit": "Kg ou tonelada",
+      "symbol": "B"
+    },
+    {
+      "id": "horticolas",
+      "name": "Hortícolas",
+      "category": "Hortícolas",
+      "description": "Categoria variável, sujeita a época, colheita e confirmação.",
+      "unit": "Caixas ou kg",
+      "symbol": "H"
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "category": "Fruta",
+      "description": "Produto exemplificativo; variedade e condições devem ser confirmadas.",
+      "unit": "Caixas ou kg",
+      "symbol": "B"
+    }
+  ],
+  "agriStages": [
+    {
+      "title": "Preparar",
+      "text": "Planear a área, os recursos e as necessidades de cultivo."
+    },
+    {
+      "title": "Cultivar",
+      "text": "Acompanhar o desenvolvimento e adaptar o trabalho às condições locais."
+    },
+    {
+      "title": "Colher",
+      "text": "Organizar a colheita, a triagem e a preparação do produto."
+    },
+    {
+      "title": "Distribuir",
+      "text": "Confirmar volumes, acondicionamento, destino e calendário."
+    }
+  ],
+  "agriNote": "Culturas, colheitas, quantidades, preços, certificações e capacidade de entrega são exemplos e devem ser confirmados pela operação agrícola."
+}

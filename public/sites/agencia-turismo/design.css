@@ -1,0 +1,12 @@
+/* 15 · Turismo — caderno de viagem, rotas e destinos em arco. */
+.site-tourism { --demo-reveal-offset:30px; --demo-reveal-ease:cubic-bezier(.16,1,.3,1); }
+.site-tourism .tour-hero { background:linear-gradient(140deg,#e3efe7,#fbfaf3 64%); }
+.site-tourism .tour-hero h1 { max-width:9ch;font:500 clamp(51px,7vw,88px)/.98 Georgia,serif; }
+.site-tourism .tour-hero__visual img { border-radius:50% 50% 4px 4px; }
+.site-tourism .tour-hero__compass { animation:tour-compass-turn 24s linear infinite; }
+.site-tourism .tour-planner__grid { gap:44px; }
+.site-tourism .tour-destination { padding-block:20px;transition:transform .22s ease,background .22s ease; }
+.site-tourism .tour-destination:hover { transform:translateX(6px); }
+.site-tourism .tour-shortlist { border-radius:2px 24px 2px 2px; }
+@keyframes tour-compass-turn { to {transform:rotate(360deg)} }
+@media(prefers-reduced-motion:reduce) { .site-tourism .tour-hero__compass {animation:none} }

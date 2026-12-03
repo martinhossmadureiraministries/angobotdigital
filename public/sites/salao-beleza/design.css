@@ -1,0 +1,11 @@
+/* 09 · Salão de beleza — ritual sensorial, blush suave e arcos. */
+.site-beauty { --demo-reveal-offset:30px; --demo-reveal-ease:cubic-bezier(.22,.68,0,1.2); }
+.site-beauty .beauty-hero { background:radial-gradient(ellipse at 74% 38%,rgba(224,155,176,.2),transparent 26rem),#fbf0f3; }
+.site-beauty .beauty-hero h1 { max-width:9ch;font:500 clamp(49px,6.7vw,84px)/1.02 Georgia,serif; }
+.site-beauty .beauty-hero__image img { border-radius:50% 50% 5px 5px; }
+.site-beauty .beauty-hero__monogram { color:rgba(184,110,134,.13);animation:beauty-monogram-drift 8s ease-in-out infinite; }
+.site-beauty .beauty-service { border-radius:24px 4px; }
+.site-beauty .beauty-service.is-selected { box-shadow:0 16px 40px rgba(139,80,101,.17); }
+.site-beauty .beauty-booking form { border-radius:18px; }
+@keyframes beauty-monogram-drift { 50% {transform:translateY(-9px) rotate(4deg)} }
+@media(prefers-reduced-motion:reduce) { .site-beauty .beauty-hero__monogram {animation:none} }

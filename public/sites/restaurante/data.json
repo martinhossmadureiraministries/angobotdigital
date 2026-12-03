@@ -1,0 +1,148 @@
+{
+  "brand": "MESA MIMBA",
+  "mark": "MM",
+  "descriptor": "Cozinha de inspiração angolana",
+  "layout": "restaurant",
+  "accent": "#D76B3E",
+  "image": "/images/templates/detail-restaurante.jpg",
+  "imageAlt": "Pratos de inspiração angolana servidos numa mesa acolhedora de restaurante.",
+  "eyebrow": "COZINHA · ENCONTROS · SABOR",
+  "headline": "À mesa, cada encontro tem a sua história.",
+  "lead": "Uma cozinha feita para partilhar, com ingredientes da estação, receitas cheias de memória e espaço para ficar mais um pouco.",
+  "primary": "Explorar o menu",
+  "secondary": "Reservar uma mesa",
+  "nav": [
+    [
+      "Menu",
+      "servicos"
+    ],
+    [
+      "O espaço",
+      "sobre"
+    ],
+    [
+      "Reservas",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Cozinha de estação",
+    "Pratos para partilhar",
+    "Ambiente descontraído"
+  ],
+  "sectionEyebrow": "DA NOSSA COZINHA",
+  "sectionTitle": "Sabores familiares, apresentados de outra forma.",
+  "sectionIntro": "O menu muda com a estação e dá destaque a ingredientes e combinações que merecem ser descobertos.",
+  "cards": [
+    {
+      "eyebrow": "ENTRADAS",
+      "title": "Começar pelo centro da mesa",
+      "text": "Pequenos pratos para abrir a conversa e provar um pouco de cada coisa."
+    },
+    {
+      "eyebrow": "PRATOS PRINCIPAIS",
+      "title": "Cozinha para saborear sem pressa",
+      "text": "Receitas preparadas no dia, com opções para diferentes gostos e ocasiões."
+    },
+    {
+      "eyebrow": "PARA TERMINAR",
+      "title": "Um último momento doce",
+      "text": "Sobremesas simples e bebidas para prolongar o encontro à mesa."
+    }
+  ],
+  "storyEyebrow": "MAIS DO QUE UMA REFEIÇÃO",
+  "storyTitle": "Um lugar para celebrar os dias comuns.",
+  "storyCopy": "A Mesa Mimba foi pensada como um espaço de bairro: próximo, confortável e aberto a almoços demorados, jantares em família e conversas que pedem sobremesa.",
+  "contactTitle": "A sua mesa está à espera.",
+  "contactCopy": "Consulte a disponibilidade e conte-nos como podemos preparar a sua visita.",
+  "menuNote": "Menu e preços ilustrativos. Confirme a oferta e os valores com o estabelecimento.",
+  "menuCategories": [
+    {
+      "id": "entradas",
+      "label": "Para começar",
+      "items": [
+        {
+          "name": "Pastéis de peixe",
+          "description": "Massa fina, peixe temperado e molho da casa.",
+          "price": "3 500 Kz"
+        },
+        {
+          "name": "Kizaca cremosa",
+          "description": "Folhas de mandioca, ginguba e um toque de óleo de palma.",
+          "price": "4 000 Kz"
+        },
+        {
+          "name": "Salada da estação",
+          "description": "Legumes frescos, ervas aromáticas e vinagrete cítrico.",
+          "price": "3 000 Kz"
+        }
+      ]
+    },
+    {
+      "id": "principais",
+      "label": "Pratos principais",
+      "items": [
+        {
+          "name": "Mufete da Mimba",
+          "description": "Peixe grelhado, feijão de óleo de palma, mandioca e banana-pão.",
+          "price": "9 500 Kz"
+        },
+        {
+          "name": "Calulu de peixe",
+          "description": "Receita de tacho com peixe, folhas e acompanhamento do dia.",
+          "price": "8 000 Kz"
+        },
+        {
+          "name": "Frango cafrial",
+          "description": "Frango marinado, arroz soltinho e molho de limão.",
+          "price": "7 500 Kz"
+        }
+      ]
+    },
+    {
+      "id": "doces",
+      "label": "Doces & bebidas",
+      "items": [
+        {
+          "name": "Mousse de maracujá",
+          "description": "Leve, fresca e feita para fechar a refeição.",
+          "price": "2 500 Kz"
+        },
+        {
+          "name": "Doce de ginguba",
+          "description": "Amendoim, mel e uma pitada de sal.",
+          "price": "2 800 Kz"
+        },
+        {
+          "name": "Sumo natural",
+          "description": "Fruta da estação, preparado no momento.",
+          "price": "2 000 Kz"
+        }
+      ]
+    }
+  ],
+  "openingHours": [
+    {
+      "day": "Segunda a sexta",
+      "hours": "12h00–15h00 · 19h00–23h00"
+    },
+    {
+      "day": "Sábado",
+      "hours": "12h00–23h00"
+    },
+    {
+      "day": "Domingo",
+      "hours": "Encerrado"
+    }
+  ],
+  "reservationTimes": [
+    "12:00",
+    "12:30",
+    "13:00",
+    "19:00",
+    "19:30",
+    "20:00",
+    "20:30",
+    "21:00"
+  ]
+}

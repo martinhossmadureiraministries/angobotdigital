@@ -1,0 +1,10 @@
+/* 18 · Agricultura — catálogo de colheita, tons de campo e desenho orgânico. */
+.site-agriculture { --demo-reveal-offset:28px; --demo-reveal-ease:cubic-bezier(.22,.68,0,1.2); }
+.site-agriculture .agri-hero { background:radial-gradient(ellipse at 81% 38%,rgba(111,140,69,.2),transparent 26rem),#e7eadb; }
+.site-agriculture .agri-hero__visual img { border-radius:48% 48% 4px 4px; }
+.site-agriculture .agri-hero__seal { box-shadow:0 0 0 7px rgba(83,111,54,.14); }
+.site-agriculture .agri-crop-grid { gap:15px; }
+.site-agriculture .agri-crop { border-radius:4px 4px 18px 4px; }
+.site-agriculture .agri-crop__mark > span { transition:transform .25s ease; }
+.site-agriculture .agri-crop:hover .agri-crop__mark > span { transform:rotate(-8deg) scale(1.08); }
+.site-agriculture .agri-cycle { background-image:linear-gradient(rgba(195,210,140,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(195,210,140,.06) 1px,transparent 1px);background-size:38px 38px; }

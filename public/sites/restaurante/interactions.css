@@ -1,0 +1,4 @@
+/* Menu category states and calm reservation feedback. */
+.site-restaurante .restaurant-menu__tabs :is(button,[role="tab"]):focus-visible,.site-restaurante .restaurant-reservation__form :is(input,select,textarea):focus-visible{outline:3px solid #bd6944;outline-offset:3px}
+.site-restaurante .restaurant-menu__tabs :is(button,[role="tab"])[aria-selected="true"],.site-restaurante .restaurant-menu__tabs .is-active{color:#8b3f26;border-bottom:2px solid #bd6944}
+.site-restaurante .restaurant-reservation__form :is(input,select,textarea){transition:border-color .18s ease,box-shadow .18s ease}.site-restaurante .restaurant-reservation__form :is(input,select,textarea):focus{border-color:#bd6944;box-shadow:0 0 0 3px rgba(189,105,68,.13)}

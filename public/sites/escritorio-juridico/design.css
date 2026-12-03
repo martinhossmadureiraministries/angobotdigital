@@ -1,0 +1,9 @@
+/* 13 · Advocacia — revista jurídica, serifas clássicas e hierarquia ponderada. */
+.site-legal { --demo-reveal-offset:16px; --demo-reveal-ease:cubic-bezier(.2,.7,.2,1); }
+.site-legal .legal-hero { background:linear-gradient(90deg,#ece9dd 0 1px,transparent 1px),#f2f0e8;background-size:clamp(42px,5vw,72px) 100%; }
+.site-legal .legal-hero h1,.site-legal .legal-heading h2,.site-legal .legal-faq__inner h2,.site-legal .legal-contact h2 { max-width:10ch;font-size:clamp(44px,5.7vw,72px); }
+.site-legal .legal-hero__visual img { filter:grayscale(.34) sepia(.12) contrast(1.04); }
+.site-legal .legal-tabs { border-color:#cfc7b1; }
+.site-legal .legal-tab.is-active { box-shadow:inset 3px 0 #8b8059; }
+.site-legal .legal-faq { border-bottom-color:#cfc7b1; }
+.site-legal .legal-contact__warning { border-left-width:3px; }

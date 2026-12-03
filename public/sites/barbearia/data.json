@@ -1,0 +1,138 @@
+{
+  "brand": "CASA BARBEIRO",
+  "mark": "CB",
+  "descriptor": "Barbearia & cuidado pessoal",
+  "layout": "barber",
+  "accent": "#B47445",
+  "image": "/images/templates/detail-barbearia.jpg",
+  "imageAlt": "Barbeiro a aparar a barba de um cliente numa barbearia clássica.",
+  "eyebrow": "CORTE · CUIDADO · PERSONALIDADE",
+  "headline": "Bom corte. Boa conversa. Sem pressa.",
+  "lead": "Uma barbearia de bairro para cuidar do cabelo e da barba com atenção ao estilo de cada pessoa.",
+  "primary": "Ver serviços",
+  "secondary": "Pedir uma marcação",
+  "nav": [
+    [
+      "Serviços",
+      "servicos"
+    ],
+    [
+      "A casa",
+      "sobre"
+    ],
+    [
+      "Marcações",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Corte à medida",
+    "Atenção ao detalhe",
+    "Ambiente descontraído"
+  ],
+  "sectionEyebrow": "NA CADEIRA",
+  "sectionTitle": "Um serviço simples, bem feito.",
+  "sectionIntro": "Escolha o cuidado que procura e converse com o barbeiro sobre o resultado pretendido.",
+  "cards": [
+    {
+      "eyebrow": "CORTE",
+      "title": "Corte clássico ou actual",
+      "text": "Um corte pensado para o seu cabelo, formato e rotina do dia a dia."
+    },
+    {
+      "eyebrow": "BARBA",
+      "title": "Acabamento com atenção",
+      "text": "Aparar, alinhar e cuidar da barba com os produtos adequados."
+    },
+    {
+      "eyebrow": "COMBINAÇÕES",
+      "title": "Um serviço completo",
+      "text": "Corte e barba numa única visita, com tempo para ajustar cada detalhe."
+    }
+  ],
+  "storyEyebrow": "A CASA",
+  "storyTitle": "Um espaço familiar para cuidar do seu estilo.",
+  "storyCopy": "A Casa Barbeiro combina técnica, conversa e um ambiente sem formalidades. Os serviços, preços e horários apresentados devem ser confirmados pelo estabelecimento.",
+  "contactTitle": "Reserve o seu lugar na cadeira.",
+  "contactCopy": "Diga-nos o serviço e o horário que prefere. Respondemos com as opções disponíveis.",
+  "barberServices": [
+    {
+      "id": "corte-classico",
+      "name": "Corte clássico",
+      "duration": "40 min",
+      "priceKz": 12000,
+      "description": "Corte personalizado com acabamento e orientação de manutenção."
+    },
+    {
+      "id": "degrade",
+      "name": "Degradê & contornos",
+      "duration": "45 min",
+      "priceKz": 15000,
+      "description": "Transição cuidada e contornos definidos ao seu gosto."
+    },
+    {
+      "id": "barba",
+      "name": "Barba e toalha quente",
+      "duration": "30 min",
+      "priceKz": 9000,
+      "description": "Aparar, alinhar e cuidar da barba com tempo para o detalhe."
+    },
+    {
+      "id": "ritual-completo",
+      "name": "Corte + barba",
+      "duration": "70 min",
+      "priceKz": 20000,
+      "description": "Uma sessão completa para renovar o corte e o acabamento da barba."
+    }
+  ],
+  "barbers": [
+    {
+      "id": "mateus",
+      "name": "Mateus",
+      "focus": "Cortes clássicos e tesoura",
+      "initials": "M"
+    },
+    {
+      "id": "joao",
+      "name": "João",
+      "focus": "Degradês e contornos",
+      "initials": "J"
+    },
+    {
+      "id": "equipa",
+      "name": "Sem preferência",
+      "focus": "A primeira opção disponível",
+      "initials": "CB"
+    }
+  ],
+  "barberStyles": [
+    {
+      "id": "classico",
+      "name": "Clássico",
+      "description": "Linhas naturais e acabamento intemporal.",
+      "visual": "classic"
+    },
+    {
+      "id": "degrade",
+      "name": "Degradê",
+      "description": "Laterais graduais com contorno definido.",
+      "visual": "fade"
+    },
+    {
+      "id": "textura",
+      "name": "Textura",
+      "description": "Movimento e volume com finalização leve.",
+      "visual": "texture"
+    }
+  ],
+  "barberTimes": [
+    "09:00",
+    "10:00",
+    "11:30",
+    "14:00",
+    "15:00",
+    "16:30",
+    "18:00"
+  ],
+  "barberNote": "Serviços, valores, barbeiros e horários são exemplos demonstrativos; confirme a equipa e a disponibilidade directamente com a barbearia."
+}

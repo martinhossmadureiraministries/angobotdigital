@@ -1,0 +1,3 @@
+/* Accessible impact-area tabs and participation form. */
+.site-ngo .ngo-tab:focus-visible,.site-ngo .ngo-participate :is(input,select,textarea,button):focus-visible{outline:3px solid #628d61;outline-offset:3px}
+.site-ngo .ngo-tab[aria-selected="true"]{color:#385c3d;background:#edf2e9}.site-ngo .ngo-panel[hidden]{display:none}.site-ngo .ngo-participate button:active{transform:translateY(1px)}

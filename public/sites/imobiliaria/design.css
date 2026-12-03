@@ -1,0 +1,13 @@
+/* 06 · Imobiliária — galeria arquitectónica e catálogo de imóveis. */
+.site-real-estate { --demo-reveal-offset:26px; --demo-reveal-ease:cubic-bezier(.16,1,.3,1); }
+.site-real-estate .estate-hero { background:linear-gradient(135deg,#eeeae0,#f9f7f2 66%); }
+.site-real-estate .estate-hero h1 { max-width:9ch;font-size:clamp(52px,7vw,88px); }
+.site-real-estate .estate-hero__visual img { border-radius:3px 3px 80px 3px; }
+.site-real-estate .estate-listings { background:#f5f3ed; }
+.site-real-estate .estate-property-grid { gap:22px; }
+.site-real-estate .estate-property { overflow:hidden;border-radius:4px 4px 16px 4px;box-shadow:0 9px 28px rgba(31,48,43,.06); }
+.site-real-estate .estate-property__photo { height:245px; }
+.site-real-estate .estate-property__photo img { transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+.site-real-estate .estate-property:hover .estate-property__photo img { transform:scale(1.06); }
+.site-real-estate .estate-property__price b { font-size:15px; }
+@media(max-width:720px) { .site-real-estate .estate-property__photo {height:220px} }

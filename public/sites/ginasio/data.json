@@ -1,0 +1,152 @@
+{
+  "brand": "PULSO",
+  "mark": "P",
+  "descriptor": "Centro de treino & movimento",
+  "layout": "gym",
+  "accent": "#B4E64A",
+  "image": "/images/templates/detail-ginasio.jpg",
+  "imageAlt": "Treinadora acompanha uma aluna num exercício de força num ginásio moderno.",
+  "eyebrow": "FORÇA · MOVIMENTO · CONSISTÊNCIA",
+  "headline": "Treino com propósito. Progresso ao seu ritmo.",
+  "lead": "Um espaço para desenvolver força, mobilidade e confiança, com acompanhamento ajustado a cada nível.",
+  "primary": "Explorar modalidades",
+  "secondary": "Agendar uma visita",
+  "nav": [
+    [
+      "Modalidades",
+      "servicos"
+    ],
+    [
+      "O espaço",
+      "sobre"
+    ],
+    [
+      "Visitas",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Planos flexíveis",
+    "Treino acompanhado",
+    "Comunidade activa"
+  ],
+  "sectionEyebrow": "ESCOLHA O SEU RITMO",
+  "sectionTitle": "Movimento para objectivos diferentes.",
+  "sectionIntro": "Conheça as modalidades e converse com a equipa sobre a melhor forma de começar.",
+  "cards": [
+    {
+      "eyebrow": "FORÇA",
+      "title": "Treino de resistência",
+      "text": "Sessões para trabalhar técnica e força com progressão acompanhada."
+    },
+    {
+      "eyebrow": "CONDICIONAMENTO",
+      "title": "Energia para o dia a dia",
+      "text": "Exercícios variados para desenvolver resistência, coordenação e mobilidade."
+    },
+    {
+      "eyebrow": "ACOMPANHAMENTO",
+      "title": "Um plano que evolui consigo",
+      "text": "Orientação para adaptar o treino à experiência e aos objectivos de cada pessoa."
+    }
+  ],
+  "storyEyebrow": "MAIS DO QUE TREINAR",
+  "storyTitle": "A consistência constrói-se em conjunto.",
+  "storyCopy": "No Pulso, valorizamos o progresso realista, a boa técnica e uma comunidade que incentiva sem comparar. Horários, modalidades e condições de adesão devem ser confirmados com o centro.",
+  "contactTitle": "Venha conhecer o espaço.",
+  "contactCopy": "Partilhe o horário que prefere e a equipa ajuda a marcar uma visita.",
+  "gymDays": [
+    "Segunda",
+    "Terça",
+    "Quarta",
+    "Quinta",
+    "Sexta",
+    "Sábado"
+  ],
+  "gymClasses": [
+    {
+      "id": "forca-base",
+      "day": "Segunda",
+      "time": "07:00",
+      "name": "Força base",
+      "type": "Força",
+      "duration": "50 min",
+      "level": "Todos os níveis",
+      "coach": "Treino acompanhado",
+      "programId": "forca"
+    },
+    {
+      "id": "movimento-livre",
+      "day": "Terça",
+      "time": "18:00",
+      "name": "Movimento livre",
+      "type": "Mobilidade",
+      "duration": "45 min",
+      "level": "Iniciação",
+      "coach": "Ritmo progressivo",
+      "programId": "mobilidade"
+    },
+    {
+      "id": "condicionamento",
+      "day": "Quarta",
+      "time": "07:30",
+      "name": "Circuito Pulso",
+      "type": "Condicionamento",
+      "duration": "45 min",
+      "level": "Intermédio",
+      "coach": "Pequenos grupos",
+      "programId": "condicionamento"
+    },
+    {
+      "id": "forca-tecnica",
+      "day": "Quinta",
+      "time": "18:30",
+      "name": "Força & técnica",
+      "type": "Força",
+      "duration": "55 min",
+      "level": "Todos os níveis",
+      "coach": "Treino acompanhado",
+      "programId": "forca"
+    },
+    {
+      "id": "mobilidade",
+      "day": "Sexta",
+      "time": "17:30",
+      "name": "Mobilidade",
+      "type": "Mobilidade",
+      "duration": "40 min",
+      "level": "Todos os níveis",
+      "coach": "Ritmo progressivo",
+      "programId": "mobilidade"
+    },
+    {
+      "id": "treino-equipa",
+      "day": "Sábado",
+      "time": "09:00",
+      "name": "Treino em equipa",
+      "type": "Comunidade",
+      "duration": "60 min",
+      "level": "Todos os níveis",
+      "coach": "Sessão colectiva",
+      "programId": "condicionamento"
+    }
+  ],
+  "gymPrograms": [
+    {
+      "id": "forca",
+      "name": "Força",
+      "text": "Aprenda a executar movimentos com técnica e progressão adequadas."
+    },
+    {
+      "id": "condicionamento",
+      "name": "Condicionamento",
+      "text": "Sessões variadas para desenvolver resistência e coordenação."
+    },
+    {
+      "id": "mobilidade",
+      "name": "Mobilidade",
+      "text": "Trabalho de movimento para apoiar a rotina e a recuperação."
+    }
+  ],
+  "gymNote": "Aulas, horários, equipa e condições de adesão são exemplos. Confirme o programa actual directamente com o centro."
+}

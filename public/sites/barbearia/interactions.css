@@ -1,0 +1,4 @@
+/* Service, barber and style choices with tactile feedback. */
+.site-barber .barber-service:focus-visible,.site-barber .barber-style:focus-visible,.site-barber .barber-booking :is(input,select,textarea,button):focus-visible{outline:3px solid #c48654;outline-offset:3px}
+.site-barber :is(.barber-service,.barber-style,.barber-profile).is-selected,.site-barber :is(.barber-service,.barber-style,.barber-profile)[aria-pressed="true"]{border-color:#c48654;background-color:rgba(196,134,84,.08)}
+.site-barber .barber-service,.site-barber .barber-style{transition:background-color .2s ease,border-color .2s ease,transform .2s ease}.site-barber .barber-service:active,.site-barber .barber-style:active{transform:scale(.99)}
