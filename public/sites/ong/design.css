@@ -1,0 +1,11 @@
+/* 17 · ONG — narrativa comunitária, cores de terra e sinais de participação. */
+.site-ngo { --demo-reveal-offset:24px; --demo-reveal-ease:cubic-bezier(.16,1,.3,1); }
+.site-ngo .ngo-hero { background:radial-gradient(ellipse at 16% 12%,rgba(183,119,82,.14),transparent 24rem),linear-gradient(125deg,#e8eee2,#faf8f1 76%); }
+.site-ngo .ngo-hero__visual img { border-radius:48% 48% 4px 4px; }
+.site-ngo .ngo-hero__principles { gap:15px; }
+.site-ngo .ngo-explorer { border-radius:16px 4px; }
+.site-ngo .ngo-tab { transition:transform .2s ease; }
+.site-ngo .ngo-tab:hover { transform:translateX(4px); }
+.site-ngo .ngo-approach__steps article { padding:14px;border-bottom:1px solid rgba(86,132,95,.2); }
+.site-ngo .ngo-approach__steps article > b { display:grid;width:38px;height:38px;place-items:center;border-radius:50%;background:#e2eadf; }
+@media(max-width:720px) { .site-ngo .ngo-hero__visual img {border-radius:40% 40% 4px 4px} }

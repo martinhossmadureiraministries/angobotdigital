@@ -1,0 +1,4 @@
+/* Practice-area tabs, readable FAQs and consent. */
+.site-legal .legal-tab:focus-visible,.site-legal .legal-faq summary:focus-visible,.site-legal .legal-contact :is(input,select,textarea,button):focus-visible{outline:3px solid #8b8059;outline-offset:3px}
+.site-legal .legal-tab[aria-selected="true"]{color:#5e573c;background:#f3f1e9}.site-legal .legal-panel[hidden],.site-legal .legal-faq[hidden]{display:none}
+.site-legal .legal-contact__warning{background:#f3f1e9}

@@ -1,0 +1,9 @@
+/* 12 · Construção — planta técnica, linhas de obra e recortes sólidos. */
+.site-construction { --demo-reveal-offset:25px; --demo-reveal-ease:cubic-bezier(.16,1,.3,1); }
+.site-construction .build-hero { background-image:linear-gradient(rgba(232,164,103,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,164,103,.07) 1px,transparent 1px),linear-gradient(120deg,#1c3140,#29495a);background-size:34px 34px,34px 34px,auto; }
+.site-construction .build-hero h1 { max-width:9ch; }
+.site-construction .build-hero__visual img { clip-path:polygon(0 0,100% 0,100% 87%,88% 100%,0 100%); }
+.site-construction .build-scope { border-top:3px solid #d67837;transition:transform .25s ease,box-shadow .25s ease; }
+.site-construction .build-scope:hover,.site-construction .build-scope.is-selected { box-shadow:0 16px 36px rgba(28,49,64,.13); }
+.site-construction .build-step { border-left:1px solid rgba(255,255,255,.12);padding-left:18px; }
+@media(max-width:720px) { .site-construction .build-hero__visual img {clip-path:polygon(0 0,100% 0,100% 92%,94% 100%,0 100%)} }

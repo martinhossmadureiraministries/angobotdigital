@@ -1,0 +1,144 @@
+{
+  "brand": "KUBA TECH",
+  "mark": "KT",
+  "descriptor": "Produtos digitais & tecnologia",
+  "layout": "startup",
+  "accent": "#6374EC",
+  "image": "/images/templates/detail-startup-tecnologica.jpg",
+  "imageAlt": "Equipa angolana de tecnologia a colaborar num protótipo de produto digital.",
+  "eyebrow": "TECNOLOGIA · PRODUTO · EVOLUÇÃO",
+  "headline": "Software simples para desafios do dia a dia.",
+  "lead": "Criamos ferramentas digitais que ajudam equipas a organizar informação, automatizar tarefas e tomar decisões com mais clareza.",
+  "primary": "Explorar o produto",
+  "secondary": "Falar com a equipa",
+  "nav": [
+    [
+      "Produto",
+      "servicos"
+    ],
+    [
+      "Empresa",
+      "sobre"
+    ],
+    [
+      "Demonstração",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Fluxos mais simples",
+    "Informação organizada",
+    "Pensado para crescer"
+  ],
+  "sectionEyebrow": "UMA PLATAFORMA, VÁRIAS POSSIBILIDADES",
+  "sectionTitle": "Menos trabalho repetitivo. Mais foco no que importa.",
+  "sectionIntro": "Conheça as áreas do produto e veja como podem adaptar-se aos processos da sua organização.",
+  "cards": [
+    {
+      "eyebrow": "ORGANIZAÇÃO",
+      "title": "Tudo num só espaço",
+      "text": "Reúna tarefas e informação para facilitar a colaboração entre equipas."
+    },
+    {
+      "eyebrow": "AUTOMAÇÃO",
+      "title": "Deixe os fluxos trabalhar",
+      "text": "Simplifique passos repetitivos e mantenha visível o estado de cada processo."
+    },
+    {
+      "eyebrow": "VISIBILIDADE",
+      "title": "Decida com contexto",
+      "text": "Acompanhe indicadores relevantes sem perder de vista a actividade diária."
+    }
+  ],
+  "storyEyebrow": "EM DESENVOLVIMENTO",
+  "storyTitle": "Tecnologia útil começa por compreender as pessoas.",
+  "storyCopy": "A Kuba Tech é um conceito de produto digital em evolução. Funcionalidades, integrações, segurança e disponibilidade devem ser verificadas antes de qualquer utilização comercial.",
+  "contactTitle": "Quer ver como funciona?",
+  "contactCopy": "Partilhe o desafio da sua equipa para receber informações sobre uma demonstração.",
+  "productDemoAreas": [
+    {
+      "id": "visao-geral",
+      "label": "Visão geral",
+      "title": "O trabalho, num só lugar.",
+      "summary": "Uma vista de demonstração para acompanhar prioridades, equipa e próximos passos.",
+      "cards": [
+        {
+          "label": "Projectos de exemplo",
+          "value": "04",
+          "note": "Dados fictícios"
+        },
+        {
+          "label": "Tarefas em demonstração",
+          "value": "12",
+          "note": "Sem sincronização"
+        }
+      ],
+      "tasks": [
+        "Preparar próxima reunião",
+        "Rever prioridades da semana",
+        "Partilhar actualização com a equipa"
+      ]
+    },
+    {
+      "id": "projectos",
+      "label": "Projectos",
+      "title": "Dar contexto a cada iniciativa.",
+      "summary": "Organize objectivos, tarefas e decisões para que a equipa saiba o que acontece a seguir.",
+      "cards": [
+        {
+          "label": "Em preparação",
+          "value": "02",
+          "note": "Exemplo"
+        },
+        {
+          "label": "Em curso",
+          "value": "02",
+          "note": "Exemplo"
+        }
+      ],
+      "tasks": [
+        "Plano de lançamento · A preparar",
+        "Actualização de produto · Em curso",
+        "Revisão de processos · Em análise"
+      ]
+    },
+    {
+      "id": "equipa",
+      "label": "Equipa",
+      "title": "Colaboração sem perder o fio.",
+      "summary": "Reúna informação de trabalho, responsáveis e actualizações num espaço partilhado.",
+      "cards": [
+        {
+          "label": "Papéis de exemplo",
+          "value": "03",
+          "note": "Demonstração"
+        },
+        {
+          "label": "Actualizações",
+          "value": "08",
+          "note": "Fictícias"
+        }
+      ],
+      "tasks": [
+        "Direcção e decisões",
+        "Produto e operações",
+        "Acompanhamento semanal"
+      ]
+    }
+  ],
+  "startupRoadmap": [
+    {
+      "title": "Perceber",
+      "text": "Mapear necessidades e processos da equipa."
+    },
+    {
+      "title": "Configurar",
+      "text": "Escolher módulos e definir permissões."
+    },
+    {
+      "title": "Acompanhar",
+      "text": "Rever utilização e melhorar o fluxo de trabalho."
+    }
+  ],
+  "startupNote": "Interface e dados de demonstração; não representam clientes ou métricas reais. Funcionalidades, integrações, segurança e preços devem ser confirmados pelo fornecedor."
+}

@@ -1,0 +1,14 @@
+/* 07 · Portefólio — grelha de autor, tipografia monumental, ritmo de galeria. */
+.site-portfolio { --demo-reveal-offset:38px; --demo-reveal-ease:cubic-bezier(.16,1,.3,1); }
+.site-portfolio .portfolio-hero { background:radial-gradient(ellipse at 79% 48%,rgba(186,219,76,.13),transparent 30rem),#171d16; }
+.site-portfolio .portfolio-hero h1 { max-width:8ch;font-size:clamp(58px,8vw,100px); }
+.site-portfolio .portfolio-hero__image img { border-radius:0 0 90px 0; }
+.site-portfolio .portfolio-work__layout { grid-template-columns:minmax(220px,.52fr) minmax(0,1.48fr); }
+.site-portfolio .portfolio-project-grid { gap:14px; }
+.site-portfolio .portfolio-project:nth-child(3n + 1) { grid-column:span 2; }
+.site-portfolio .portfolio-project:nth-child(3n + 1) .portfolio-project__art { min-height:230px; }
+.site-portfolio .portfolio-case { border-radius:0; }
+.site-portfolio .portfolio-profile__mark { animation:portfolio-mark-breathe 7s ease-in-out infinite; }
+@keyframes portfolio-mark-breathe { 50% {transform:rotate(-8deg) scale(1.04)} }
+@media(max-width:720px) { .site-portfolio .portfolio-work__layout {grid-template-columns:1fr}.site-portfolio .portfolio-project:nth-child(3n + 1) {grid-column:auto} }
+@media(prefers-reduced-motion:reduce) { .site-portfolio .portfolio-profile__mark {animation:none} }

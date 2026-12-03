@@ -1,0 +1,12 @@
+/* 20 · Currículo digital — perfil editorial, percurso cronológico e foco humano. */
+.site-resume { --demo-reveal-offset:25px; --demo-reveal-ease:cubic-bezier(.16,1,.3,1); }
+.site-resume .resume-hero { background:linear-gradient(90deg,rgba(84,116,169,.055) 1px,transparent 1px),#edf0f4;background-size:clamp(42px,5vw,70px) 100%; }
+.site-resume .resume-hero h1 { max-width:8ch;font-size:clamp(56px,7.5vw,96px); }
+.site-resume .resume-hero__portrait img { border-radius:50% 50% 5px 5px;filter:saturate(.68) contrast(1.02); }
+.site-resume .resume-hero__stamp { animation:resume-stamp-rock 6s ease-in-out infinite; }
+.site-resume .resume-skills__grid > span { border-radius:999px;transition:transform .2s ease,background .2s ease; }
+.site-resume .resume-skills__grid > span:hover { transform:translateY(-3px);background:#edf3fb; }
+.site-resume .resume-entry { border-left:3px solid #91acd3; }
+.site-resume .resume-entry__node { box-shadow:0 0 0 5px rgba(84,116,169,.12); }
+@keyframes resume-stamp-rock { 50% {transform:rotate(6deg)} }
+@media(prefers-reduced-motion:reduce) { .site-resume .resume-hero__stamp {animation:none} }

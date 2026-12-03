@@ -216,5 +216,21 @@
   .site-shell *, .site-shell *::before, .site-shell *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
+}
+
+/* Shared reveal utility; each demo supplies its own distance, cadence and easing curve. */
+.site-shell .demo-reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--demo-reveal-offset, 22px), 0);
+  transition: opacity .62s var(--demo-reveal-ease, cubic-bezier(.2,.7,.2,1)), transform .62s var(--demo-reveal-ease, cubic-bezier(.2,.7,.2,1));
+  transition-delay: var(--demo-reveal-delay, 0ms);
+}
+.site-shell .demo-reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .demo-reveal,
+  .site-shell .demo-reveal.is-visible { opacity: 1; transform: none; transition: none; }
 }

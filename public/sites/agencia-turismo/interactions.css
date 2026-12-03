@@ -1,0 +1,4 @@
+/* Shortlist destinations, dates and trip preferences. */
+.site-tourism .tour-filters button:focus-visible,.site-tourism .tour-destination:focus-visible,.site-tourism .tour-contact :is(input,select,textarea,button):focus-visible{outline:3px solid #43867d;outline-offset:3px}
+.site-tourism .tour-filters button[aria-pressed="true"]{color:#fff;background:#43867d}.site-tourism .tour-destination[aria-pressed="true"],.site-tourism .tour-destination.is-selected{background:#e8f1eb;box-shadow:inset 3px 0 #43867d}
+.site-tourism .tour-shortlist__mark{transition:transform .2s ease}.site-tourism .tour-shortlist.has-items .tour-shortlist__mark{transform:rotate(-9deg) scale(1.04)}

@@ -1,0 +1,12 @@
+/* 16 · Eventos — palco dramático, luz de cena e composição cinematográfica. */
+.site-events { --demo-reveal-offset:32px; --demo-reveal-ease:cubic-bezier(.22,.68,0,1.2); }
+.site-events .event-hero { background:radial-gradient(ellipse at 82% 50%,rgba(198,90,127,.22),transparent 30rem),#2b1725; }
+.site-events .event-hero__visual img { border-radius:0 0 64px 0;filter:saturate(.72) contrast(1.1); }
+.site-events .event-hero__visual figcaption { border-left:3px solid #c65a7f; }
+.site-events .event-hero__index { transform:rotate(-5deg); }
+.site-events .event-kind-grid { gap:15px; }
+.site-events .event-kind { border-radius:3px 3px 24px 3px; }
+.site-events .event-step { transition:transform .3s ease; }
+.site-events .event-step:hover { transform:translateY(-6px); }
+.site-events .event-inquiry { background:linear-gradient(145deg,#281824,#3a2432); }
+@media(max-width:720px) { .site-events .event-hero__visual img {border-bottom-right-radius:36px} }

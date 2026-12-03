@@ -1,0 +1,12 @@
+/* 08 · Loja online — catálogo editorial, produto em primeiro plano. */
+.site-shop { --demo-reveal-offset:22px; --demo-reveal-ease:cubic-bezier(.2,.8,.2,1); }
+.site-shop .shop-hero { background:radial-gradient(ellipse at 83% 43%,rgba(132,101,198,.17),transparent 29rem),#f2edf6; }
+.site-shop .shop-hero h1 { max-width:9ch;font-size:clamp(48px,6.7vw,82px); }
+.site-shop .shop-hero__image img { border-radius:48% 48% 3px 3px; }
+.site-shop .shop-product-grid { gap:26px 20px; }
+.site-shop .shop-product__art { min-height:290px;border-radius:8px; }
+.site-shop .shop-product__art > i { transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+.site-shop .shop-product:hover .shop-product__art > i { transform:translateY(-8px) scale(1.06); }
+.site-shop .shop-product__buy button { border-radius:999px; }
+.site-shop .shop-cart { border-radius:18px 4px; }
+@media(max-width:720px) { .site-shop .shop-product__art {min-height:210px} }

@@ -1,0 +1,102 @@
+{
+  "brand": "CLÍNICA VIVA",
+  "mark": "CV",
+  "descriptor": "Saúde com proximidade",
+  "layout": "clinic",
+  "accent": "#348E8C",
+  "image": "/images/templates/detail-clinica.jpg",
+  "imageAlt": "Profissional de saúde conversa com uma paciente num consultório.",
+  "eyebrow": "CUIDADO · ESCUTA · ACOMPANHAMENTO",
+  "headline": "Cuidar começa por ouvir.",
+  "lead": "Um espaço de saúde pensado para acolher cada pessoa com atenção, informação clara e acompanhamento ao longo do tempo.",
+  "primary": "Conhecer as especialidades",
+  "secondary": "Pedir informações",
+  "nav": [
+    [
+      "Especialidades",
+      "servicos"
+    ],
+    [
+      "A clínica",
+      "sobre"
+    ],
+    [
+      "Contactos",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Atendimento humanizado",
+    "Informação clara",
+    "Cuidado contínuo"
+  ],
+  "sectionEyebrow": "CUIDADOS DE SAÚDE",
+  "sectionTitle": "A informação certa ajuda a escolher melhor.",
+  "sectionIntro": "Conheça as áreas de atendimento e confirme com a equipa os serviços disponíveis para cada necessidade.",
+  "cards": [
+    {
+      "eyebrow": "CONSULTAS",
+      "title": "Acompanhamento clínico",
+      "text": "Um espaço para compreender sintomas, esclarecer dúvidas e planear os próximos passos."
+    },
+    {
+      "eyebrow": "PREVENÇÃO",
+      "title": "Informação para cuidar de si",
+      "text": "Orientação sobre cuidados preventivos e hábitos que apoiam o bem-estar diário."
+    },
+    {
+      "eyebrow": "ATENDIMENTO",
+      "title": "Apoio antes e depois",
+      "text": "Uma equipa preparada para explicar como funciona o atendimento e o seguimento."
+    }
+  ],
+  "storyEyebrow": "A NOSSA FORMA DE CUIDAR",
+  "storyTitle": "Cada pessoa merece tempo e clareza.",
+  "storyCopy": "A Clínica Viva valoriza uma relação de confiança entre profissionais e pacientes. A informação deste modelo é ilustrativa; especialidades, horários e credenciais devem ser confirmados pela clínica real.",
+  "contactTitle": "Precisa de esclarecer alguma questão?",
+  "contactCopy": "Envie uma mensagem à equipa para obter informações sobre atendimento e marcações.",
+  "specialties": [
+    {
+      "id": "medicina-geral",
+      "name": "Medicina geral",
+      "description": "Consulta de avaliação e acompanhamento de saúde."
+    },
+    {
+      "id": "pediatria",
+      "name": "Pediatria",
+      "description": "Acompanhamento clínico dedicado a crianças e famílias."
+    },
+    {
+      "id": "saude-da-mulher",
+      "name": "Saúde da mulher",
+      "description": "Informação e cuidados adaptados às diferentes etapas da vida."
+    },
+    {
+      "id": "enfermagem",
+      "name": "Enfermagem",
+      "description": "Cuidados de enfermagem e orientação sobre procedimentos."
+    }
+  ],
+  "clinicFaq": [
+    {
+      "question": "Como posso pedir uma marcação?",
+      "answer": "Escolha a especialidade no formulário e indique a data pretendida. A equipa deverá confirmar a disponibilidade."
+    },
+    {
+      "question": "Preciso de levar algum documento?",
+      "answer": "A documentação pode variar conforme o atendimento. Confirme os requisitos com a clínica antes da visita."
+    },
+    {
+      "question": "Este site substitui uma consulta médica?",
+      "answer": "Não. O conteúdo é apenas informativo e não substitui avaliação, diagnóstico ou aconselhamento de um profissional de saúde."
+    }
+  ],
+  "appointmentTimes": [
+    "08:30",
+    "09:30",
+    "10:30",
+    "14:00",
+    "15:00",
+    "16:00"
+  ]
+}

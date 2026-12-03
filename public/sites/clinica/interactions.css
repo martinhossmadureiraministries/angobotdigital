@@ -1,0 +1,4 @@
+/* Appointment fields and keyboard focus for care controls. */
+.site-clinica .clinic-appointment__form :is(input,select,textarea,button):focus-visible,.site-clinica .clinic-faq summary:focus-visible{outline:3px solid #27868b;outline-offset:3px}
+.site-clinica .clinic-specialty__link{min-height:44px}.site-clinica .clinic-specialty__symbol{transition:transform .2s ease}.site-clinica .clinic-specialty:hover .clinic-specialty__symbol{transform:translateY(-3px)}
+.site-clinica .clinic-appointment__steps>*{transition:opacity .2s ease,transform .2s ease}

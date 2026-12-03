@@ -1,0 +1,12 @@
+/* 10 · Barbearia — cobre, carvão e cortes geométricos. */
+.site-barber { --demo-reveal-offset:18px; --demo-reveal-ease:cubic-bezier(.2,.7,.2,1); }
+.site-barber .barber-hero { min-height:700px;background:#211c18; }
+.site-barber .barber-hero__image img { filter:grayscale(.18) contrast(1.13); }
+.site-barber .barber-hero h1 { max-width:8ch;font-size:clamp(58px,8vw,96px); }
+.site-barber .barber-hero__seal { border-width:2px;animation:barber-seal-turn 20s linear infinite; }
+.site-barber .barber-service { border-block-color:#b7a58e; }
+.site-barber .barber-style { border-radius:3px 18px 3px 3px; }
+.site-barber .barber-style__art { border-radius:2px 28px 2px 2px; }
+.site-barber .barber-profile__initials { box-shadow:0 0 0 4px rgba(191,129,76,.16); }
+@keyframes barber-seal-turn { to {transform:rotate(368deg)} }
+@media(prefers-reduced-motion:reduce) { .site-barber .barber-hero__seal {animation:none} }

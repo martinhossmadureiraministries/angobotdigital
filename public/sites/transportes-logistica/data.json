@@ -1,0 +1,105 @@
+{
+  "brand": "ROTA AZUL",
+  "mark": "RA",
+  "descriptor": "Transporte & logística",
+  "layout": "logistics",
+  "accent": "#3483B7",
+  "image": "/images/templates/detail-transportes-logistica.jpg",
+  "imageAlt": "Coordenador acompanha a preparação de carga num centro de distribuição.",
+  "eyebrow": "TRANSPORTE · OPERAÇÃO · LIGAÇÃO",
+  "headline": "A sua operação, em movimento e bem acompanhada.",
+  "lead": "Soluções de transporte e apoio logístico pensadas para ligar equipas, mercadorias e destinos com mais previsibilidade.",
+  "primary": "Explorar serviços",
+  "secondary": "Pedir uma cotação",
+  "nav": [
+    [
+      "Serviços",
+      "servicos"
+    ],
+    [
+      "Operação",
+      "sobre"
+    ],
+    [
+      "Cotações",
+      "contacto"
+    ]
+  ],
+  "highlights": [
+    "Planeamento operacional",
+    "Acompanhamento de cargas",
+    "Comunicação directa"
+  ],
+  "sectionEyebrow": "SERVIÇOS LOGÍSTICOS",
+  "sectionTitle": "Uma operação organizada do início ao destino.",
+  "sectionIntro": "Conheça as áreas de apoio e partilhe os requisitos específicos da sua operação para avaliação.",
+  "cards": [
+    {
+      "eyebrow": "TRANSPORTE",
+      "title": "Movimentação de mercadorias",
+      "text": "Planeamento de rotas e necessidades de transporte para diferentes tipos de carga."
+    },
+    {
+      "eyebrow": "DISTRIBUIÇÃO",
+      "title": "Coordenação de entregas",
+      "text": "Apoio na organização de pontos de recolha, distribuição e comunicação operacional."
+    },
+    {
+      "eyebrow": "LOGÍSTICA",
+      "title": "Acompanhamento de processos",
+      "text": "Informação clara sobre requisitos, documentação e etapas da operação."
+    }
+  ],
+  "storyEyebrow": "EM MOVIMENTO",
+  "storyTitle": "Cada percurso começa com um plano claro.",
+  "storyCopy": "A Rota Azul trabalha com uma abordagem orientada à organização e à comunicação ao longo da operação. Cobertura, prazos, capacidade e condições devem ser confirmados antes de qualquer contratação.",
+  "contactTitle": "Precisa de planear uma operação?",
+  "contactCopy": "Indique origem, destino, tipo de carga e período pretendido para uma avaliação inicial.",
+  "transportServices": [
+    {
+      "id": "carga",
+      "name": "Transporte de carga",
+      "text": "Organização de recolha, percurso e entrega de mercadorias."
+    },
+    {
+      "id": "distribuicao",
+      "name": "Distribuição",
+      "text": "Coordenação de entregas e pontos de distribuição."
+    },
+    {
+      "id": "operacao",
+      "name": "Apoio logístico",
+      "text": "Planeamento de recursos, etapas e comunicação operacional."
+    }
+  ],
+  "transportLocations": [
+    "Luanda",
+    "Benguela",
+    "Lobito",
+    "Huambo",
+    "Namibe",
+    "Outra localidade"
+  ],
+  "cargoTypes": [
+    "Mercadoria geral",
+    "Material de construção",
+    "Equipamento",
+    "Produtos embalados",
+    "Outro tipo de carga"
+  ],
+  "transportProcess": [
+    {
+      "title": "Detalhar a carga",
+      "text": "Indique tipo, dimensão aproximada e requisitos de manuseamento."
+    },
+    {
+      "title": "Definir o percurso",
+      "text": "Partilhe origem, destino e período pretendido."
+    },
+    {
+      "title": "Confirmar a operação",
+      "text": "Capacidade, cobertura, prazo e condições são avaliados pela equipa."
+    }
+  ],
+  "transportNote": "Rotas, cobertura, capacidade, prazos e preços dependem de confirmação directa. Este formulário não calcula uma cotação real."
+}

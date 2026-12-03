@@ -1,0 +1,12 @@
+/* 04 · Clínica — luz, organização clínica e chamadas serenas. */
+.site-clinica { --demo-reveal-offset:20px; --demo-reveal-ease:cubic-bezier(.2,.8,.2,1); }
+.site-clinica .clinic-hero { background:radial-gradient(ellipse at 76% 40%,rgba(87,174,166,.16),transparent 28rem),linear-gradient(135deg,#edf8f5,#fff 70%); }
+.site-clinica .clinic-hero__inner { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
+.site-clinica .clinic-hero__photo img { border-radius:48% 48% 4px 4px; }
+.site-clinica .clinic-hero__assurance span { border-radius:999px; }
+.site-clinica .clinic-specialties__grid { gap:15px; }
+.site-clinica .clinic-specialty { border-radius:4px 18px 4px 4px; }
+.site-clinica .clinic-appointment__form { border-radius:3px 18px 3px 3px; }
+.site-clinica .clinic-faq summary { transition:color .18s ease,padding .18s ease; }
+.site-clinica .clinic-faq[open] summary { padding-inline:9px;color:#217f88; }
+@media(max-width:720px) { .site-clinica .clinic-hero__photo img {border-radius:38% 38% 4px 4px} }
