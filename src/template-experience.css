@@ -708,3 +708,270 @@
   .demo-art-resume-heading,
   .demo-art-resume-footer span { font-size: 9px; }
 }
+
+/* Editorial discovery board inspired by visual moodboards, while keeping each sector's own identity. */
+.template-library {
+  background:
+    radial-gradient(ellipse at 90% 8%, rgba(22, 139, 255, .045), transparent 28rem),
+    #F4F3EF;
+}
+
+.template-library__heading {
+  align-items: flex-end;
+  gap: clamp(24px, 4vw, 60px);
+  padding-bottom: 28px;
+  border-bottom: 1px solid #DDE2E8;
+}
+
+.template-library__count {
+  align-self: stretch;
+  min-width: 148px;
+  justify-content: center;
+  margin: 0 0 2px;
+  padding: 12px 0 12px 22px;
+  border-left-color: #D6DDE5;
+}
+
+.template-library__count > span {
+  color: #10213A;
+  font-size: clamp(48px, 5vw, 66px);
+}
+
+.template-toolbar {
+  position: sticky;
+  z-index: 12;
+  top: 84px;
+  margin: 18px -9px 0;
+  padding: 11px 9px;
+  border: 1px solid rgba(213, 221, 230, .82);
+  border-radius: 13px;
+  background: rgba(247, 247, 243, .92);
+  box-shadow: 0 10px 28px rgba(18, 37, 62, .055);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.template-library .template-filters { gap: 7px; }
+.template-library .filter-chip {
+  min-height: 38px;
+  padding-inline: 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  font-size: 10px;
+}
+
+.template-library .filter-chip:hover { border-color: #D9E2EC; background: #fff; }
+.template-library .filter-chip--active { border-color: #B7D8F2; background: #E8F4FD; }
+.template-library .template-search { border-radius: 999px; box-shadow: 0 2px 6px rgba(18, 37, 62, .035); }
+.template-results { margin: 19px 0 22px; }
+
+.template-library .template-card-grid {
+  display: block;
+  column-count: 3;
+  column-gap: 22px;
+}
+
+.template-library .template-card-grid > .template-card {
+  display: flex;
+  width: 100%;
+  margin: 0 0 22px;
+  overflow: hidden;
+  break-inside: avoid;
+  border: 1px solid rgba(27, 43, 64, .10);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(26, 40, 58, .055);
+  transition: transform .25s var(--ease), border-color .25s ease, box-shadow .25s ease;
+}
+
+.template-library .template-card-grid > .template-card:hover {
+  border-color: rgba(48, 105, 154, .25);
+  box-shadow: 0 20px 44px rgba(26, 40, 58, .12);
+  transform: translateY(-4px);
+}
+
+.template-library .template-card-preview {
+  flex: 0 0 auto;
+  aspect-ratio: 3 / 2;
+  background: #EAE9E3;
+}
+
+.template-library [data-template-id='hotel'] .template-card-preview,
+.template-library [data-template-id='imobiliaria'] .template-card-preview,
+.template-library [data-template-id='loja-online'] .template-card-preview,
+.template-library [data-template-id='salao-beleza'] .template-card-preview,
+.template-library [data-template-id='agencia-turismo'] .template-card-preview,
+.template-library [data-template-id='eventos'] .template-card-preview,
+.template-library [data-template-id='agricultura'] .template-card-preview,
+.template-library [data-template-id='curriculo-digital'] .template-card-preview { aspect-ratio: 4 / 5; }
+
+.template-library [data-template-id='restaurante'] .template-card-preview,
+.template-library [data-template-id='portfolio-pessoal'] .template-card-preview,
+.template-library [data-template-id='barbearia'] .template-card-preview,
+.template-library [data-template-id='ong'] .template-card-preview { aspect-ratio: 5 / 4; }
+
+.template-library [data-template-id='transportes-logistica'] .template-card-preview { aspect-ratio: 16 / 10; }
+
+.template-library .template-card-preview::after {
+  inset: 60% 0 0;
+  opacity: .2;
+  background: linear-gradient(transparent, rgba(8, 21, 45, .42));
+}
+
+.template-library .template-card-preview-open {
+  right: 13px;
+  bottom: 12px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  background: rgba(8, 21, 45, .72);
+  box-shadow: 0 5px 16px rgba(8, 21, 45, .15);
+  font-size: 10px;
+  opacity: 1;
+  transform: none;
+  backdrop-filter: blur(10px);
+}
+
+.template-library .template-card-content { padding: 19px 19px 18px; }
+.template-library .template-card-heading h2 { font-size: 21px; }
+.template-library .template-category { border-radius: 999px; }
+.template-library .template-card-mark { border-radius: 50%; }
+.template-library .template-card-content > p { min-height: 0; margin-top: 10px; }
+.template-library .template-card-actions { gap: 8px; padding-top: 17px; }
+.template-library .template-card-actions .button { min-height: 43px; border-radius: 7px; }
+.template-library .template-card-actions .button--primary { box-shadow: 0 8px 18px color-mix(in srgb, var(--template-accent) 18%, transparent); }
+
+/* Miniature browser views borrow their colours and art direction from the full demos. */
+.template-preview-browser { background: #F5F4F0; }
+.template-preview-browser span { border-radius: 999px; background: #fff; }
+.template-preview-site { background: linear-gradient(140deg, var(--template-tint) 0%, #fff 74%); }
+.template-preview-header { background: rgba(255, 255, 255, .94); }
+.template-preview-mark { box-shadow: 0 0 0 2px color-mix(in srgb, var(--template-accent) 12%, white); }
+.template-preview-copy > strong { text-wrap: balance; }
+.template-preview-media { box-shadow: 0 13px 30px rgba(22, 39, 64, .16); }
+.template-preview-media::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 21, 45, .015) 48%, rgba(8, 21, 45, .3));
+}
+.template-preview-media-label { z-index: 1; }
+
+.template-artwork--company .template-preview-hero { background: linear-gradient(120deg, #102331 0%, #183842 100%); }
+.template-artwork--company .template-preview-copy > strong { color: #F5F7F4; }
+.template-artwork--company .template-preview-description { color: rgba(245, 247, 244, .72); }
+.template-artwork--company .template-preview-eyebrow { color: #92D3C0; }
+
+.template-artwork--restaurant .template-preview-hero { background: linear-gradient(120deg, #2C211B 0%, #493126 100%); }
+.template-artwork--restaurant .template-preview-copy > strong { color: #FFF8EF; }
+.template-artwork--restaurant .template-preview-description { color: rgba(255, 248, 239, .72); }
+.template-artwork--restaurant .template-preview-eyebrow { color: #E5AD80; }
+.template-artwork--restaurant .template-preview-media { border-color: rgba(255, 255, 255, .2); }
+
+.template-artwork--hotel .template-preview-hero { background: linear-gradient(125deg, #E8ECE3 0%, #F8F8F3 72%); }
+.template-artwork--hotel .template-preview-media { border-radius: 15cqw 15cqw 2cqw 2cqw; }
+.template-artwork--hotel .template-preview-contact { border-radius: 999px; }
+
+.template-artwork--clinic .template-preview-hero { background: linear-gradient(125deg, #E9F5F1 0%, #FAFCFA 82%); }
+.template-artwork--clinic .template-preview-media { border-radius: 18cqw 18cqw 2cqw 2cqw; }
+.template-artwork--clinic .template-preview-contact { border-radius: 999px; }
+
+.template-artwork--school .template-preview-hero { background: linear-gradient(125deg, #FFF0C9 0%, #FFFCF3 78%); }
+.template-artwork--school .template-preview-media { border-radius: 2cqw 14cqw 2cqw 2cqw; }
+
+.template-artwork--real-estate .template-preview-hero { background: linear-gradient(125deg, #ECE9E0 0%, #F8F7F2 82%); }
+.template-artwork--real-estate .template-preview-media { border-radius: .8cqw; }
+
+.template-artwork--portfolio .template-preview-site { background: #1B211A; }
+.template-artwork--portfolio .template-preview-header { background: #1B211A; }
+.template-artwork--portfolio .template-preview-highlights { background: #242C21; }
+.template-artwork--portfolio .template-preview-media { border-radius: 1cqw; }
+
+.template-artwork--shop .template-preview-hero { background: linear-gradient(125deg, #F0EAF5 0%, #FCFAFD 82%); }
+.template-artwork--shop .template-preview-media { border-radius: 1.5cqw 13cqw 1.5cqw 1.5cqw; }
+.template-artwork--shop .template-preview-contact { border-radius: 3cqw; }
+
+.template-artwork--beauty .template-preview-hero { background: linear-gradient(125deg, #F9E9EE 0%, #FFFAF8 82%); }
+.template-artwork--beauty .template-preview-media { border-radius: 18cqw 18cqw 2cqw 2cqw; }
+.template-artwork--beauty .template-preview-contact { border-radius: 999px; }
+
+.template-artwork--barber .template-preview-site { background: #24201C; }
+.template-artwork--barber .template-preview-header { background: #24201C; }
+.template-artwork--barber .template-preview-highlights { background: #302921; }
+.template-artwork--barber .template-preview-media { border-radius: 1cqw; }
+
+.template-artwork--gym .template-preview-site { background: #19221E; }
+.template-artwork--gym .template-preview-header { background: #19221E; }
+.template-artwork--gym .template-preview-highlights { background: #222D25; }
+.template-artwork--gym .template-preview-media { border-radius: 1cqw; }
+
+.template-artwork--construction .template-preview-hero { background: linear-gradient(125deg, #233341 0%, #304552 100%); }
+.template-artwork--construction .template-preview-copy > strong { color: #FFF; }
+.template-artwork--construction .template-preview-description { color: rgba(255, 255, 255, .72); }
+.template-artwork--construction .template-preview-eyebrow { color: #F2B16A; }
+.template-artwork--construction .template-preview-media { border-radius: .5cqw; }
+
+.template-artwork--legal .template-preview-hero { background: linear-gradient(125deg, #EEECE2 0%, #FAF8F2 84%); }
+.template-artwork--legal .template-preview-copy > strong { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.template-artwork--legal .template-preview-media { border-radius: .6cqw; }
+
+.template-artwork--logistics .template-preview-hero { background: linear-gradient(125deg, #122B3E 0%, #1D4056 100%); }
+.template-artwork--logistics .template-preview-copy > strong { color: #FFF; }
+.template-artwork--logistics .template-preview-description { color: rgba(255, 255, 255, .72); }
+.template-artwork--logistics .template-preview-eyebrow { color: #8CD0F2; }
+.template-artwork--logistics .template-preview-media { border-radius: .5cqw; }
+
+.template-artwork--tourism .template-preview-hero { background: linear-gradient(125deg, #E7F0E9 0%, #F9FAF5 82%); }
+.template-artwork--tourism .template-preview-media { border-radius: 16cqw 16cqw 1.5cqw 1.5cqw; }
+
+.template-artwork--events .template-preview-site { background: #2B1725; }
+.template-artwork--events .template-preview-header { background: #2B1725; }
+.template-artwork--events .template-preview-highlights { background: #3A2432; }
+.template-artwork--events .template-preview-media { border-radius: .8cqw; }
+
+.template-artwork--ngo .template-preview-hero { background: linear-gradient(125deg, #E7EEE3 0%, #FBFAF4 82%); }
+.template-artwork--ngo .template-preview-media { border-radius: 15cqw 15cqw 2cqw 2cqw; }
+
+.template-artwork--agriculture .template-preview-hero { background: linear-gradient(125deg, #E6E9D9 0%, #F7F5ED 84%); }
+.template-artwork--agriculture .template-preview-media { border-radius: 15cqw 15cqw 1.5cqw 1.5cqw; }
+
+.template-artwork--startup .template-preview-site { background: #171B38; }
+.template-artwork--startup .template-preview-header { background: #171B38; }
+.template-artwork--startup .template-preview-highlights { background: #222648; }
+.template-artwork--startup .template-preview-media { border-radius: 1cqw; }
+
+.template-artwork--resume .template-preview-hero { background: linear-gradient(125deg, #E8EDF3 0%, #FAFAF8 84%); }
+.template-artwork--resume .template-preview-media { border-radius: 16cqw 16cqw 1.5cqw 1.5cqw; }
+
+@media (max-width: 900px) {
+  .template-library .template-card-grid { column-count: 2; column-gap: 17px; }
+  .template-library .template-card-grid > .template-card { margin-bottom: 17px; }
+  .template-library .template-card-actions { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .template-toolbar { top: 70px; }
+  .template-library .template-filters { margin-right: -9px; padding-right: 9px; }
+}
+
+@media (max-width: 560px) {
+  .template-library .template-card-grid { column-count: 1; }
+  .template-library .template-card-grid > .template-card { margin-bottom: 15px; border-radius: 13px; }
+  .template-library__heading { padding-bottom: 19px; }
+  .template-library__count { min-width: auto; padding-left: 12px; }
+  .template-library .template-card-content { padding: 17px; }
+  .template-library .template-card-heading h2 { font-size: 21px; }
+  .template-library .template-card-actions { grid-template-columns: 1fr; }
+  .template-library .template-card-actions .button { min-height: 47px; }
+  .template-toolbar { top: 67px; margin-inline: -6px; padding: 9px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-library .template-card-grid > .template-card,
+  .template-library .template-card-preview > .template-artwork {
+    transition-duration: .01ms;
+  }
+}

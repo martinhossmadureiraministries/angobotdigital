@@ -1,0 +1,220 @@
+/* Visual finish for the 20 standalone sector demos.
+   Pinterest-informed art direction: editorial imagery, clear hierarchy, tactile cards,
+   and a separate visual voice for each industry. No demo content or interaction is replaced. */
+
+.site-shell :is(h1, h2, h3) { text-wrap: balance; }
+.site-shell .site-header { box-shadow: 0 4px 22px rgba(18, 35, 52, .035); }
+.site-shell .site-brand__mark {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--site-accent) 9%, transparent), 0 7px 18px rgba(18, 35, 52, .08);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.site-shell .site-brand:hover .site-brand__mark {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--site-accent) 14%, transparent), 0 10px 22px rgba(18, 35, 52, .12);
+  transform: translateY(-1px) rotate(-3deg);
+}
+.site-shell .site-nav a { position: relative; }
+.site-shell .site-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 1px;
+  content: '';
+  background: var(--site-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+}
+.site-shell .site-nav a:hover::after,
+.site-shell .site-nav a:focus-visible::after { transform: scaleX(1); }
+.site-shell .site-header__cta { box-shadow: 0 8px 22px color-mix(in srgb, var(--site-accent) 15%, transparent); }
+.site-shell :is(.site-header__cta, .site-button, button, [class$='-button']) { -webkit-tap-highlight-color: transparent; }
+.site-shell :is(button, .site-header__cta, [class$='-button']):hover:not(:disabled) { filter: brightness(1.035); }
+.site-shell :is(input, select, textarea) { accent-color: var(--site-accent); }
+
+/* Corporate consulting — quiet teal glows and an editorial image frame. */
+.site-company .company-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse 34rem 25rem at 82% 50%, rgba(118, 199, 179, .14), transparent 72%), linear-gradient(116deg, #102331 8%, #173541 100%);
+}
+.site-company .company-hero::before {
+  position: absolute;
+  z-index: -1;
+  top: -20rem;
+  right: -7rem;
+  width: 42rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(143, 209, 189, .13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 42px rgba(143, 209, 189, .025), 0 0 0 90px rgba(143, 209, 189, .02);
+  content: '';
+}
+.site-company .company-hero__inner { position: relative; }
+.site-company .company-hero__visual img { border-radius: 3px 68px 3px 3px; box-shadow: 0 28px 74px rgba(0, 0, 0, .28); }
+.site-company .company-hero__visual figcaption { border-left: 3px solid #2b796f; }
+.site-company .company-tab.is-active { box-shadow: inset 3px 0 #2b796f, 0 8px 22px rgba(16, 35, 49, .05); }
+
+/* Restaurant — full-bleed food photography, warm ink, refined reservation surfaces. */
+.site-restaurante .restaurant-hero__shade {
+  background: linear-gradient(90deg, rgba(29, 19, 13, .91) 0%, rgba(29, 19, 13, .68) 38%, rgba(29, 19, 13, .06) 78%), linear-gradient(0deg, rgba(29, 19, 13, .55), transparent 58%);
+}
+.site-restaurante .restaurant-hero__photo img { filter: saturate(.9) contrast(1.02); }
+.site-restaurante .restaurant-button { border-radius: 2px 13px 2px 2px; box-shadow: 0 11px 24px rgba(111, 53, 28, .25); }
+.site-restaurante .restaurant-hours,
+.site-restaurante .restaurant-reservation__form { border-radius: 10px; }
+.site-restaurante .restaurant-menu-item { transition: padding .18s ease, border-color .18s ease; }
+.site-restaurante .restaurant-menu-item:hover { padding-inline: 10px; border-color: #bd6944; }
+
+/* Hospitality — let the landscape lead; keep the booking bar floating and easy to scan. */
+.site-hotel .hotel-hero__image { filter: saturate(.86) contrast(1.02); }
+.site-hotel .hotel-booking { padding-inline: 28px; border: 1px solid rgba(255, 255, 255, .72); border-radius: 12px; }
+.site-hotel .hotel-booking__inner button { border-radius: 5px; box-shadow: 0 8px 18px rgba(46, 72, 48, .16); }
+.site-hotel .hotel-room { overflow: hidden; border-radius: 10px; box-shadow: 0 8px 25px rgba(37, 50, 39, .045); }
+.site-hotel .hotel-room__photo img { transition: transform .55s cubic-bezier(.2, .7, .2, 1); }
+.site-hotel .hotel-room:hover .hotel-room__photo img { transform: scale(1.045); }
+
+/* Clinic — bright, calm surfaces and a softer frame around care imagery. */
+.site-clinica .clinic-hero { position: relative; background: radial-gradient(ellipse at 78% 42%, rgba(119, 196, 184, .15), transparent 34rem), #eff8f7; }
+.site-clinica .clinic-hero__photo img { border-radius: 2px 74px 2px 2px; box-shadow: 0 20px 52px rgba(35, 91, 93, .12); }
+.site-clinica .clinic-hero__assurance span { border-radius: 999px; }
+.site-clinica .clinic-specialty { border-radius: 11px; box-shadow: 0 6px 19px rgba(31, 100, 102, .035); }
+.site-clinica .clinic-appointment__form { border-radius: 11px; }
+
+/* Education — optimistic colour, generous image treatment, approachable information cards. */
+.site-escola .school-hero__visual img { box-shadow: 0 19px 46px rgba(91, 73, 38, .13); }
+.site-escola .school-program-explorer { overflow: hidden; border-radius: 10px; box-shadow: 0 12px 32px rgba(62, 72, 64, .055); }
+.site-escola .school-admission-step { border-radius: 9px; box-shadow: 0 6px 18px rgba(34, 76, 103, .045); }
+.site-escola .school-visit__form { border-radius: 10px; box-shadow: 0 18px 42px rgba(23, 53, 72, .14); }
+
+/* Property — architectural crops, calm stone palette, listing cards with clear hierarchy. */
+.site-real-estate .estate-hero { background: radial-gradient(ellipse at 88% 28%, rgba(169, 124, 82, .11), transparent 30rem), #efede5; }
+.site-real-estate .estate-hero__visual img { border-radius: 3px 3px 72px 3px; box-shadow: 0 20px 54px rgba(42, 55, 47, .13); }
+.site-real-estate .estate-property { overflow: hidden; border-radius: 9px; box-shadow: 0 7px 22px rgba(30, 48, 43, .04); }
+.site-real-estate .estate-property__photo img { transition: transform .55s cubic-bezier(.2, .7, .2, 1); }
+.site-real-estate .estate-property:hover .estate-property__photo img { transform: scale(1.045); }
+
+/* Creative portfolio — image-first case studies, charcoal canvas, acid-lime detail. */
+.site-portfolio .portfolio-hero { background: radial-gradient(ellipse at 82% 48%, rgba(186, 219, 76, .09), transparent 34rem), #1b211a; }
+.site-portfolio .portfolio-hero__image img { border-radius: 1px 1px 64px 1px; box-shadow: 0 25px 65px rgba(0, 0, 0, .28); }
+.site-portfolio .portfolio-case { overflow: hidden; border-radius: 5px; box-shadow: 0 12px 33px rgba(32, 37, 29, .065); }
+.site-portfolio .portfolio-project { overflow: hidden; border-radius: 4px; }
+.site-portfolio .portfolio-project__art { transition: filter .25s ease; }
+.site-portfolio .portfolio-project:hover .portfolio-project__art { filter: saturate(1.12); }
+
+/* Online shop — product photography and object art remain the main event. */
+.site-shop .shop-hero { background: radial-gradient(ellipse at 82% 44%, rgba(132, 101, 198, .11), transparent 32rem), #f0eaf5; }
+.site-shop .shop-hero__image img { border-radius: 44% 44% 3px 3px; box-shadow: 0 24px 58px rgba(69, 49, 91, .15); }
+.site-shop .shop-product__art { border-radius: 8px; }
+.site-shop .shop-product__art > i { transition: transform .28s ease; }
+.site-shop .shop-product:hover .shop-product__art > i { transform: translateY(-5px) scale(1.035); }
+.site-shop .shop-cart { border-radius: 12px; box-shadow: 0 22px 60px rgba(30, 25, 39, .2); }
+
+/* Beauty — soft blush, arched imagery, rounded service and booking details. */
+.site-beauty .beauty-hero__image img { box-shadow: 0 24px 58px rgba(92, 51, 67, .14); }
+.site-beauty .beauty-service { border-radius: 14px; box-shadow: 0 7px 20px rgba(139, 80, 101, .045); }
+.site-beauty .beauty-booking form { border-radius: 12px; }
+.site-beauty .beauty-button { border-radius: 999px; }
+
+/* Barber studio — dark, tailored presentation with copper accents. */
+.site-barber .barber-hero__image img { filter: saturate(.66) contrast(1.08); }
+.site-barber .barber-hero__shade { background: linear-gradient(90deg, rgba(26, 22, 19, .95) 0%, rgba(26, 22, 19, .69) 45%, rgba(26, 22, 19, .1) 100%), linear-gradient(0deg, rgba(26, 22, 19, .52), transparent 60%); }
+.site-barber .barber-style,
+.site-barber .barber-profile { border-radius: 4px; box-shadow: 0 5px 17px rgba(48, 40, 33, .045); }
+.site-barber .barber-booking form { border-radius: 9px; }
+
+/* Fitness — strong contrast, lime data points, confident training cards. */
+.site-gym .gym-hero__image { filter: saturate(.78) contrast(1.08); }
+.site-gym .gym-program { border-radius: 3px 3px 12px 3px; box-shadow: 0 8px 22px rgba(37, 53, 36, .045); }
+.site-gym .gym-class { transition: background-color .2s ease, padding .2s ease; }
+.site-gym .gym-class:hover { padding-inline: 10px; background: #f0f3e8; }
+.site-gym .gym-visit form { border-radius: 9px; }
+
+/* Construction — blueprint grid and honest, high-contrast material tones. */
+.site-construction .build-hero { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 86% 36%, rgba(214, 120, 55, .15), transparent 30rem), #1c3140; }
+.site-construction .build-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  opacity: .16;
+  background-image: linear-gradient(rgba(232, 164, 103, .28) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 164, 103, .28) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(90deg, transparent, #000 48%, #000);
+}
+.site-construction .build-hero__inner { position: relative; }
+.site-construction .build-hero__visual img { border: 1px solid rgba(255, 255, 255, .17); border-radius: 2px 44px 2px 2px; }
+.site-construction .build-scope { box-shadow: 0 6px 18px rgba(28, 49, 64, .04); }
+
+/* Legal practice — understated editorial typography and quiet brass lines. */
+.site-legal .legal-hero { background: radial-gradient(ellipse at 84% 42%, rgba(139, 128, 89, .10), transparent 30rem), #eeece2; }
+.site-legal .legal-hero__visual img { border-radius: 2px 2px 52px 2px; }
+.site-legal .legal-explorer { overflow: hidden; border-radius: 6px; box-shadow: 0 9px 28px rgba(39, 47, 43, .05); }
+.site-legal .legal-contact form { border-radius: 8px; }
+
+/* Logistics — route-map linework and disciplined blue contrast. */
+.site-logistics .route-hero { isolation: isolate; }
+.site-logistics .route-hero__image img { filter: saturate(.76) contrast(1.05); }
+.site-logistics .route-hero__shade { background: linear-gradient(90deg, rgba(18, 43, 62, .91) 0%, rgba(18, 43, 62, .66) 48%, rgba(18, 43, 62, .14) 100%), linear-gradient(0deg, rgba(18, 43, 62, .5), transparent 58%); }
+.site-logistics .route-service { border-radius: 7px; box-shadow: 0 6px 18px rgba(24, 52, 71, .04); }
+.site-logistics .route-quote form { border-radius: 10px; }
+
+/* Travel — destination-led imagery, teal map marks and a compact trip shortlist. */
+.site-tourism .tour-hero__visual img { box-shadow: 0 22px 52px rgba(31, 74, 72, .13); }
+.site-tourism .tour-destination { border-radius: 7px; }
+.site-tourism .tour-shortlist { border-radius: 9px; box-shadow: 0 15px 36px rgba(36, 68, 72, .14); }
+.site-tourism .tour-contact form { border-radius: 10px; }
+
+/* Events — dramatic plum stage, warm light, layered editorial event image. */
+.site-events .event-hero { position: relative; isolation: isolate; background: radial-gradient(ellipse at 86% 42%, rgba(198, 90, 127, .19), transparent 32rem), #2b1725; }
+.site-events .event-hero__visual img { border-radius: 2px 2px 58px 2px; box-shadow: 0 24px 58px rgba(0, 0, 0, .24); }
+.site-events .event-hero__visual figcaption { border-left: 3px solid #c65a7f; }
+.site-events .event-kind { border-radius: 4px 4px 12px 4px; box-shadow: 0 6px 18px rgba(62, 34, 49, .035); }
+.site-events .event-inquiry form { border-radius: 9px; }
+
+/* Community impact — warm, human, grounded in greens and natural shapes. */
+.site-ngo .ngo-hero { background: radial-gradient(ellipse at 17% 5%, rgba(183, 119, 82, .10), transparent 27rem), #e8eee2; }
+.site-ngo .ngo-hero__visual img { box-shadow: 0 18px 42px rgba(38, 56, 45, .12); }
+.site-ngo .ngo-explorer { overflow: hidden; border-radius: 10px; box-shadow: 0 10px 28px rgba(38, 56, 45, .055); }
+.site-ngo .ngo-participate form { border-radius: 10px; }
+
+/* Agriculture — field tones, softly framed photography, harvest catalogue. */
+.site-agriculture .agri-hero { background: radial-gradient(ellipse at 83% 39%, rgba(111, 140, 69, .14), transparent 30rem), #e7eadb; }
+.site-agriculture .agri-hero__visual img { box-shadow: 0 18px 43px rgba(52, 71, 41, .13); }
+.site-agriculture .agri-crop { border-radius: 4px 4px 13px 4px; box-shadow: 0 6px 18px rgba(54, 71, 41, .04); }
+.site-agriculture .agri-request form { border-radius: 9px; }
+
+/* SaaS — product interface as proof, violet glow and crisp dashboard surfaces. */
+.site-startup .startup-hero { background: radial-gradient(ellipse at 82% 46%, rgba(103, 116, 232, .2), transparent 32rem), #171b38; }
+.site-startup .startup-hero__visual { border-radius: 6px 26px 6px 6px; box-shadow: 0 27px 66px rgba(0, 0, 0, .34); }
+.site-startup .startup-workspace { border-radius: 10px; box-shadow: 0 20px 54px rgba(23, 27, 56, .15); }
+.site-startup .startup-contact form { border-radius: 9px; }
+
+/* Digital CV — restrained blue-grey palette, portrait arch and clear career timeline. */
+.site-resume .resume-hero { background: radial-gradient(ellipse at 86% 42%, rgba(84, 116, 169, .12), transparent 30rem), #edf0f4; }
+.site-resume .resume-hero__portrait img { box-shadow: 0 20px 49px rgba(42, 57, 77, .15); }
+.site-resume .resume-focus-grid article { border-radius: 5px 5px 12px 5px; box-shadow: 0 6px 19px rgba(36, 45, 59, .04); }
+.site-resume .resume-entry { border-radius: 6px; box-shadow: 0 5px 17px rgba(36, 45, 59, .035); }
+.site-resume .resume-contact form { border-radius: 9px; }
+
+@media (max-width: 720px) {
+  .site-shell .site-nav a::after { bottom: 8px; }
+  .site-company .company-hero::before { top: -14rem; right: -17rem; width: 30rem; }
+  .site-company .company-hero__visual img { border-top-right-radius: 42px; }
+  .site-clinica .clinic-hero__photo img,
+  .site-real-estate .estate-hero__visual img,
+  .site-portfolio .portfolio-hero__image img,
+  .site-shop .shop-hero__image img,
+  .site-legal .legal-hero__visual img,
+  .site-events .event-hero__visual img,
+  .site-construction .build-hero__visual img { border-top-right-radius: 34px; }
+  .site-hotel .hotel-booking { padding-inline: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell *, .site-shell *::before, .site-shell *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
