@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://angobotdigitalao.vercel.app/sitemap.xml
