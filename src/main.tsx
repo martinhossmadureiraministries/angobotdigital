@@ -14,6 +14,7 @@ import '@fontsource/manrope/latin-800.css'
 import './styles.css'
 import './template-experience.css'
 import './mobile-legibility.css'
+import './immersive-home.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

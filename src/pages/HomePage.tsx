@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import type { PointerEvent } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,9 +13,9 @@ import {
   MousePointerClick,
   Share2,
   ShieldCheck,
-  Sparkles,
   Zap,
 } from 'lucide-react'
+import GlassSculpture from '../components/GlassSculpture'
 import SectionHeading from '../components/SectionHeading'
 import TemplateCard from '../components/TemplateCard'
 import TemplatePreview from '../components/TemplatePreview'
@@ -149,23 +151,37 @@ const conceptProjects = [
   },
 ]
 
-function HeroRobot() {
+function HeroSculpture() {
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5
+    event.currentTarget.style.setProperty('--pointer-tilt-x', `${(y * -9).toFixed(2)}deg`)
+    event.currentTarget.style.setProperty('--pointer-tilt-y', `${(x * 11).toFixed(2)}deg`)
+  }
+
+  const resetPointerTilt = (event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty('--pointer-tilt-x', '0deg')
+    event.currentTarget.style.setProperty('--pointer-tilt-y', '0deg')
+  }
+
   return (
-    <div className="hero-visual hero-visual--robot">
-      <img
-        className="hero-visual__image"
-        src="/images/brand/clean-tech-robot.webp"
-        alt="Robot ANGOBOT branco e azul num cenário tecnológico claro."
-        width={1400}
-        height={1400}
-        fetchPriority="high"
-        decoding="async"
-      />
+    <div
+      className="hero-visual hero-visual--sculpture"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointerTilt}
+      aria-hidden="true"
+    >
+      <span className="hero-sculpture__orbit hero-sculpture__orbit--one" />
+      <span className="hero-sculpture__orbit hero-sculpture__orbit--two" />
+      <GlassSculpture className="hero-sculpture__art" />
+      <span className="hero-sculpture__label">FIG. 01 <i /> DIGITAL FORM</span>
+      <span className="hero-sculpture__coordinates">CUÍTO · BIÉ<br />ANGOLA · 2026</span>
       <div className="hero-robot-badge">
-        <span className="hero-robot-badge__icon"><Sparkles size={16} aria-hidden="true" /></span>
-        <span><b>Ideias em movimento</b><small>Do conceito à solução digital</small></span>
+        <span className="hero-robot-badge__icon">A<span>·</span></span>
+        <span><b>Experiências em movimento</b><small>Estratégia, design e tecnologia</small></span>
       </div>
-      <div className="hero-robot-caption"><span>TECNOLOGIA COM PROPÓSITO</span><i /> FEITO EM ANGOLA</div>
     </div>
   )
 }
@@ -173,28 +189,53 @@ function HeroRobot() {
 export default function HomePage() {
   const featuredTemplates = [templateById('empresa'), templateById('hotel'), templateById('escola')]
 
+  useEffect(() => {
+    const root = document.documentElement
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motionPreference.matches) return
+
+    let frame = 0
+    const updateScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        root.style.setProperty('--home-parallax', `${Math.max(0, Math.min(window.scrollY, 700)) * -0.045}px`)
+      })
+    }
+
+    window.addEventListener('scroll', updateScroll, { passive: true })
+    updateScroll()
+    return () => {
+      window.removeEventListener('scroll', updateScroll)
+      cancelAnimationFrame(frame)
+      root.style.removeProperty('--home-parallax')
+    }
+  }, [])
+
   return (
     <>
-      <main>
+      <main className="home-experience">
         <section className="hero-section" id="inicio">
           <div className="hero-section__backdrop" />
           <div className="container hero-section__inner">
             <div className="hero-copy">
               <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />AGÊNCIA ANGOLANA <i /> CUÍTO · BIÉ</p>
-              <h1>Mais tecnologia.<br /><span>Menos complicação.</span></h1>
-              <p className="hero-copy__lead">Soluções digitais e suporte de TI para fazer o seu negócio avançar.</p>
+              <p className="hero-copy__index">ESTÚDIO DIGITAL INDEPENDENTE <span>·</span> PRESENTE EM TODA ANGOLA</p>
+              <h1>O futuro<br />ganha <span>forma.</span></h1>
+              <p className="hero-copy__lead">Criamos experiências digitais que transformam ideias em possibilidades para empresas e pessoas em Angola.</p>
               <div className="hero-copy__actions">
                 <a className="button button--primary" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre a solução certa para o meu negócio.')}
                   target="_blank" rel="noreferrer">
                   Falar com a Angobot <ArrowUpRight size={17} />
                 </a>
-                <a className="button button--ghost" href="#servicos">Ver soluções <ArrowRight size={16} /></a>
+                <a className="button button--ghost" href="#servicos">Explorar soluções <ArrowRight size={16} /></a>
               </div>
+              <div className="hero-note"><span className="hero-note__dot" />Da primeira ideia à próxima possibilidade.</div>
             </div>
-            <HeroRobot />
+            <HeroSculpture />
           </div>
           <a className="hero-scroll" href="#sobre"><span className="hero-scroll__line" />Desça para descobrir</a>
-          <div className="hero-index"><span>01</span><i /> 04</div>
+          <div className="hero-index"><span>01</span><i /> 10</div>
+          <div className="hero-edition">EDIÇÃO 2026 <i /> ANGOLA</div>
         </section>
 
         <div className="capability-strip" aria-label="Áreas de actuação">
@@ -213,7 +254,7 @@ export default function HomePage() {
           <div className="container about-grid">
             <div className="about-copy">
               <SectionHeading
-                eyebrow="QUEM SOMOS"
+                eyebrow="02 / QUEM SOMOS"
                 title={<>Uma equipa<br /><span className="text-accent">ao seu lado.</span></>}
               />
               <p className="about-copy__lead">Somos uma empresa angolana de tecnologia, próxima de cada cliente.</p>
@@ -253,7 +294,7 @@ export default function HomePage() {
           <div className="container">
             <div className="services-heading-row">
               <SectionHeading
-                eyebrow="SERVIÇOS"
+                eyebrow="03 / SERVIÇOS"
                 title={<>O que fazemos<br /><span className="text-accent">pelo seu negócio.</span></>}
               />
               <div className="services-heading-aside"><span className="services-heading-aside__number">06</span><span>áreas de<br />actuação</span><ArrowUpRight size={17} /></div>
@@ -282,7 +323,7 @@ export default function HomePage() {
           <div className="container">
             <div className="projects-heading-row">
               <SectionHeading
-                eyebrow="PORTFÓLIO · ESTUDOS DE CONCEITO"
+                eyebrow="04 / PORTFÓLIO · ESTUDOS DE CONCEITO"
                 title={<>Ideias com espaço<br />para <span className="text-accent">crescer.</span></>}
                 description="Estudos de conceito para diferentes sectores. Uma amostra da atenção ao detalhe que levamos a cada projecto."
                 light
@@ -314,7 +355,7 @@ export default function HomePage() {
           <div className="container">
             <div className="templates-feature-heading">
               <SectionHeading
-                eyebrow="DEMONSTRAÇÕES ANGOBOT"
+                eyebrow="05 / DEMONSTRAÇÕES ANGOBOT"
                 title={<>Encontre um modelo<br /><span className="text-accent">para personalizar.</span></>}
                 description="Explore demonstrações de websites por sector. A Angobot pode personalizar o modelo escolhido para a identidade e os objectivos do seu negócio."
               />
@@ -330,7 +371,7 @@ export default function HomePage() {
         <section className="section custom-development-section" id="desenvolvimento-personalizado">
           <div className="container custom-development-grid">
             <div className="custom-development-copy">
-              <p className="eyebrow"><span className="eyebrow__line" />SOLUÇÕES DIGITAIS À MEDIDA</p>
+              <p className="eyebrow"><span className="eyebrow__line" />06 / SOLUÇÕES DIGITAIS À MEDIDA</p>
               <h2>Tem um desafio diferente?<br /><span>Criamos uma solução consigo.</span></h2>
               <p>Se precisa de um website, aplicação, sistema ou automação, analisamos o contexto e definimos consigo a abordagem para o projecto.</p>
               <ul className="custom-development-points">
@@ -363,7 +404,7 @@ export default function HomePage() {
           <div className="container">
             <div className="process-heading-row">
               <SectionHeading
-                eyebrow="PROCESSO DE TRABALHO"
+                eyebrow="07 / PROCESSO DE TRABALHO"
                 title={<>Da primeira conversa<br /><span className="text-accent">à solução implementada.</span></>}
                 description="Avaliamos a necessidade, alinhamos o âmbito e acompanhamos a implementação da solução acordada."
               />
@@ -385,7 +426,7 @@ export default function HomePage() {
           <div className="container">
             <div className="plans-heading-row">
               <SectionHeading
-                eyebrow="WEBSITES · CATEGORIAS DE PROJECTO"
+                eyebrow="08 / WEBSITES · CATEGORIAS DE PROJECTO"
                 title={<>Um website adequado<br /><span className="text-accent">à sua necessidade.</span></>}
                 description="Estas categorias ajudam a enquadrar o projecto. O âmbito e o orçamento são definidos depois de conhecermos as suas necessidades."
               />
@@ -410,7 +451,7 @@ export default function HomePage() {
           <div className="container">
             <div className="advantages-heading-row">
               <SectionHeading
-                eyebrow="PORQUÊ ANGOBOT"
+                eyebrow="09 / PORQUÊ ANGOBOT"
                 title={<>Mais do que entregar<br /><span className="text-accent">um produto digital.</span></>}
                 description="Uma equipa que pensa no contexto completo: as pessoas, os processos e a próxima oportunidade."
                 light
@@ -438,7 +479,7 @@ export default function HomePage() {
           <div className="contact-section__glow" />
           <div className="container contact-section__inner">
             <div className="contact-section__copy">
-              <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />WHATSAPP COMERCIAL · ANGOLA</p>
+              <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />10 / CONTACTO · ANGOLA</p>
               <h2>Vamos encontrar<br /><span>a solução certa?</span></h2>
               <p>Fale connosco pelo WhatsApp sobre websites, aplicações, sistemas, automação ou suporte de TI.</p>
               <a className="button button--primary button--contact" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços para o meu negócio.')}
