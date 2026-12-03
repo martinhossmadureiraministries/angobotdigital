@@ -70,5 +70,4 @@ const renderBarber = (site) => {
 
 export const render = (site) => {
   renderBarber(site)
-  runtime.revealOnScroll([".barber-service",".barber-style",".barber-profile"], { stagger: 56 })
 }

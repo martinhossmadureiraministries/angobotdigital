@@ -66,5 +66,4 @@ const renderRealEstate = (site) => {
 
 export const render = (site) => {
   renderRealEstate(site)
-  runtime.revealOnScroll([".estate-property",".estate-process__step"], { stagger: 74 })
 }

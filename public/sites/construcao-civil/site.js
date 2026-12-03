@@ -39,5 +39,4 @@ const renderConstruction = (site) => {
 
 export const render = (site) => {
   renderConstruction(site)
-  runtime.revealOnScroll([".build-scope",".build-step"], { stagger: 76 })
 }

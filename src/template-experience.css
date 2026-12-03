@@ -225,12 +225,11 @@
   color: #fff;
   border: 1px solid rgba(255,255,255,.35);
   border-radius: 1cqw;
-  background: rgba(13, 27, 47, .68);
+  background: rgba(13, 27, 47, .96);
   font-size: 2.15cqw;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
-  backdrop-filter: blur(8px);
 }
 
 .template-preview-highlights {
@@ -383,9 +382,8 @@
   padding: 8px 10px;
   border: 1px solid rgba(255,255,255,.62);
   border-radius: 6px;
-  background: rgba(255,255,255,.88);
-  box-shadow: 0 4px 14px rgba(18,36,56,.08);
-  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 3px 10px rgba(18,36,56,.06);
 }
 .demo-art-restaurant-foot {
   padding: 9px 11px;
@@ -745,10 +743,8 @@
   padding: 11px 9px;
   border: 1px solid rgba(213, 221, 230, .82);
   border-radius: 13px;
-  background: rgba(247, 247, 243, .92);
-  box-shadow: 0 10px 28px rgba(18, 37, 62, .055);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #f7f7f3;
+  box-shadow: 0 8px 22px rgba(18, 37, 62, .045);
 }
 
 .template-library .template-filters { gap: 7px; }
@@ -825,12 +821,11 @@
   padding: 7px 10px;
   border: 1px solid rgba(255, 255, 255, .28);
   border-radius: 999px;
-  background: rgba(8, 21, 45, .72);
-  box-shadow: 0 5px 16px rgba(8, 21, 45, .15);
+  background: rgba(8, 21, 45, .95);
+  box-shadow: 0 4px 12px rgba(8, 21, 45, .12);
   font-size: 10px;
   opacity: 1;
   transform: none;
-  backdrop-filter: blur(10px);
 }
 
 .template-library .template-card-content { padding: 19px 19px 18px; }

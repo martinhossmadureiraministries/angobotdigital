@@ -65,5 +65,4 @@ const renderGym = (site) => {
 
 export const render = (site) => {
   renderGym(site)
-  runtime.revealOnScroll([".gym-program",".gym-class",".gym-space__points span"], { stagger: 64 })
 }

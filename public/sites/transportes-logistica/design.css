@@ -1,12 +1,126 @@
+/* This model owns its responsive layout, typography, colour and interactive states. */
+.site-logistics { --site-accent:#3789b4; --route-ink:#183447; color:#183447; background:#f6f8f8; }
+.route-header { color:#eff5f6; border:0; background:#183447; }
+.route-header .site-brand__mark { border-radius:2px; background:#3789b4; }
+.route-header .site-brand__copy b, .route-header .site-nav a { color:#eff5f6; }
+.route-header .site-brand__copy small { color:rgba(239,245,246,.57); }
+.route-header .site-header__cta { background:#287da8; }
+.route-header .site-menu-toggle { border-color:rgba(255,255,255,.25); background:transparent; }
+.route-header .site-menu-toggle span { background:#eff5f6; }
+.route-kicker { display:inline-flex; align-items:center; gap:9px; color:#3382aa; font-size:8px; font-weight:800; letter-spacing:.14em; line-height:1.5; }
+.route-kicker::before { width:21px; height:2px; background:currentColor; content:''; }
+.route-hero { position:relative; min-height:605px; overflow:hidden; color:#eff5f6; background:#183447; }
+.route-hero__image, .route-hero__shade { position:absolute; inset:0; }
+.route-hero__image { margin:0; }
+.route-hero__image img { width:100%; height:100%; object-fit:cover; object-position:center 45%; filter:saturate(.7); }
+.route-hero__shade { background:linear-gradient(90deg,rgba(18,39,55,.96),rgba(18,39,55,.74) 45%,rgba(18,39,55,.14)),linear-gradient(0deg,rgba(18,39,55,.5),transparent 60%); }
+.route-hero__inner { position:relative; display:flex; min-height:605px; align-items:center; justify-content:space-between; gap:40px; }
+.route-hero__inner > div { max-width:650px; padding:66px 0; }
+.route-hero .route-kicker { color:#8fd0e6; }
+.route-hero h1 { margin:20px 0 0; font:700 clamp(47px,6vw,76px)/1.02 'Manrope',sans-serif; letter-spacing:-.065em; }
+.route-hero__inner > div > p { max-width:500px; color:rgba(239,245,246,.71); font-size:14px; line-height:1.8; }
+.route-button { display:inline-flex; min-height:45px; align-items:center; justify-content:space-between; gap:16px; margin-top:18px; padding:0 14px; color:#fff; background:#287da8; font-size:9px; font-weight:800; }
+.route-hero__line { display:flex; align-items:center; gap:10px; margin-top:40px; color:rgba(239,245,246,.6); font-size:7px; font-weight:800; letter-spacing:.13em; }
+.route-hero__line i { width:7px; height:7px; border:1px solid #8fd0e6; border-radius:50%; }
+.route-hero__line b { color:#8fd0e6; font-size:15px; }
+.route-hero__code { display:grid; min-width:150px; min-height:150px; align-content:center; gap:12px; padding:16px; border:1px solid rgba(143,208,230,.7); background:rgba(24,52,71,.45); transform:rotate(3deg); }
+.route-hero__code span, .route-hero__code i { color:#8fd0e6; font-size:7px; font-style:normal; font-weight:800; letter-spacing:.14em; }
+.route-hero__code b { font:800 14px/1.2 'Manrope',sans-serif; letter-spacing:.1em; }
+.route-services { padding:72px 0 79px; }
+.route-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,.7fr); align-items:end; gap:38px; margin-bottom:29px; }
+.route-heading h2, .route-quote h2 { max-width:700px; margin:14px 0 0; font:700 clamp(34px,4.2vw,51px)/1.06 'Manrope',sans-serif; letter-spacing:-.06em; }
+.route-heading > p { margin:0 0 4px; color:#66757b; font-size:12px; line-height:1.8; }
+.route-service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; }
+.route-service { display:flex; min-height:190px; flex-direction:column; align-items:flex-start; padding:19px; color:#183447; border:1px solid #d9e2e5; background:#fff; cursor:pointer; text-align:left; transition:border-color .2s ease,transform .2s ease; }
+.route-service:hover, .route-service.is-selected { transform:translateY(-3px); border-color:#3789b4; }
+.route-service > span { color:#3789b4; font-size:8px; font-weight:800; }
+.route-service > b { margin-top:24px; font:700 16px 'Manrope',sans-serif; }
+.route-service > small { margin-top:8px; color:#68777c; font-size:9px; line-height:1.65; }
+.route-service > i { margin-top:auto; padding-top:13px; color:#3789b4; font-size:8px; font-style:normal; font-weight:800; }
+.route-process { padding:70px 0 75px; background:#eaf0f2; }
+.route-process__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:35px; }
+.route-step { min-height:170px; padding:18px; border-top:2px solid #3789b4; background:#fff; }
+.route-step > span { color:#3789b4; font-size:8px; font-weight:800; }
+.route-step h3 { margin:23px 0 0; font:700 15px 'Manrope',sans-serif; }
+.route-step p { color:#68777c; font-size:9px; line-height:1.65; }
+.route-process > .site-container > small { display:block; margin-top:17px; color:#7d898d; font-size:8px; line-height:1.5; }
+.route-quote { padding:72px 0; color:#eff5f6; background:#183447; }
+.route-quote__inner { display:grid; grid-template-columns:minmax(0,.8fr) minmax(350px,1.2fr); gap:clamp(38px,8vw,95px); align-items:start; }
+.route-quote .route-kicker { color:#8fd0e6; }
+.route-quote h2 { font-size:clamp(34px,4vw,48px); }
+.route-quote__inner > div > p { color:rgba(239,245,246,.67); font-size:12px; line-height:1.8; }
+.route-quote__notice { display:inline-flex; align-items:center; gap:8px; margin-top:22px; padding:12px; color:#a2d9eb; border-left:2px solid #3789b4; background:rgba(255,255,255,.05); font-size:7px; font-weight:800; letter-spacing:.1em; }
+.route-quote__notice i { width:4px; height:4px; border-radius:50%; background:#8fd0e6; }
+.route-quote form { display:grid; gap:12px; padding:21px; border:1px solid rgba(255,255,255,.16); }
+.route-quote label { display:grid; gap:6px; color:rgba(239,245,246,.75); font-size:9px; font-weight:700; }
+.route-quote input, .route-quote select { min-width:0; min-height:41px; padding:0 10px; color:#183447; border:1px solid #c7d6dc; background:#f6f8f8; font-size:10px; }
+.route-quote select option { color:#183447; background:#fff; }
+.route-form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.route-quote form > button { min-height:44px; color:#fff; border:0; background:#287da8; cursor:pointer; font-size:9px; font-weight:800; }
+.route-quote form > p { min-height:18px; margin:0; color:#a8d9ea; font-size:9px; line-height:1.6; }
+.route-quote form > small { color:rgba(239,245,246,.46); font-size:8px; line-height:1.5; }
+.route-footer { background:#102b3c; }
+
+@media (max-width: 720px) {
+  .route-hero { min-height:560px; }
+  .route-hero__inner { min-height:560px; }
+  .route-hero__inner > div { padding:50px 0; }
+  .route-hero h1 { font-size:clamp(43px,10vw,61px); }
+  .route-hero__code { min-width:95px; min-height:95px; padding:10px; font-size:12px; }
+  .route-hero__code span, .route-hero__code i { font-size:5px; }
+  .route-heading { grid-template-columns:1fr; gap:12px; }
+  .route-service-grid { grid-template-columns:1fr 1fr; }
+  .route-quote__inner { grid-template-columns:1fr; gap:27px; }
+  .route-quote form { padding:17px; }
+  .route-form-row { grid-template-columns:1fr; }
+  .route-hero__code { align-self:flex-end; }
+  .route-hero__inner { align-items:flex-end; padding-bottom:26px; }
+  .route-hero__inner > div { padding:58px 0 0; }
+  .route-service-grid { gap:9px; }
+  .route-service { min-height:175px; padding:14px; }
+  .route-process__grid { gap:10px; }
+  .route-step { min-height:145px; padding:14px; }
+}
+
+@media (max-width: 430px) {
+  .route-hero__inner { display:block; padding-top:75px; }
+  .route-hero__inner > div { padding:35px 0; }
+  .route-service-grid { grid-template-columns:1fr; }
+  .route-form-row { grid-template-columns:1fr; }
+  .route-hero__code { min-width:102px; min-height:102px; margin:0 0 20px auto; }
+  .route-hero__line { margin-top:24px; }
+  .route-process__grid { grid-template-columns:1fr; }
+  .route-step { min-height:0; }
+}
+
+@media (max-width: 720px) {
+  .route-header .site-nav { background:#183447; }
+}
+
+body[data-site="transportes-logistica"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"], body[data-site="transportes-logistica"] #servicos > .site-container > .route-heading > div > .route-kicker, body[data-site="transportes-logistica"] #servicos > .site-container > .route-heading > p, body[data-site="transportes-logistica"] button[data-route-service="carga"] > span, body[data-site="transportes-logistica"] button[data-route-service="carga"] > i, body[data-site="transportes-logistica"] button[data-route-service="distribuicao"] > span, body[data-site="transportes-logistica"] button[data-route-service="distribuicao"] > i, body[data-site="transportes-logistica"] button[data-route-service="operacao"] > span, body[data-site="transportes-logistica"] button[data-route-service="operacao"] > i, body[data-site="transportes-logistica"] #sobre > .site-container > .route-heading > div > .route-kicker, body[data-site="transportes-logistica"] #sobre > .site-container > .route-heading > p, body[data-site="transportes-logistica"] article:nth-child(1) > span, body[data-site="transportes-logistica"] article:nth-child(2) > span, body[data-site="transportes-logistica"] article:nth-child(3) > span, body[data-site="transportes-logistica"] .site-container > small, body[data-site="transportes-logistica"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="transportes-logistica"] #route-quote-form > small, body[data-site="transportes-logistica"] .site-footer__disclaimer { color: #ffffff !important; }
+.site-logistics .route-hero { isolation: isolate; }
+.site-logistics .route-hero__image img { filter: saturate(.76) contrast(1.05); }
+.site-logistics .route-hero__shade { background: linear-gradient(90deg, rgba(18, 43, 62, .91) 0%, rgba(18, 43, 62, .66) 48%, rgba(18, 43, 62, .14) 100%), linear-gradient(0deg, rgba(18, 43, 62, .5), transparent 58%); }
+.site-logistics .route-service { border-radius: 7px; box-shadow: 0 6px 18px rgba(24, 52, 71, .04); }
+.site-logistics .route-quote form { border-radius: 10px; }
+
 /* 14 · Logística — mapa técnico, linha de rota e interface operacional. */
-.site-logistics { --demo-reveal-offset:22px; --demo-reveal-ease:cubic-bezier(.16,1,.3,1); }
 .site-logistics .route-hero { background:#122b3e; }
 .site-logistics .route-hero__image img { filter:saturate(.58) contrast(1.13); }
 .site-logistics .route-hero__line { position:relative;overflow:hidden; }
-.site-logistics .route-hero__line i { height:2px;background:linear-gradient(90deg,#3789b4,transparent);transform-origin:left;animation:route-line-draw 2s ease both; }
+.site-logistics .route-hero__line i { height:2px;background:linear-gradient(90deg,#3789b4,transparent);transform-origin:left; }
 .site-logistics .route-hero__code { border:1px solid rgba(140,208,242,.45);border-radius:50%; }
 .site-logistics .route-service { border-left:3px solid transparent;transition:border-color .2s ease,transform .2s ease; }
 .site-logistics .route-service:hover,.site-logistics .route-service.is-selected { border-left-color:#3789b4; }
 .site-logistics .route-quote { background-image:linear-gradient(rgba(55,137,180,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(55,137,180,.035) 1px,transparent 1px);background-size:28px 28px; }
-@keyframes route-line-draw { from {transform:scaleX(0)} to {transform:scaleX(1)} }
-@media(prefers-reduced-motion:reduce) { .site-logistics .route-hero__line i {animation:none} }
+
+/* Reference direction: logística: linguagem operacional azul, percurso legível e códigos tratados como dados, não decoração. */
+.site-logistics { --template-body-font: Arial, Helvetica, sans-serif; --template-display-font: Arial, Helvetica, sans-serif; font-family: var(--template-body-font); }
+.site-logistics :is(h1, h2, h3) { font-family: var(--template-display-font); }
+.site-logistics .site-brand__mark, .site-logistics .site-brand__copy b { font-family: var(--template-display-font); }
+.site-logistics .route-hero__line i { animation: none; }
+.site-logistics .route-hero__code, .site-logistics .route-hero__code b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.site-logistics .route-service { border-radius: 2px; box-shadow: none; }
+.site-logistics .route-quote form { border-radius: 2px; }

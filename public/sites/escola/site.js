@@ -33,5 +33,4 @@ const renderSchool = (site) => {
 
 export const render = (site) => {
   renderSchool(site)
-  runtime.revealOnScroll([".school-hero__values span",".school-program-panel",".school-admission-step"], { stagger: 58 })
 }

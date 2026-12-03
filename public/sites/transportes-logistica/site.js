@@ -50,5 +50,4 @@ const renderLogistics = (site) => {
 
 export const render = (site) => {
   renderLogistics(site)
-  runtime.revealOnScroll([".route-service",".route-step"], { stagger: 68 })
 }

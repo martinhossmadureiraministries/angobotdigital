@@ -31,5 +31,4 @@ const renderLegal = (site) => {
 
 export const render = (site) => {
   renderLegal(site)
-  runtime.revealOnScroll([".legal-panel",".legal-faq",".legal-contact__warning"], { stagger: 62 })
 }

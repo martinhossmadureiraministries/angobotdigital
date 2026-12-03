@@ -52,5 +52,4 @@ const renderPortfolio = (site) => {
 
 export const render = (site) => {
   renderPortfolio(site)
-  runtime.revealOnScroll([".portfolio-project",".portfolio-case",".portfolio-profile__mark"], { stagger: 88 })
 }

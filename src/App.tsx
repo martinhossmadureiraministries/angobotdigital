@@ -7,9 +7,16 @@ import SeoManager from './components/SeoManager'
 import WhatsAppButton from './components/WhatsAppButton'
 import { templates } from './data/templates'
 import { whatsappHref } from './lib/contact'
-import HomePage from './pages/HomePage'
-import TemplatesPage from './pages/TemplatesPage'
 
+const HomePage = lazy(() => Promise.all([
+  import('./pages/HomePage'),
+  import('./immersive-home.css'),
+  import('./template-experience.css'),
+]).then(([page]) => page))
+const TemplatesPage = lazy(() => Promise.all([
+  import('./pages/TemplatesPage'),
+  import('./template-experience.css'),
+]).then(([page]) => page))
 const UniversePage = lazy(() => import('./pages/UniversePage'))
 
 function UniverseRouteFallback() {
@@ -22,6 +29,10 @@ function UniverseRouteFallback() {
       A preparar o mapa interactivo…
     </main>
   )
+}
+
+function HomeRouteFallback() {
+  return <main aria-busy="true" style={{ minHeight: '100svh', background: '#050607' }} />
 }
 
 function RouteScrollManager() {
@@ -81,7 +92,7 @@ export default function App() {
       <SeoManager />
       {showSiteChrome && <SiteHeader />}
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<Suspense fallback={<HomeRouteFallback />}><HomePage /></Suspense>} />
         <Route
           path="/universo"
           element={
@@ -90,7 +101,7 @@ export default function App() {
             </Suspense>
           }
         />
-        <Route path="/templates" element={<TemplatesPage />} />
+        <Route path="/templates" element={<Suspense fallback={<HomeRouteFallback />}><TemplatesPage /></Suspense>} />
         <Route path="/templates/:slug" element={<StandaloneSiteRedirect />} />
         <Route path="/preview/:slug" element={<StandaloneSiteRedirect />} />
         <Route path="*" element={<NotFoundPage />} />

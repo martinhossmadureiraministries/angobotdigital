@@ -78,5 +78,4 @@ const renderShop = (site) => {
 
 export const render = (site) => {
   renderShop(site)
-  runtime.revealOnScroll([".shop-product",".shop-story__notes span"], { stagger: 54 })
 }

@@ -1,14 +1,134 @@
+/* This model owns its responsive layout, typography, colour and interactive states. */
+.school-anchor { display: block; position: relative; height: 1px; scroll-margin-top: 88px; }
+
+.site-escola { --site-accent: #e8993e; --school-ink: #183143; color: var(--school-ink); background: #fffdf6; }
+.school-header { border-bottom-color: rgba(24,49,67,.08); background: #fffdf6; }
+.school-header .site-brand__mark { color: #183143; border-radius: 13px 13px 13px 3px; background: #ffd46c; }
+.school-header .site-header__cta { color: #183143; border-radius: 999px; background: #ffd46c; }
+.school-hero { position: relative; overflow: hidden; padding: 66px 0 74px; background: #fff3cf; }
+.school-hero::before { position: absolute; top: -165px; right: -75px; width: 430px; height: 430px; border: 1px solid rgba(229,150,49,.2); border-radius: 50%; box-shadow: 0 0 0 28px rgba(229,150,49,.045),0 0 0 60px rgba(229,150,49,.04); content: ''; }
+.school-hero__inner { position: relative; display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); align-items: center; gap: clamp(35px,6vw,78px); }
+.school-kicker { display: inline-flex; align-items: center; gap: 8px; color: #b56b2c; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+.school-kicker i { color: #e99b3d; font-size: 18px; font-style: normal; }
+.school-hero h1 { margin: 18px 0 0; font: 800 clamp(44px,5.7vw,71px)/1.02 'Manrope',ui-sans-serif,sans-serif; letter-spacing: -.075em; }
+.school-hero__copy > p { max-width: 510px; color: #5e7072; font-size: 14px; line-height: 1.8; }
+.school-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 25px; }
+.school-button { display: inline-flex; min-height: 47px; align-items: center; justify-content: space-between; gap: 13px; padding: 0 16px; color: #fff; border-radius: 3px; background: #244c67; font-size: 10px; font-weight: 800; }
+.school-text-link { color: #274d63; font-size: 10px; font-weight: 800; }
+.school-hero__values { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 28px; }
+.school-hero__values span { padding: 7px 9px; color: #51696d; border: 1px solid rgba(36,76,103,.16); border-radius: 999px; background: rgba(255,255,255,.42); font-size: 8px; font-weight: 700; }
+.school-hero__visual { position: relative; min-width: 0; margin: 0; padding: 12px 0 0 14px; }
+.school-hero__visual img { display: block; width: 100%; height: clamp(340px,37vw,465px); object-fit: cover; border-radius: 4px 100px 4px 4px; }
+.school-hero__visual::before { position: absolute; z-index: -1; top: 0; right: 0; bottom: 20px; left: 0; border-radius: 4px 100px 4px 4px; background: #f5b95c; content: ''; }
+.school-hero__visual figcaption { position: absolute; bottom: 28px; left: 27px; padding: 9px 12px; color: #183143; background: #fffdf4; font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+.school-hero__sun { position: absolute; top: -18px; right: 32px; display: grid; width: 64px; height: 64px; place-items: center; color: #a85925; border: 1px solid #e8993e; border-radius: 50%; background: #ffd46c; font-size: 31px; font-style: normal; }
+.school-programs { padding: 78px 0 86px; }
+.school-heading { max-width: 750px; margin-bottom: 34px; }
+.school-heading > span { color: #b56b2c; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+.school-heading h2, .school-visit h2 { margin: 13px 0 0; font: 800 clamp(34px,4.3vw,52px)/1.06 'Manrope',ui-sans-serif,sans-serif; letter-spacing: -.065em; }
+.school-heading > p { max-width: 620px; margin: 13px 0 0; color: #69787a; font-size: 13px; line-height: 1.8; }
+.school-program-explorer { display: grid; grid-template-columns: minmax(220px,.55fr) minmax(0,1.45fr); border: 1px solid #e8e4d8; background: #fff; }
+.school-program-tabs { display: flex; flex-direction: column; padding: 10px; gap: 5px; background: #f8f5eb; }
+.school-program-tab { display: grid; min-height: 62px; grid-template-columns: auto 1fr auto; align-items: center; gap: 11px; padding: 0 12px; color: #556468; border: 0; border-radius: 3px; background: transparent; cursor: pointer; text-align: left; font-size: 10px; font-weight: 700; }
+.school-program-tab > span { display: grid; width: 25px; height: 25px; place-items: center; color: #b56b2c; border-radius: 50%; background: #f2e3bd; font-size: 8px; }
+.school-program-tab > i { color: #9a8f73; font-style: normal; }
+.school-program-tab.is-active { color: #fff; background: #244c67; }
+.school-program-tab.is-active > span { color: #183143; background: #ffd46c; }
+.school-program-tab.is-active > i { color: #ffd46c; }
+.school-program-panels { padding: clamp(24px,4vw,44px); }
+.school-program-panel { display: grid; min-height: 240px; grid-template-columns: minmax(0,1.1fr) minmax(180px,.9fr); align-items: center; gap: 35px; }
+.school-program-panel[hidden] { display: none; }
+.school-program-panel > div > span { color: #b56b2c; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+.school-program-panel h3 { margin: 12px 0 0; font: 800 clamp(24px,3vw,35px)/1.1 'Manrope',ui-sans-serif,sans-serif; letter-spacing: -.055em; }
+.school-program-panel p { color: #68787b; font-size: 12px; line-height: 1.75; }
+.school-program-panel ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.school-program-panel li { display: flex; gap: 8px; color: #4f6369; font-size: 10px; line-height: 1.5; }
+.school-program-panel li i { color: #d58a36; font-style: normal; font-weight: 800; }
+.school-admissions { padding: 75px 0 83px; background: #eef4f7; }
+.school-admission-timeline { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.school-admission-step { display: flex; min-height: 162px; flex-direction: column; justify-content: space-between; padding: 16px; border: 1px solid #d7e1e5; background: #fff; }
+.school-admission-step > span { display: grid; width: 30px; height: 30px; place-items: center; color: #fff; border-radius: 50%; background: #244c67; font-size: 9px; font-weight: 800; }
+.school-admission-step h3 { margin: 18px 0 0; font: 700 14px 'Manrope',ui-sans-serif,sans-serif; }
+.school-admission-step p { margin: 7px 0 0; color: #6d7b7e; font-size: 10px; line-height: 1.6; }
+.school-visit { padding: 76px 0; color: #fff; background: #244c67; }
+.school-visit__inner { display: grid; grid-template-columns: minmax(0,.9fr) minmax(330px,1.1fr); gap: clamp(40px,8vw,100px); align-items: start; }
+.school-visit .school-kicker { color: #ffd46c; }
+.school-visit h2 { max-width: 550px; }
+.school-visit__inner > div > p { max-width: 445px; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.8; }
+.school-visit__stamp { display: inline-block; margin-top: 30px; color: rgba(255,255,255,.55); font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.school-visit__stamp i { padding-inline: 6px; color: #ffd46c; font-style: normal; }
+.school-visit__form { display: grid; gap: 12px; padding: 22px; color: #183143; background: #fffdf6; }
+.school-visit__form label { display: grid; gap: 6px; color: #4e6269; font-size: 9px; font-weight: 700; }
+.school-visit__form input, .school-visit__form select { min-height: 41px; padding: 0 10px; color: #183143; border: 1px solid #d9e0dc; border-radius: 2px; background: #fff; font-size: 10px; }
+.school-visit__form button { min-height: 44px; color: #183143; border: 0; border-radius: 2px; background: #ffd46c; cursor: pointer; font-size: 10px; font-weight: 800; }
+.school-visit__form button span { margin-left: 9px; }
+.school-visit__form > p { min-height: 18px; margin: 0; color: #345c6b; font-size: 10px; line-height: 1.6; }
+.school-visit__form > small { color: #899494; font-size: 8px; }
+.school-footer { background: #183b51; }
+
+@media (max-width: 900px) {
+  .school-hero__inner { gap: 30px; }
+}
+
+@media (max-width: 720px) {
+  .school-hero__inner { grid-template-columns: 1fr; }
+  .school-hero h1 { font-size: clamp(40px,10vw,58px); }
+  .school-program-explorer { grid-template-columns: 1fr; }
+  .school-program-panels { padding: 22px 18px; }
+  .school-program-panel { grid-template-columns: 1fr; gap: 20px; }
+  .school-visit__inner { grid-template-columns: 1fr; gap: 28px; }
+  .school-visit__form { padding: 17px; }
+  .school-hero { padding: 48px 0 54px; }
+  .school-hero__visual img { height: clamp(260px,69vw,400px); }
+  .school-hero__sun { width: 49px; height: 49px; font-size: 24px; }
+  .school-programs, .school-admissions { padding: 60px 0; }
+  .school-program-tabs { flex-direction: row; overflow-x: auto; }
+  .school-program-tab { min-width: 170px; }
+  .school-admission-timeline { grid-template-columns: 1fr 1fr; }
+  .school-admission-step { min-height: 145px; }
+  .school-visit { padding: 58px 0; }
+}
+
+@media (max-width: 430px) {
+  .school-admission-timeline { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) {
+  .school-text-link { display: inline-flex; min-height: 44px; align-items: center; }
+}
+
+body[data-site="escola"] .school-hero__copy > .school-kicker, body[data-site="escola"] #servicos > .site-container > .school-heading > span, body[data-site="escola"] #school-tab-primario > span, body[data-site="escola"] #school-tab-secundario > span, body[data-site="escola"] #school-panel-inicial > div > span, body[data-site="escola"] #sobre > .site-container > .school-heading > span, body[data-site="escola"] #sobre > .site-container > .school-heading > p, body[data-site="escola"] .school-admission-step:nth-child(1) > div > p, body[data-site="escola"] .school-admission-step:nth-child(2) > div > p, body[data-site="escola"] .school-admission-step:nth-child(3) > div > p, body[data-site="escola"] .school-admission-step:nth-child(4) > div > p, body[data-site="escola"] #school-visit-form > small { color: #000000 !important; }
+
+body[data-site="escola"] .school-visit__stamp, body[data-site="escola"] .site-brand--footer > .site-brand__copy > small, body[data-site="escola"] .site-footer__inner > p, body[data-site="escola"] .site-footer__disclaimer { color: #ffffff !important; }
+
+body[data-site="escola"] .school-program-tab:not(.is-active) > span { color: #714519 !important; }
+body[data-site="escola"] .school-program-tab.is-active > span { color: #183143 !important; }
+body[data-site="escola"] .school-program-panel > div > span { color: #7b4a1f !important; }
+.site-escola .school-hero__visual img { box-shadow: 0 19px 46px rgba(91, 73, 38, .13); }
+.site-escola .school-program-explorer { overflow: hidden; border-radius: 10px; box-shadow: 0 12px 32px rgba(62, 72, 64, .055); }
+.site-escola .school-admission-step { border-radius: 9px; box-shadow: 0 6px 18px rgba(34, 76, 103, .045); }
+.site-escola .school-visit__form { border-radius: 10px; box-shadow: 0 18px 42px rgba(23, 53, 72, .14); }
+
 /* 05 · Educação — energia de campus e conteúdo explorável. */
-.site-escola { --demo-reveal-offset:24px; --demo-reveal-ease:cubic-bezier(.34,1.56,.64,1); }
 .site-escola .school-hero { background:radial-gradient(ellipse at 79% 38%,rgba(255,203,87,.3),transparent 24rem),#fff0c5; }
 .site-escola .school-hero h1 { max-width:10ch; }
 .site-escola .school-hero__visual img { border-radius:4px 120px 4px 4px; }
-.site-escola .school-hero__sun { animation:school-sun-turn 18s linear infinite; }
 .site-escola .school-program-explorer { border-radius:18px 4px;box-shadow:0 20px 50px rgba(36,76,103,.1); }
 .site-escola .school-program-tab { transition:transform .2s ease,background .2s ease; }
 .site-escola .school-program-tab:hover { transform:translateX(4px); }
 .site-escola .school-admission-step { border-radius:12px 3px; }
 .site-escola .school-admission-step > span { width:38px;height:38px; }
-@keyframes school-sun-turn { to {transform:rotate(360deg)} }
 @media(max-width:720px) { .site-escola .school-hero__visual img {border-top-right-radius:58px} }
-@media(prefers-reduced-motion:reduce) { .site-escola .school-hero__sun {animation:none} }
+
+/* Reference direction: educação: linguagem visual de campus, cores solares e percursos de aprendizagem fáceis de explorar. */
+.site-escola { --template-body-font: Trebuchet MS, Arial, sans-serif; --template-display-font: Trebuchet MS, Arial, sans-serif; font-family: var(--template-body-font); }
+.site-escola :is(h1, h2, h3) { font-family: var(--template-display-font); }
+.site-escola .site-brand__mark, .site-escola .site-brand__copy b { font-family: var(--template-display-font); }
+.site-escola .school-hero__inner { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+.site-escola .school-hero__visual img { border-radius: 3px 108px 3px 3px; box-shadow: none; }
+.site-escola .school-hero__visual::before { border-radius: 3px 108px 3px 3px; }
+.site-escola .school-hero__sun { animation: none; transform: rotate(8deg); }
+.site-escola .school-program-explorer { border-radius: 3px 22px 3px 3px; box-shadow: none; }
+
+@media (max-width: 720px) {
+  .site-escola .school-hero__inner { grid-template-columns: 1fr; gap: 25px; }
+}

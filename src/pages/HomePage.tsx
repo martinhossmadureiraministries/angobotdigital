@@ -1,5 +1,3 @@
-import { useEffect } from 'react'
-import type { PointerEvent } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -152,27 +150,8 @@ const conceptProjects = [
 ]
 
 function HeroSculpture() {
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5
-    event.currentTarget.style.setProperty('--pointer-tilt-x', `${(y * -9).toFixed(2)}deg`)
-    event.currentTarget.style.setProperty('--pointer-tilt-y', `${(x * 11).toFixed(2)}deg`)
-  }
-
-  const resetPointerTilt = (event: PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty('--pointer-tilt-x', '0deg')
-    event.currentTarget.style.setProperty('--pointer-tilt-y', '0deg')
-  }
-
   return (
-    <div
-      className="hero-visual hero-visual--sculpture"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointerTilt}
-      aria-hidden="true"
-    >
+    <div className="hero-visual hero-visual--sculpture" aria-hidden="true">
       <span className="hero-sculpture__orbit hero-sculpture__orbit--one" />
       <span className="hero-sculpture__orbit hero-sculpture__orbit--two" />
       <GlassSculpture className="hero-sculpture__art" />
@@ -188,28 +167,6 @@ function HeroSculpture() {
 
 export default function HomePage() {
   const featuredTemplates = [templateById('empresa'), templateById('hotel'), templateById('escola')]
-
-  useEffect(() => {
-    const root = document.documentElement
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (motionPreference.matches) return
-
-    let frame = 0
-    const updateScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        root.style.setProperty('--home-parallax', `${Math.max(0, Math.min(window.scrollY, 700)) * -0.045}px`)
-      })
-    }
-
-    window.addEventListener('scroll', updateScroll, { passive: true })
-    updateScroll()
-    return () => {
-      window.removeEventListener('scroll', updateScroll)
-      cancelAnimationFrame(frame)
-      root.style.removeProperty('--home-parallax')
-    }
-  }, [])
 
   return (
     <>

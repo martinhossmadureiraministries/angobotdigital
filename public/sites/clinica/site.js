@@ -39,5 +39,4 @@ const renderClinic = (site) => {
 
 export const render = (site) => {
   renderClinic(site)
-  runtime.revealOnScroll([".clinic-hero__assurance span",".clinic-specialty",".clinic-faq"], { stagger: 68 })
 }

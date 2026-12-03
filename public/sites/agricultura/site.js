@@ -59,5 +59,4 @@ const renderAgriculture = (site) => {
 
 export const render = (site) => {
   renderAgriculture(site)
-  runtime.revealOnScroll([".agri-crop",".agri-stage"], { stagger: 70 })
 }
