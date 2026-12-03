@@ -1,0 +1,25 @@
+{
+  "siteOrigin": "https://angobotdigitalao.vercel.app",
+  "siteName": "ANGOBOT DIGITAL AO",
+  "ogImage": "/og-angobot.jpg",
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "title": "ANGOBOT DIGITAL AO | Soluções digitais em Angola",
+      "description": "Tecnologia angolana em Cuíto, Bié: websites, aplicações e sistemas à medida, automação de processos e redes sociais, suporte de TI e segurança digital."
+    },
+    {
+      "path": "/templates",
+      "file": "templates.html",
+      "title": "Modelos de website para negócios | ANGOBOT DIGITAL AO",
+      "description": "Explore 20 modelos demonstrativos de websites por sector. Escolha um ponto de partida para personalização ou solicite um website desenvolvido à medida."
+    },
+    {
+      "path": "/universo",
+      "file": "universo.html",
+      "title": "Universo Angobot | Soluções digitais por sector",
+      "description": "Explore o mapa interactivo da Angobot: sectores, demonstrações de websites e soluções digitais para diferentes tipos de negócio."
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import SiteFooter from './components/SiteFooter'
 import SiteHeader from './components/SiteHeader'
+import SeoManager from './components/SeoManager'
 import WhatsAppButton from './components/WhatsAppButton'
 import { templates } from './data/templates'
 import { whatsappHref } from './lib/contact'
@@ -76,6 +77,7 @@ export default function App() {
   return (
     <>
       <RouteScrollManager />
+      <SeoManager />
       {showSiteChrome && <SiteHeader />}
       <Routes>
         <Route path="/" element={<HomePage />} />

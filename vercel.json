@@ -1,5 +1,9 @@
 {
   "rewrites": [
+    { "source": "/templates", "destination": "/templates.html" },
+    { "source": "/templates/", "destination": "/templates.html" },
+    { "source": "/universo", "destination": "/universo.html" },
+    { "source": "/universo/", "destination": "/universo.html" },
     { "source": "/(.*)", "destination": "/" }
   ]
 }

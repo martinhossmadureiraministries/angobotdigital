@@ -16,6 +16,14 @@ npm run build
 npm run preview
 ```
 
+## SEO e indexação
+
+A origem pública actualmente configurada é `https://angobotdigitalao.vercel.app`. O site inclui metadados por rota, HTML inicial com títulos e canonicals específicos, dados estruturados da organização, imagem Open Graph, ícones, `robots.txt` e `sitemap.xml`.
+
+Depois de publicar, registe esta origem no Google Search Console e no Bing Webmaster Tools e submeta `https://angobotdigitalao.vercel.app/sitemap.xml` em ambos. A verificação de propriedade depende das contas do proprietário e deve ser concluída nelas; não há tokens de verificação guardados no repositório. Se a origem pública mudar para um domínio próprio, actualize-a em `seo.config.json`, `index.html`, `public/robots.txt` e `public/sitemap.xml`.
+
+A homepage, a biblioteca de modelos e o Universo estão incluídos no sitemap. As páginas autónomas dos modelos são demonstrações conceptuais com marcas fictícias e estão marcadas `noindex` para não serem apresentadas como sites reais da Angobot ou dos seus clientes.
+
 ## Estrutura
 
 - `src/pages/HomePage.tsx` — página inicial, serviços, conceitos, vantagens e contacto.
