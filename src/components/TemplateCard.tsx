@@ -13,7 +13,7 @@ export default function TemplateCard({ template }: TemplateCardProps) {
   const theme = { '--template-accent': template.accent, '--template-tint': template.tint } as CSSProperties
 
   return (
-    <article className="template-card" style={theme}>
+    <article className="template-card" data-template-id={template.id} style={theme}>
       <a
         className="template-card-preview"
         href={sitePath}
