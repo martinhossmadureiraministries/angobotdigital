@@ -46,5 +46,4 @@ const renderResume = (site) => {
 
 export const render = (site) => {
   renderResume(site)
-  runtime.revealOnScroll([".resume-focus-grid article",".resume-entry",".resume-skills__grid > span"], { stagger: 66 })
 }

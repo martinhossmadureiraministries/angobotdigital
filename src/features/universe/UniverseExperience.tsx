@@ -67,7 +67,7 @@ export default function UniverseExperience() {
       setDemoDisplayedId(null)
       setDemoClosing(false)
       setDemoLoaded(false)
-    }, 460)
+    }, 200)
 
     return () => window.clearTimeout(timeout)
   }, [routeDemoId, demoDisplayedId])
@@ -95,7 +95,7 @@ export default function UniverseExperience() {
     if (phase !== 'entering') return
     const timeout = window.setTimeout(() => {
       setPhase((current) => current === 'entering' ? 'explore' : current)
-    }, prefersReducedMotion() ? 0 : 460)
+    }, prefersReducedMotion() ? 0 : 360)
     return () => window.clearTimeout(timeout)
   }, [phase])
 

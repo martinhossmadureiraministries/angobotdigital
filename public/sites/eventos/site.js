@@ -39,5 +39,4 @@ const renderEvents = (site) => {
 
 export const render = (site) => {
   renderEvents(site)
-  runtime.revealOnScroll([".event-kind",".event-step",".event-production__services li"], { stagger: 60 })
 }

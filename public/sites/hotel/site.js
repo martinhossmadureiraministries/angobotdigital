@@ -66,5 +66,4 @@ const renderHotel = (site) => {
 
 export const render = (site) => {
   renderHotel(site)
-  runtime.revealOnScroll([".hotel-booking",".hotel-room",".hotel-experience__grid article"], { stagger: 80 })
 }

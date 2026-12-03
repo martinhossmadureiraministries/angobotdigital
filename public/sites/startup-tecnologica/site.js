@@ -37,5 +37,4 @@ const renderStartup = (site) => {
 
 export const render = (site) => {
   renderStartup(site)
-  runtime.revealOnScroll([".startup-metric-grid article",".startup-roadmap__grid article",".startup-task"], { stagger: 50 })
 }

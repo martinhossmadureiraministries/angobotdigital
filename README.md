@@ -31,7 +31,9 @@ A homepage, a biblioteca de modelos e o Universo estão incluídos no sitemap. A
 - `src/data/templates.ts` — catálogo tipado dos modelos e categorias.
 - `src/components/TemplatePreview.tsx` — cartões visuais da biblioteca, com fotografia por sector.
 - `public/sites/<slug>/index.html` — páginas HTML independentes para explorar cada modelo sem a moldura da Angobot.
-- `public/sites/site-data.json`, `site.css` e `site.js` — conteúdo fictício, estilos e interacções das demonstrações autónomas.
+- `public/sites/<slug>/data.json` e os renderizadores de `public/sites/<slug>/` — conteúdo e interacções fictícias de cada demonstração autónoma. `public/sites/site.css` contém apenas a base comum; cada `design.css` e `interactions.css` carrega exclusivamente o tema e os controlos daquele modelo.
+- `src/immersive-home.css` — identidade visual escura, carregada apenas na página inicial.
+- `public/images/templates/detail-*.webp` — imagens optimizadas das demonstrações; `previews/` contém versões leves para cartões.
 - `src/lib/contact.ts` — número comercial e construção dos links para WhatsApp.
 
 Os cartões abrem as páginas de demonstração em novas abas. As marcas, contactos e conteúdos dos 20 sites são exemplos fictícios; os formulários não enviam dados. Os pedidos de orçamento na biblioteca continuam a abrir o WhatsApp comercial.

@@ -51,5 +51,4 @@ const renderCompany = (site) => {
 
 export const render = (site) => {
   renderCompany(site)
-  runtime.revealOnScroll([".company-capabilities span",".company-panel",".company-process__step"], { stagger: 72 })
 }

@@ -33,9 +33,7 @@
   height: 88px;
   color: var(--immersive-white);
   border-bottom: 1px solid rgba(255, 255, 255, .12);
-  background: linear-gradient(180deg, rgba(5, 6, 7, .84), rgba(5, 6, 7, .34));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(5, 6, 7, .96);
 }
 
 .angobot-immersive .site-header__inner { width: min(1320px, calc(100% - 80px)); }
@@ -96,7 +94,6 @@
 .angobot-immersive .hero-copy {
   max-width: 650px;
   padding: 0 0 20px;
-  animation-duration: .95s;
 }
 .angobot-immersive .hero-copy .eyebrow {
   gap: 10px;
@@ -170,8 +167,6 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  perspective: 1300px;
-  transform-style: preserve-3d;
 }
 .angobot-immersive .hero-visual--sculpture::before,
 .angobot-immersive .hero-visual--sculpture::after { position: absolute; content: ''; pointer-events: none; }
@@ -201,38 +196,7 @@
   height: auto;
   aspect-ratio: 1;
   overflow: visible;
-  transform: translate3d(0, var(--home-parallax, 0px), 0);
-  transform-origin: 50% 48%;
-  transform-style: preserve-3d;
-  filter: drop-shadow(0 42px 48px rgba(0, 0, 0, .48));
-  transition: transform .65s cubic-bezier(.2, .7, .2, 1);
-  will-change: transform;
 }
-.angobot-immersive .glass-sculpture-canvas,
-.angobot-immersive .glass-sculpture-fallback {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.angobot-immersive .glass-sculpture-canvas {
-  z-index: 1;
-  opacity: 0;
-  pointer-events: auto;
-  transition: opacity .7s ease;
-}
-.angobot-immersive .glass-sculpture-fallback {
-  z-index: 0;
-  overflow: visible;
-  opacity: 1;
-  pointer-events: none;
-  transform: rotateX(var(--pointer-tilt-x, 0deg)) rotateY(var(--pointer-tilt-y, 0deg));
-  transform-origin: 50% 48%;
-  transition: opacity .55s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
-}
-.angobot-immersive .glass-sculpture-stage--webgl-ready .glass-sculpture-canvas { opacity: 1; }
-.angobot-immersive .glass-sculpture-stage--webgl-ready .glass-sculpture-fallback { opacity: 0; }
 .angobot-immersive .hero-sculpture__orbit {
   position: absolute;
   z-index: 0;
@@ -243,18 +207,16 @@
 }
 .angobot-immersive .hero-sculpture__orbit--one {
   width: 83%;
-  aspect-ratio: 1;
+  height: 47%;
   border-color: rgba(198, 220, 237, .12);
-  transform: rotateX(69deg) rotateZ(-25deg);
-  animation: sculpture-orbit 34s linear infinite;
+  transform: rotate(-18deg);
 }
 .angobot-immersive .hero-sculpture__orbit--two {
   width: 71%;
-  aspect-ratio: 1;
+  height: 39%;
   border-style: dashed;
-  border-color: rgba(220, 184, 164, .12);
-  transform: rotateX(72deg) rotateZ(22deg);
-  animation: sculpture-orbit-reverse 46s linear infinite;
+  border-color: rgba(46, 126, 211, .14);
+  transform: rotate(17deg);
 }
 .angobot-immersive .hero-sculpture__label,
 .angobot-immersive .hero-sculpture__coordinates {
@@ -277,9 +239,8 @@
   padding: 11px 14px;
   border-color: rgba(233, 239, 244, .19);
   border-radius: 2px;
-  background: rgba(10, 12, 15, .79);
-  box-shadow: 0 14px 35px rgba(0, 0, 0, .23);
-  backdrop-filter: blur(12px);
+  background: #0a0c0f;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
 }
 .angobot-immersive .hero-visual--sculpture .hero-robot-badge__icon {
   color: #f0f1ee;
@@ -715,9 +676,6 @@
 .angobot-immersive .site-footer__bottom { border-color: var(--immersive-rule); }
 .angobot-immersive .whatsapp-float { border-color: rgba(255, 255, 255, .18); border-radius: 2px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
 
-@keyframes sculpture-orbit { from { transform: rotateX(69deg) rotateZ(-25deg); } to { transform: rotateX(69deg) rotateZ(335deg); } }
-@keyframes sculpture-orbit-reverse { from { transform: rotateX(72deg) rotateZ(22deg); } to { transform: rotateX(72deg) rotateZ(-338deg); } }
-
 @media (max-width: 1100px) {
   .angobot-immersive .site-header__inner { width: min(1320px, calc(100% - 54px)); }
   .angobot-immersive .site-nav { gap: 14px; }
@@ -973,8 +931,215 @@
   .angobot-immersive .contact-section__footer .container { align-items: flex-start; flex-direction: column; justify-content: center; gap: 6px; padding-block: 9px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .angobot-immersive .hero-sculpture__art,
-  .angobot-immersive .hero-sculpture__orbit { animation: none !important; transition: none !important; }
-  .angobot-immersive .hero-sculpture__art { transform: none; will-change: auto; }
+
+/* Lighten the page at runtime: accents are vivid, surfaces remain quiet. */
+.angobot-immersive {
+  --robot-blue: #1688df;
+  --robot-cyan: #40d2ee;
+  --robot-ice: #c8f6ff;
+  --robot-navy: #0b1e38;
+  --immersive-rule: rgba(112, 180, 224, .19);
+}
+.angobot-immersive :focus-visible { outline-color: rgba(64, 210, 238, .75); }
+.angobot-immersive .brand__name span { color: var(--robot-cyan); }
+.angobot-immersive .header-cta { border-color: rgba(64, 210, 238, .32); }
+.angobot-immersive .header-cta svg,
+.angobot-immersive .site-nav__link--active { color: var(--robot-cyan); }
+.angobot-immersive .site-nav__link::after { background: var(--robot-cyan); }
+.angobot-immersive .site-nav__mobile-cta {
+  color: #fff;
+  background: linear-gradient(112deg, #127bd1, #18b8d0);
+}
+.angobot-immersive .hero-copy .eyebrow__line,
+.angobot-immersive .eyebrow__line { background: var(--robot-cyan); }
+.angobot-immersive .hero-copy h1 span {
+  background-image: linear-gradient(105deg, #fff 4%, #71e5f7 54%, #70baff 98%);
+}
+.angobot-immersive .hero-note__dot,
+.angobot-immersive .hero-edition i { background: var(--robot-cyan); box-shadow: 0 0 13px rgba(64, 210, 238, .44); }
+.angobot-immersive .hero-sculpture__orbit--one { border-color: rgba(73, 195, 237, .2); }
+.angobot-immersive .hero-sculpture__orbit--two { border-color: rgba(46, 126, 211, .2); }
+.angobot-immersive .hero-sculpture__label i { background: var(--robot-cyan); }
+.angobot-immersive .hero-visual--sculpture .hero-robot-badge { border-color: rgba(64, 210, 238, .27); }
+.angobot-immersive .hero-visual--sculpture .hero-robot-badge__icon {
+  color: var(--robot-ice);
+  border-color: rgba(64, 210, 238, .35);
+  background: rgba(22, 136, 223, .17);
+}
+.angobot-immersive .hero-visual--sculpture .hero-robot-badge__icon span { color: var(--robot-cyan); }
+.angobot-immersive .button--primary,
+.angobot-immersive .hero-copy__actions .button--primary,
+.angobot-immersive .custom-development-actions .button--primary,
+.angobot-immersive .button--contact,
+.angobot-immersive .plan-card--custom .button--outline,
+.angobot-immersive .template-card-actions .button--primary {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(112deg, #127bd1 0%, #1199d8 53%, #18b8d0 100%);
+  box-shadow: 0 8px 24px rgba(13, 132, 198, .2);
+}
+.angobot-immersive .button--primary:hover,
+.angobot-immersive .hero-copy__actions .button--primary:hover,
+.angobot-immersive .custom-development-actions .button--primary:hover,
+.angobot-immersive .button--contact:hover,
+.angobot-immersive .plan-card--custom .button--outline:hover,
+.angobot-immersive .template-card-actions .button--primary:hover {
+  color: #fff;
+  background: linear-gradient(112deg, #1689e3 0%, #13a8e5 53%, #28c9df 100%);
+  box-shadow: 0 10px 28px rgba(13, 152, 207, .28);
+}
+.angobot-immersive .hero-copy__actions .button--ghost:hover,
+.angobot-immersive .templates-feature-heading > .button--dark-outline:hover {
+  color: var(--robot-ice);
+  border-color: rgba(64, 210, 238, .58);
+  background: rgba(22, 136, 223, .1);
+}
+.angobot-immersive .section-heading .text-accent,
+.angobot-immersive .text-accent {
+  color: var(--robot-cyan);
+  background: linear-gradient(105deg, #eafcff 2%, #70e4f7 60%, #6dbbff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.angobot-immersive .custom-development-copy h2 span,
+.angobot-immersive .contact-section__copy h2 span { color: var(--robot-cyan); }
+.angobot-immersive .capability-strip__inner i,
+.angobot-immersive .contact-section__footer i { background: var(--robot-cyan); }
+.angobot-immersive .services-grid { border-color: rgba(83, 155, 209, .23); }
+.angobot-immersive .service-card {
+  overflow: hidden;
+  border-color: rgba(87, 154, 204, .22);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(13, 32, 54, .92), rgba(8, 12, 19, .98));
+  transition: transform .24s ease, border-color .24s ease, background .24s ease, box-shadow .24s ease;
+}
+.angobot-immersive .service-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  content: '';
+  background: linear-gradient(90deg, transparent, var(--robot-blue), var(--robot-cyan), transparent);
+  opacity: .55;
+  transform: scaleX(.32);
+  transition: opacity .24s ease, transform .24s ease;
+}
+.angobot-immersive .service-card:hover {
+  border-color: rgba(64, 210, 238, .46);
+  background: linear-gradient(145deg, rgba(15, 44, 72, .98), rgba(9, 17, 28, .98));
+  box-shadow: 0 15px 36px rgba(0, 104, 172, .12);
+  transform: translateY(-4px);
+}
+.angobot-immersive .service-card:hover::before { opacity: 1; transform: scaleX(1); }
+.angobot-immersive .service-card__top > span:first-child,
+.angobot-immersive .service-card__icon,
+.angobot-immersive .service-card > a,
+.angobot-immersive .service-card > a svg,
+.angobot-immersive .services-footer-note > a svg { color: var(--robot-cyan); }
+.angobot-immersive .service-card__icon {
+  border-color: rgba(64, 210, 238, .27);
+  background: rgba(22, 136, 223, .12);
+}
+.angobot-immersive .services-footer-note__line { background: linear-gradient(90deg, var(--robot-blue), var(--robot-cyan)); }
+.angobot-immersive .project-card {
+  border-color: rgba(87, 154, 204, .24);
+  border-radius: 8px;
+  background: linear-gradient(150deg, #0d1b2b, #080b10 82%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .15);
+}
+.angobot-immersive .project-card:hover {
+  border-color: rgba(64, 210, 238, .49);
+  background: linear-gradient(150deg, #10243a, #090e16 82%);
+  box-shadow: 0 17px 38px rgba(0, 118, 190, .13);
+  transform: translateY(-4px);
+}
+.angobot-immersive .project-card__concept,
+.angobot-immersive .project-card__number {
+  border-color: rgba(64, 210, 238, .43);
+  color: #e1f9ff;
+  background: rgba(6, 24, 42, .82);
+}
+.angobot-immersive .project-card__link,
+.angobot-immersive .projects-heading-index span { color: var(--robot-cyan); }
+.angobot-immersive .template-card {
+  border-color: rgba(87, 154, 204, .26);
+  border-radius: 8px;
+  background: linear-gradient(150deg, #0d1b2b, #080b10 82%);
+  box-shadow: 0 9px 26px rgba(0, 0, 0, .16);
+}
+.angobot-immersive .template-card:hover {
+  border-color: rgba(64, 210, 238, .5);
+  box-shadow: 0 16px 34px rgba(0, 114, 186, .16);
+}
+.angobot-immersive .template-card-preview { background: #0d1b2b; }
+.angobot-immersive .template-category,
+.angobot-immersive .template-card__category {
+  color: #9eeeff;
+  border-color: rgba(64, 210, 238, .28);
+  background: rgba(22, 136, 223, .12);
+}
+.angobot-immersive .template-card-mark {
+  color: #dcfaff;
+  border-color: rgba(64, 210, 238, .4);
+  background: linear-gradient(145deg, rgba(22, 136, 223, .24), rgba(64, 210, 238, .08));
+}
+.angobot-immersive .template-card-actions .button--outline,
+.angobot-immersive .plan-card .button--outline {
+  color: #dffaff;
+  border-color: rgba(64, 210, 238, .35);
+}
+.angobot-immersive .template-card-actions .button--outline:hover,
+.angobot-immersive .plan-card .button--outline:hover { border-color: var(--robot-cyan); background: rgba(22, 136, 223, .1); }
+.angobot-immersive .process-grid { border-color: rgba(87, 154, 204, .23); }
+.angobot-immersive .process-step {
+  border-color: rgba(87, 154, 204, .23);
+  background: linear-gradient(145deg, rgba(13, 32, 54, .7), rgba(8, 12, 19, .95));
+  transition: background .24s ease, border-color .24s ease, transform .24s ease;
+}
+.angobot-immersive .process-step:hover {
+  border-color: rgba(64, 210, 238, .4);
+  background: linear-gradient(145deg, rgba(15, 43, 70, .9), rgba(8, 16, 27, .98));
+  transform: translateY(-2px);
+}
+.angobot-immersive .process-step__number,
+.angobot-immersive .process-heading-count { color: var(--robot-cyan); }
+.angobot-immersive .plans-grid { gap: 15px; }
+.angobot-immersive .plan-card {
+  border-color: rgba(87, 154, 204, .24);
+  border-radius: 8px;
+  background: linear-gradient(150deg, #0d1b2b, #080b10 84%);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+.angobot-immersive .plan-card:hover { border-color: rgba(64, 210, 238, .48); box-shadow: 0 14px 32px rgba(0, 112, 185, .13); transform: translateY(-3px); }
+.angobot-immersive .plan-card__top span:first-child { color: var(--robot-cyan); }
+.angobot-immersive .plan-card--custom {
+  border-color: rgba(64, 210, 238, .38);
+  background: linear-gradient(145deg, rgba(13, 52, 81, .96), rgba(8, 17, 30, .99) 76%);
+}
+.angobot-immersive .plan-card--custom .plan-card__top span:first-child { color: var(--robot-cyan); }
+.angobot-immersive .advantage-card__header,
+.angobot-immersive .advantage-card__line { color: var(--robot-cyan); }
+.angobot-immersive .advantage-card__line { background: linear-gradient(90deg, var(--robot-blue), var(--robot-cyan)); }
+.angobot-immersive .custom-development-visual {
+  border-color: rgba(64, 210, 238, .28);
+  background: radial-gradient(circle at 78% 26%, rgba(32, 150, 221, .17), transparent 39%), linear-gradient(145deg, #10243a, #080b11 75%);
+}
+.angobot-immersive .custom-development-visual__mark {
+  color: #eafcff;
+  border-color: rgba(64, 210, 238, .45);
+  background: linear-gradient(145deg, rgba(22, 136, 223, .26), rgba(64, 210, 238, .08));
+}
+.angobot-immersive .custom-development-visual__mark span,
+.angobot-immersive .custom-development-visual__steps i,
+.angobot-immersive .contact-card__welcome-copy > span { color: var(--robot-cyan); }
+.angobot-immersive .contact-card { border-color: rgba(64, 210, 238, .25); }
+.angobot-immersive .contact-card__pulse { background: var(--robot-cyan); box-shadow: 0 0 0 4px rgba(64, 210, 238, .13); }
+.angobot-immersive .contact-socials__link:hover { border-color: rgba(64, 210, 238, .48); }
+
+@media (max-width: 800px) {
+  .angobot-immersive .service-card:hover,
+  .angobot-immersive .project-card:hover,
+  .angobot-immersive .plan-card:hover { transform: none; }
 }

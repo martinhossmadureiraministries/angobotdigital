@@ -51,5 +51,4 @@ const renderBeauty = (site) => {
 
 export const render = (site) => {
   renderBeauty(site)
-  runtime.revealOnScroll([".beauty-service",".beauty-steps article"], { stagger: 72 })
 }

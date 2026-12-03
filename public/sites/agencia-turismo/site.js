@@ -56,5 +56,4 @@ const renderTourism = (site) => {
 
 export const render = (site) => {
   renderTourism(site)
-  runtime.revealOnScroll([".tour-destination",".tour-story__steps span"], { stagger: 76 })
 }

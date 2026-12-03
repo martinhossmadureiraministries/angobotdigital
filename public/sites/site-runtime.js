@@ -124,35 +124,6 @@ export const bindDemoForm = (form, status, message) => {
   })
 }
 
-export const revealOnScroll = (selectors, { stagger = 65, threshold = 0.12 } = {}) => {
-  if (!root) return
-  const elements = [...new Set(selectors.flatMap((selector) => [...root.querySelectorAll(selector)]))]
-    .filter((element) => !element.hidden && element.getClientRects().length > 0)
-
-  if (!elements.length) return
-
-  elements.forEach((element, index) => {
-    element.classList.add('demo-reveal')
-    element.style.setProperty('--demo-reveal-delay', `${Math.min((index % 5) * stagger, 260)}ms`)
-  })
-
-  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    elements.forEach((element) => element.classList.add('is-visible'))
-    return
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return
-      entry.target.classList.add('is-visible')
-      observer.unobserve(entry.target)
-    })
-  }, { threshold, rootMargin: '0px 0px -5% 0px' })
-
-  elements.forEach((element) => observer.observe(element))
-}
-
 export const renderError = () => {
   if (!root) return
   root.innerHTML = '<main class="site-error"><h1>Este modelo não está disponível.</h1><p>Verifique o endereço e tente novamente.</p></main>'

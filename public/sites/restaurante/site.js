@@ -34,5 +34,4 @@ const renderRestaurant = (site) => {
 
 export const render = (site) => {
   renderRestaurant(site)
-  runtime.revealOnScroll([".restaurant-intro",".restaurant-menu-item",".restaurant-hours"], { stagger: 64 })
 }

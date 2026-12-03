@@ -1,11 +1,121 @@
+/* This model owns its responsive layout, typography, colour and interactive states. */
+.site-beauty { --site-accent:#b86e86; --beauty-ink:#49363c; color:var(--beauty-ink); background:#fcf7f5; }
+.beauty-header { border-bottom-color:#efe3e4; background:#fcf7f5; }
+.beauty-header .site-brand__mark { border-radius:50% 50% 4px 50%; background:#b86e86; }
+.beauty-header .site-header__cta { border-radius:999px; background:#b86e86; }
+.beauty-kicker { display:inline-flex; align-items:center; gap:9px; color:#a65772; font-size:9px; font-weight:800; letter-spacing:.14em; line-height:1.5; }
+.beauty-kicker::before { width:19px; height:1px; background:currentColor; content:''; }
+.beauty-hero { position:relative; overflow:hidden; padding:65px 0 77px; background:#f3e8e8; }
+.beauty-hero__inner { position:relative; display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); align-items:center; gap:clamp(40px,7vw,90px); }
+.beauty-hero__copy { max-width:560px; }
+.beauty-hero h1 { margin:18px 0 0; font:500 clamp(45px,5.8vw,73px)/1.02 Georgia,'Times New Roman',serif; letter-spacing:-.045em; }
+.beauty-hero__copy > p { color:#78666c; font-size:14px; line-height:1.85; }
+.beauty-button { display:inline-flex; min-height:46px; align-items:center; justify-content:space-between; gap:18px; margin-top:16px; padding:0 15px; color:#fff; border-radius:999px; background:#a65772; font-size:10px; font-weight:800; }
+.beauty-hero__signature { display:flex; align-items:center; gap:9px; margin-top:32px; color:#987984; font-size:8px; font-weight:800; letter-spacing:.14em; }
+.beauty-hero__signature i { width:5px; height:5px; border-radius:50%; background:#bd7890; }
+.beauty-hero__image { position:relative; min-width:0; margin:0; padding:0 16px 19px 0; }
+.beauty-hero__image img { display:block; width:100%; height:clamp(355px,39vw,495px); object-fit:cover; border-radius:47% 47% 4px 4px; }
+.beauty-hero__image::before { position:absolute; top:18px; right:0; bottom:0; left:17px; z-index:-1; border:1px solid #d6b7c2; border-radius:47% 47% 4px 4px; content:''; }
+.beauty-hero__image figcaption { position:absolute; right:25px; bottom:31px; padding:8px 11px; color:#533a45; background:#fffaf7; font-size:8px; font-weight:800; letter-spacing:.1em; }
+.beauty-hero__image figcaption span { color:#b86e86; }
+.beauty-hero__monogram { position:absolute; top:7px; left:45%; color:rgba(182,109,132,.13); font:500 120px Georgia,serif; pointer-events:none; }
+.beauty-services { padding:clamp(67px,8vw,98px) 0; }
+.beauty-section-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,.7fr); align-items:end; gap:40px; }
+.beauty-section-head h2, .beauty-booking h2 { max-width:700px; margin:14px 0 0; font:500 clamp(35px,4.4vw,53px)/1.08 Georgia,'Times New Roman',serif; letter-spacing:-.045em; }
+.beauty-section-head > p { margin:0 0 4px; color:#786970; font-size:12px; line-height:1.8; }
+.beauty-filters { display:flex; flex-wrap:wrap; gap:8px; margin:27px 0 18px; }
+.beauty-filter { min-height:35px; padding:0 13px; color:#775d67; border:1px solid #e6d7dc; border-radius:999px; background:transparent; cursor:pointer; font-size:9px; font-weight:700; }
+.beauty-filter.is-active { color:#fff; border-color:#a65772; background:#a65772; }
+.beauty-service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.beauty-service[hidden] { display:none; }
+.beauty-service { display:flex; min-height:235px; flex-direction:column; padding:20px; border:1px solid #eadfe2; background:#fffdfb; transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease; }
+.beauty-service.is-selected { transform:translateY(-3px); border-color:#b86e86; box-shadow:0 12px 30px rgba(139,80,101,.12); }
+.beauty-service__top { display:flex; justify-content:space-between; gap:8px; color:#ae647d; font-size:8px; font-weight:800; letter-spacing:.1em; }
+.beauty-service__top b { color:#8c7c82; font-size:8px; letter-spacing:0; }
+.beauty-service h3 { margin:24px 0 0; font:500 19px Georgia,serif; }
+.beauty-service > p { color:#786970; font-size:10px; line-height:1.7; }
+.beauty-service__bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:12px; border-top:1px solid #eee5e7; }
+.beauty-service__bottom strong { color:#8e4d64; font-size:11px; }
+.beauty-service__bottom button { min-height:34px; padding:0 9px; color:#a65772; border:0; background:transparent; cursor:pointer; font-size:9px; font-weight:800; }
+.beauty-demo-note { display:block; margin-top:16px; color:#918187; font-size:9px; }
+.beauty-ritual { padding:69px 0 77px; background:#f3e8e8; }
+.beauty-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:38px; border-top:1px solid #d8c3ca; }
+.beauty-steps article { padding:18px 24px 0 0; }
+.beauty-steps article > span { color:#a65772; font-size:9px; font-weight:800; letter-spacing:.1em; }
+.beauty-steps h3 { margin:20px 0 0; font:500 20px Georgia,serif; }
+.beauty-steps p { max-width:270px; color:#786970; font-size:10px; line-height:1.7; }
+.beauty-booking { padding:75px 0; color:#fff8f7; background:#573c47; }
+.beauty-booking__inner { display:grid; grid-template-columns:minmax(0,.85fr) minmax(340px,1.15fr); gap:clamp(40px,8vw,100px); align-items:start; }
+.beauty-booking .beauty-kicker { color:#edc5d1; }
+.beauty-booking h2 { font-size:clamp(34px,4vw,49px); }
+.beauty-booking__inner > div > p { color:rgba(255,248,247,.7); font-size:13px; line-height:1.8; }
+.beauty-booking__note { display:inline-block; margin-top:20px; padding:13px 15px; color:#f3d6de; border-left:2px solid #df9bb0; background:rgba(255,255,255,.06); font-size:10px; line-height:1.6; }
+.beauty-booking form { display:grid; gap:12px; padding:22px; border:1px solid rgba(255,255,255,.17); background:rgba(255,255,255,.035); }
+.beauty-booking label { display:grid; gap:6px; color:rgba(255,248,247,.78); font-size:9px; font-weight:700; }
+.beauty-booking input, .beauty-booking select { min-width:0; min-height:42px; padding:0 10px; color:#49363c; border:1px solid rgba(255,255,255,.4); background:#fffaf8; font-size:10px; }
+.beauty-form-row { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.beauty-booking form > button { min-height:44px; color:#573c47; border:0; border-radius:999px; background:#edc5d1; cursor:pointer; font-size:10px; font-weight:800; }
+.beauty-booking form > button span { margin-left:8px; }
+.beauty-booking form > p { min-height:18px; margin:0; color:#f4d9e1; font-size:10px; line-height:1.6; }
+.beauty-booking form > small { color:rgba(255,248,247,.54); font-size:8px; line-height:1.5; }
+.beauty-footer { background:#3d2b33; }
+
+@media (max-width: 980px) {
+  .beauty-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width: 720px) {
+  .beauty-hero { padding:48px 0 53px; }
+  .beauty-hero__inner { grid-template-columns:1fr; gap:28px; }
+  .beauty-hero h1 { font-size:clamp(41px,10vw,59px); }
+  .beauty-hero__image img { height:clamp(270px,73vw,410px); }
+  .beauty-section-head { grid-template-columns:1fr; gap:13px; }
+  .beauty-booking__inner { grid-template-columns:1fr; gap:27px; }
+  .beauty-booking form { padding:17px; }
+  .beauty-hero__monogram { top:0; right:7%; left:auto; font-size:90px; }
+  .beauty-service-grid { grid-template-columns:1fr 1fr; }
+  .beauty-steps { gap:17px; }
+  .beauty-steps article { padding-right:6px; }
+}
+
+@media (max-width: 430px) {
+  .beauty-filters { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; }
+  .beauty-filter { flex:0 0 auto; }
+  .beauty-form-row { grid-template-columns:1fr; }
+  .beauty-service-grid { grid-template-columns:1fr; }
+  .beauty-service { min-height:210px; }
+  .beauty-steps { grid-template-columns:1fr; gap:11px; border-top:0; }
+  .beauty-steps article { padding:12px 0 12px 16px; border-left:1px solid #d8c3ca; }
+  .beauty-steps h3 { margin-top:12px; }
+}
+
+body[data-site="salao-beleza"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__mark[aria-hidden="true"], body[data-site="salao-beleza"] .site-header__inner > .site-brand[href$="#inicio"] > .site-brand__copy > small, body[data-site="salao-beleza"] .site-header__cta, body[data-site="salao-beleza"] .beauty-hero__copy > .beauty-kicker, body[data-site="salao-beleza"] .beauty-hero__copy > p, body[data-site="salao-beleza"] .beauty-hero__signature > span, body[data-site="salao-beleza"] article[data-beauty-card="corte-ritual"] > .beauty-service__top > span, body[data-site="salao-beleza"] article[data-beauty-card="corte-ritual"] > .beauty-service__top > b, body[data-site="salao-beleza"] article[data-beauty-card="cor-luz"] > .beauty-service__top > span, body[data-site="salao-beleza"] article[data-beauty-card="cor-luz"] > .beauty-service__top > b, body[data-site="salao-beleza"] article[data-beauty-card="ritual-rosto"] > .beauty-service__top > span, body[data-site="salao-beleza"] article[data-beauty-card="ritual-rosto"] > .beauty-service__top > b, body[data-site="salao-beleza"] article[data-beauty-card="sobrancelhas"] > .beauty-service__top > span, body[data-site="salao-beleza"] article[data-beauty-card="sobrancelhas"] > .beauty-service__top > b, body[data-site="salao-beleza"] article[data-beauty-card="pausa-maos"] > .beauty-service__top > span, body[data-site="salao-beleza"] article[data-beauty-card="pausa-maos"] > .beauty-service__top > b, body[data-site="salao-beleza"] .beauty-demo-note, body[data-site="salao-beleza"] #sobre > .site-container > .beauty-section-head > div > .beauty-kicker, body[data-site="salao-beleza"] #sobre > .site-container > .beauty-section-head > p, body[data-site="salao-beleza"] article:nth-child(1) > span, body[data-site="salao-beleza"] .beauty-steps > article:nth-child(1) > p, body[data-site="salao-beleza"] article:nth-child(2) > span, body[data-site="salao-beleza"] .beauty-steps > article:nth-child(2) > p, body[data-site="salao-beleza"] article:nth-child(3) > span, body[data-site="salao-beleza"] .beauty-steps > article:nth-child(3) > p, body[data-site="salao-beleza"] .site-brand--footer > .site-brand__mark[aria-hidden="true"] { color: #000000 !important; }
+
+body[data-site="salao-beleza"] #beauty-booking-form > small, body[data-site="salao-beleza"] .site-footer__disclaimer { color: #ffffff !important; }
+.site-beauty .beauty-hero__image img { box-shadow: 0 24px 58px rgba(92, 51, 67, .14); }
+.site-beauty .beauty-service { border-radius: 14px; box-shadow: 0 7px 20px rgba(139, 80, 101, .045); }
+.site-beauty .beauty-booking form { border-radius: 12px; }
+.site-beauty .beauty-button { border-radius: 999px; }
+
 /* 09 · Salão de beleza — ritual sensorial, blush suave e arcos. */
-.site-beauty { --demo-reveal-offset:30px; --demo-reveal-ease:cubic-bezier(.22,.68,0,1.2); }
 .site-beauty .beauty-hero { background:radial-gradient(ellipse at 74% 38%,rgba(224,155,176,.2),transparent 26rem),#fbf0f3; }
 .site-beauty .beauty-hero h1 { max-width:9ch;font:500 clamp(49px,6.7vw,84px)/1.02 Georgia,serif; }
 .site-beauty .beauty-hero__image img { border-radius:50% 50% 5px 5px; }
-.site-beauty .beauty-hero__monogram { color:rgba(184,110,134,.13);animation:beauty-monogram-drift 8s ease-in-out infinite; }
+.site-beauty .beauty-hero__monogram { color:rgba(184,110,134,.13); }
 .site-beauty .beauty-service { border-radius:24px 4px; }
 .site-beauty .beauty-service.is-selected { box-shadow:0 16px 40px rgba(139,80,101,.17); }
 .site-beauty .beauty-booking form { border-radius:18px; }
-@keyframes beauty-monogram-drift { 50% {transform:translateY(-9px) rotate(4deg)} }
-@media(prefers-reduced-motion:reduce) { .site-beauty .beauty-hero__monogram {animation:none} }
+
+/* Reference direction: beleza: retrato em arco, ritmo de revista e uma paleta blush contida para a marca parecer um atelier. */
+.site-beauty { --template-body-font: Arial, Helvetica, sans-serif; --template-display-font: Georgia, "Times New Roman", serif; font-family: var(--template-body-font); }
+.site-beauty :is(h1, h2, h3) { font-family: var(--template-display-font); }
+.site-beauty .site-brand__mark, .site-beauty .site-brand__copy b { font-family: var(--template-display-font); }
+.site-beauty .beauty-hero h1 { font-weight: 400; }
+.site-beauty .beauty-hero__image img { border-radius: 50% 50% 2px 2px; box-shadow: none; }
+.site-beauty .beauty-hero__monogram { animation: none; }
+.site-beauty .beauty-service { border-radius: 28px 3px 3px 3px; box-shadow: none; }
+.site-beauty .beauty-booking form { border-radius: 3px 24px 3px 3px; }
+
+@media (max-width: 720px) {
+  .site-beauty .beauty-hero__inner { grid-template-columns: 1fr; gap: 24px; }
+}

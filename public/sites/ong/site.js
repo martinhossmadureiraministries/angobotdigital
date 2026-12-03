@@ -34,5 +34,4 @@ const renderNgo = (site) => {
 
 export const render = (site) => {
   renderNgo(site)
-  runtime.revealOnScroll([".ngo-panel",".ngo-approach__steps article"], { stagger: 82 })
 }
