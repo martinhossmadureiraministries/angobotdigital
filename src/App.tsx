@@ -73,9 +73,10 @@ export default function App() {
   const isStandaloneSiteRedirect = pathname.startsWith('/preview/') || /^\/templates\/[^/]+\/?$/.test(pathname)
   const isUniversePage = /^\/universo\/?$/.test(pathname)
   const showSiteChrome = !isStandaloneSiteRedirect && !isUniversePage
+  const usesImmersiveHome = pathname === '/'
 
   return (
-    <>
+    <div className={usesImmersiveHome ? 'angobot-immersive' : undefined}>
       <RouteScrollManager />
       <SeoManager />
       {showSiteChrome && <SiteHeader />}
@@ -96,6 +97,6 @@ export default function App() {
       </Routes>
       {showSiteChrome && <SiteFooter />}
       {showSiteChrome && <WhatsAppButton />}
-    </>
+    </div>
   )
 }
