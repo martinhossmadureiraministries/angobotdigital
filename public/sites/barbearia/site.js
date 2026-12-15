@@ -64,7 +64,7 @@ const renderBarber = (site) => {
       const service = site.barberServices.find((item) => item.id === form.elements.service.value)
       const barber = site.barbers.find((item) => item.id === form.elements.barber.value)
       const style = site.barberStyles.find((item) => item.id === form.elements.style.value)
-      return `Pedido demonstrativo: ${escapeHtml(service.name)} com ${escapeHtml(barber.name)}${style ? `, referência ${escapeHtml(style.name)}` : ''}, ${escapeHtml(form.elements.date.value)} às ${escapeHtml(form.elements.time.value)}. Nada foi enviado ou guardado; a barbearia deverá confirmar o horário.`
+      return `Pedido demonstrativo: ${service.name} com ${barber.name}${style ? `, referência ${style.name}` : ''}, ${form.elements.date.value} às ${form.elements.time.value}. Nada foi enviado ou guardado; a barbearia deverá confirmar o horário.`
     })
   }
 

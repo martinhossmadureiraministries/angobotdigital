@@ -42,9 +42,9 @@ const renderCompany = (site) => {
     const form = root.querySelector('#company-brief-form')
     bindDemoForm(form, root.querySelector('#company-brief-status'), (submittedForm) => {
       const values = new FormData(submittedForm)
-      const sector = escapeHtml(values.get('sector'))
-      const priority = escapeHtml(values.get('priority'))
-      const challenge = escapeHtml(values.get('challenge') || 'A aprofundar numa conversa.')
+      const sector = values.get('sector')
+      const priority = values.get('priority')
+      const challenge = values.get('challenge') || 'A aprofundar numa conversa.'
       return `Resumo de demonstração: ${sector} · ${priority} · ${challenge}. Nada foi enviado ou guardado.`
     })
   }

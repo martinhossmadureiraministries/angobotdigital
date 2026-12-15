@@ -11,6 +11,7 @@ const navigation = [
   { label: 'Serviços', to: '/#servicos' },
   { label: 'Portfólio', to: '/#projectos' },
   { label: 'Modelos', to: '/templates' },
+  { label: 'Blog', to: '/blog' },
   { label: 'Processo', to: '/#processo' },
   { label: 'Websites', to: '/#planos' },
   { label: 'Contactos', to: '/#contactos' },
@@ -20,10 +21,15 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuToggleRef = useRef<HTMLButtonElement>(null)
   const location = useLocation()
+  const locationKey = `${location.pathname}${location.search}${location.hash}`
+  const [lastLocationKey, setLastLocationKey] = useState(locationKey)
 
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [location.pathname, location.hash])
+  // Fecha o menu móvel quando a rota muda (ajuste de estado durante a renderização,
+  // padrão recomendado pelo React para derivar estado de props/contexto).
+  if (locationKey !== lastLocationKey) {
+    setLastLocationKey(locationKey)
+    if (menuOpen) setMenuOpen(false)
+  }
 
   useEffect(() => {
     if (!menuOpen) return
@@ -64,9 +70,13 @@ export default function SiteHeader() {
         <nav id="primary-navigation" className={`site-nav${menuOpen ? ' site-nav--open' : ''}`} aria-label="Navegação principal">
           {navigation.map((item) => {
             const activeTarget = `/${location.hash || '#inicio'}`
-            const active = location.pathname === '/templates' || location.pathname.startsWith('/templates/')
+            const isTemplatesSection = location.pathname === '/templates' || location.pathname.startsWith('/templates/')
+            const isBlogSection = location.pathname === '/blog' || location.pathname.startsWith('/blog/')
+            const active = isTemplatesSection
               ? item.to === '/templates'
-              : location.pathname === '/' && item.to === activeTarget
+              : isBlogSection
+                ? item.to === '/blog'
+                : location.pathname === '/' && item.to === activeTarget
             return (
               <Link
                 key={item.label}

@@ -1,5 +1,9 @@
-const root = document.getElementById('site-root')
-const siteId = document.body?.dataset.site ?? ''
+const root = typeof document !== 'undefined' ? document.getElementById('site-root') : null
+const siteId = typeof document !== 'undefined' ? document.body?.dataset.site ?? '' : ''
+
+const ACCENT_PATTERN = /^#[0-9a-fA-F]{3,8}$/
+
+export const safeAccent = (value) => (ACCENT_PATTERN.test(String(value ?? '')) ? String(value) : '#168bff')
 
 export { root, siteId }
 
@@ -16,7 +20,7 @@ export const updateMetadata = (site) => {
   const description = document.querySelector('meta[name="description"]')
   if (description) description.content = site.lead
   const themeColor = document.querySelector('meta[name="theme-color"]')
-  if (themeColor) themeColor.content = site.accent
+  if (themeColor) themeColor.content = safeAccent(site.accent)
 }
 
 export const header = (site, className = '') => {
@@ -50,7 +54,7 @@ export const mountSite = (site, pageClass, main, headerClass = '', footerClass =
   if (!root) return
   updateMetadata(site)
   root.innerHTML = `
-    <div class="site-shell ${pageClass}" style="--site-accent:${escapeHtml(site.accent)}">
+    <div class="site-shell ${pageClass}" style="--site-accent:${safeAccent(site.accent)}">
       ${header(site, headerClass)}
       <main id="conteudo">${main}</main>
       ${footer(site, footerClass)}

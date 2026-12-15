@@ -25,7 +25,7 @@ const renderLegal = (site) => {
     }))
     bindDemoForm(root.querySelector('#legal-contact-form'), root.querySelector('#legal-contact-status'), (form) => {
       const area = site.legalAreas.find((item) => item.id === form.elements.area.value)
-      return `Pedido demonstrativo de conversa sobre ${escapeHtml(area.name)} preparado. Nada foi enviado ou guardado; este formulário não constitui aconselhamento jurídico.`
+      return `Pedido demonstrativo de conversa sobre ${area.name} preparado. Nada foi enviado ou guardado; este formulário não constitui aconselhamento jurídico.`
     })
   }
 

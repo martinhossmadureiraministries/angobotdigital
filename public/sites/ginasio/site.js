@@ -59,7 +59,7 @@ const renderGym = (site) => {
     showDay(site.gymDays[0])
     bindDemoForm(root.querySelector('#gym-trial-form'), root.querySelector('#gym-trial-status'), (form) => {
       const program = site.gymPrograms.find((item) => item.id === form.elements.program.value)
-      return `Pedido demonstrativo para ${escapeHtml(program.name)}, ${escapeHtml(form.elements.day.value)} às ${escapeHtml(form.elements.time.value)}. Nada foi enviado ou guardado; a equipa deverá confirmar a visita.`
+      return `Pedido demonstrativo para ${program.name}, ${form.elements.day.value} às ${form.elements.time.value}. Nada foi enviado ou guardado; a equipa deverá confirmar a visita.`
     })
   }
 

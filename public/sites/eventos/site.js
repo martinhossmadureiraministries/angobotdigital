@@ -33,7 +33,7 @@ const renderEvents = (site) => {
     bindDemoForm(root.querySelector('#event-plan-form'), root.querySelector('#event-plan-status'), (form) => {
       const values = new FormData(form)
       const kind = site.eventKinds.find((item) => item.id === values.get('kind'))
-      return `Resumo demonstrativo para ${escapeHtml(kind.name)} · ${escapeHtml(values.get('guests'))} · ${escapeHtml(values.get('date'))} · ${escapeHtml(values.get('location'))}. Não é orçamento ou reserva. Nada foi enviado ou guardado.`
+      return `Resumo demonstrativo para ${kind.name} · ${values.get('guests')} · ${values.get('date')} · ${values.get('location')}. Não é orçamento ou reserva. Nada foi enviado ou guardado.`
     })
   }
 

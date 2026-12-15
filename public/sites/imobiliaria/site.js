@@ -60,7 +60,7 @@ const renderRealEstate = (site) => {
     bindDemoForm(inquiryForm, root.querySelector('#estate-inquiry-status'), (form) => {
       const values = new FormData(form)
       const selected = site.properties.find((property) => property.id === values.get('property'))
-      return `Resumo de demonstração preparado${selected ? ` para ${escapeHtml(selected.title)}` : ''}. Nada foi enviado ou guardado; confirme as condições com a imobiliária.`
+      return `Resumo de demonstração preparado${selected ? ` para ${selected.title}` : ''}. Nada foi enviado ou guardado; confirme as condições com a imobiliária.`
     })
   }
 

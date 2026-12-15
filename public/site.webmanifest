@@ -1,8 +1,10 @@
 {
   "name": "ANGOBOT DIGITAL AO",
   "short_name": "ANGOBOT",
-  "description": "Empresa angolana de tecnologia em Cuíto, Bié.",
+  "description": "Empresa angolana de tecnologia em Cuíto, Bié: websites, aplicações, sistemas à medida, automação e suporte de TI.",
+  "lang": "pt-AO",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#08152D",
   "theme_color": "#08152D",
@@ -16,6 +18,12 @@
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     }

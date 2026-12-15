@@ -5,15 +5,23 @@ import TemplateCard from '../components/TemplateCard'
 import { templates, templateCategories } from '../data/templates'
 import { whatsappHref } from '../lib/contact'
 
+function normalizeSearch(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+}
+
 export default function TemplatesPage() {
   const [selectedCategory, setSelectedCategory] = useState('Todos')
   const [query, setQuery] = useState('')
 
   const filteredTemplates = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase('pt-AO')
+    const normalizedQuery = normalizeSearch(query)
     return templates.filter((template) => {
       const matchesCategory = selectedCategory === 'Todos' || template.category === selectedCategory
-      const searchableText = `${template.name} ${template.category} ${template.description}`.toLocaleLowerCase('pt-AO')
+      const searchableText = normalizeSearch(`${template.name} ${template.category} ${template.description}`)
       return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery))
     })
   }, [query, selectedCategory])
@@ -71,12 +79,19 @@ export default function TemplatesPage() {
                 </button>
               ))}
             </div>
-            <label className="template-search">
+            <div className="template-search">
+              <label htmlFor="template-search-input" className="sr-only">Pesquisar modelos de website</label>
               <Search size={17} aria-hidden="true" />
-              <span className="sr-only">Pesquisar modelos de website</span>
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Pesquisar modelos" />
+              <input
+                id="template-search-input"
+                type="search"
+                enterKeyHint="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Pesquisar modelos"
+              />
               {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar pesquisa"><X size={15} /></button>}
-            </label>
+            </div>
           </div>
 
           <p className="template-results" aria-live="polite">

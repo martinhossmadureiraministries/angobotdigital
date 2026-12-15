@@ -72,7 +72,7 @@ const renderShop = (site) => {
     updateCart()
     bindDemoForm(root.querySelector('#shop-question-form'), root.querySelector('#shop-question-status'), (form) => {
       const product = productById.get(new FormData(form).get('product'))
-      return `Pergunta de demonstração preparada${product ? ` sobre ${escapeHtml(product.name)}` : ''}. Nada foi enviado ou guardado.`
+      return `Pergunta de demonstração preparada${product ? ` sobre ${product.name}` : ''}. Nada foi enviado ou guardado.`
     })
   }
 

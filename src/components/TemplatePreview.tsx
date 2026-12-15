@@ -1,12 +1,15 @@
 import type { CSSProperties } from 'react'
 import type { WebsiteTemplate } from '../data/templates'
 import { getTemplateImage, getTemplatePreviewImage } from '../data/templateImages'
-import TemplateScene from './TemplateScene'
 
 interface TemplatePreviewProps {
   template: WebsiteTemplate
   className?: string
 }
+
+// All catalogue images keep their aspect ratio (≈ 1200×805) so the browser can reserve space.
+const IMAGE_WIDTH = 640
+const IMAGE_HEIGHT = 429
 
 export default function TemplatePreview({ template, className = '' }: TemplatePreviewProps) {
   const image = getTemplateImage(template.id)
@@ -42,15 +45,21 @@ export default function TemplatePreview({ template, className = '' }: TemplatePr
             <span className="template-preview-description">{template.lead}</span>
             <span className="template-preview-action">{template.primaryAction.label}<i aria-hidden="true">↗</i></span>
           </div>
-          <div className={`template-preview-media${image ? '' : ' template-preview-media--illustration'}`}>
-            {image
-              ? (
-                <picture>
-                  {previewImage && <source srcSet={previewImage} type="image/webp" />}
-                  <img src={image} alt="" loading="lazy" decoding="async" />
-                </picture>
-              )
-              : <TemplateScene template={template} />}
+          <div className="template-preview-media">
+            {image ? (
+              <picture>
+                {previewImage && <source srcSet={previewImage} type="image/webp" />}
+                <img
+                  src={image}
+                  alt=""
+                  width={IMAGE_WIDTH}
+                  height={IMAGE_HEIGHT}
+                  sizes="(max-width: 560px) 90vw, (max-width: 900px) 45vw, 400px"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            ) : null}
             <span className="template-preview-media-label">{template.highlights[0]}</span>
           </div>
         </div>

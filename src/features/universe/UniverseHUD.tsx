@@ -107,11 +107,33 @@ export default function UniverseHUD({
 
   useEffect(() => {
     if (!commercialOpen) return
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeCommercial()
+    const panel = document.getElementById('universe-commercial-panel')
+    const focusables = () => panel
+      ? Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter((element) => element.getClientRects().length > 0)
+      : []
+
+    const handleKeydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeCommercial()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const items = focusables()
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (!first || !last) return
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
+
+    window.addEventListener('keydown', handleKeydown)
+    return () => window.removeEventListener('keydown', handleKeydown)
   }, [commercialOpen, closeCommercial])
 
   return (
@@ -202,8 +224,14 @@ export default function UniverseHUD({
         className={`universe-world-card${activeWorld ? ' is-selected' : ' is-overview'}`}
         style={activeWorld ? { '--world-accent': activeWorld.accent } as CSSProperties : undefined}
         aria-labelledby="universe-world-title"
-        aria-live="polite"
       >
+        {/* Região viva separada para que apenas o título/descrição do mundo sejam anunciados,
+            sem repetir botões e ligações a cada mudança de selecção. */}
+        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {activeWorld
+            ? `${activeWorld.name}. ${activeWorld.regionName}. ${activeWorld.description}`
+            : `Região ${activeRegion.name}: ${activeRegion.description}`}
+        </div>
         {activeWorld ? (
           <>
             <div className="universe-world-card__meta">

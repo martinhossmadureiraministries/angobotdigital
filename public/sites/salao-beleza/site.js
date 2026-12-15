@@ -45,7 +45,7 @@ const renderBeauty = (site) => {
     bindDemoForm(root.querySelector('#beauty-booking-form'), root.querySelector('#beauty-booking-status'), (form) => {
       const service = site.beautyServices.find((item) => item.id === form.elements.service.value)
       const professional = site.beautyTeam.find((item) => item.id === form.elements.professional.value)
-      return `Pedido demonstrativo para ${escapeHtml(service.name)} com ${escapeHtml(professional.name)}, ${escapeHtml(form.elements.date.value)} às ${escapeHtml(form.elements.time.value)}. Nada foi enviado ou guardado; a disponibilidade deve ser confirmada.`
+      return `Pedido demonstrativo para ${service.name} com ${professional.name}, ${form.elements.date.value} às ${form.elements.time.value}. Nada foi enviado ou guardado; a disponibilidade deve ser confirmada.`
     })
   }
 

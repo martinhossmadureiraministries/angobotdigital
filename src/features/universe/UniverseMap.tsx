@@ -1,3 +1,4 @@
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import type { CSSProperties, PointerEventHandler } from 'react'
 import { universeRegions, universeWorlds, type UniverseWorldId } from './universeWorlds'
 
@@ -13,6 +14,18 @@ interface UniverseMapProps {
   onPointerCancel: PointerEventHandler<HTMLDivElement>
 }
 
+function subscribeToViewport(callback: () => void) {
+  window.addEventListener('resize', callback)
+  window.addEventListener('orientationchange', callback)
+  return () => {
+    window.removeEventListener('resize', callback)
+    window.removeEventListener('orientationchange', callback)
+  }
+}
+
+const getViewportSnapshot = () => `${window.innerWidth}x${window.innerHeight}`
+const getServerViewportSnapshot = () => '1440x900'
+
 export default function UniverseMap({
   selectedWorld,
   mapTarget,
@@ -24,17 +37,26 @@ export default function UniverseMap({
   onPointerUp,
   onPointerCancel,
 }: UniverseMapProps) {
+  const mapRef = useRef<HTMLDivElement | null>(null)
   const selectedScale = selectedWorld ? 1.32 : 1
-  const viewportWidth = typeof window === 'undefined' ? 1440 : window.innerWidth
-  const viewportHeight = typeof window === 'undefined' ? 900 : window.innerHeight
+  const viewport = useSyncExternalStore(subscribeToViewport, getViewportSnapshot, getServerViewportSnapshot)
+  const [viewportWidth, viewportHeight] = viewport.split('x').map(Number)
   const translateX = -(mapTarget[0] * viewportWidth * selectedScale) / 14
   const translateY = (mapTarget[1] * viewportHeight * selectedScale) / 10
   const mapStyle = {
     transform: `translate(${translateX}px, ${translateY}px) scale(${selectedScale})`,
   }
 
+  useEffect(() => {
+    const element = mapRef.current
+    if (!element) return
+    if (interactive) element.removeAttribute('inert')
+    else element.setAttribute('inert', '')
+  }, [interactive])
+
   return (
     <div
+      ref={mapRef}
       className={`universe-map${interactive ? ' universe-map--interactive' : ''}${isPanning ? ' is-panning' : ''}`}
       role="group"
       aria-label="Mapa interactivo dos modelos por sector"

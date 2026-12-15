@@ -50,7 +50,7 @@ const renderTourism = (site) => {
     bindDemoForm(root.querySelector('#tour-plan-form'), root.querySelector('#tour-plan-status'), (form) => {
       const values = new FormData(form)
       const destination = site.tourDestinations.find((item) => item.id === values.get('destination'))
-      return `Roteiro demonstrativo para ${escapeHtml(destination.name)} · ${escapeHtml(values.get('days'))} dias · ${escapeHtml(values.get('travellers'))} viajantes · ${escapeHtml(values.get('date'))}. Nada foi enviado ou guardado; confirme todos os detalhes antes de viajar.`
+      return `Roteiro demonstrativo para ${destination.name} · ${values.get('days')} dias · ${values.get('travellers')} viajantes · ${values.get('date')}. Nada foi enviado ou guardado; confirme todos os detalhes antes de viajar.`
     })
   }
 

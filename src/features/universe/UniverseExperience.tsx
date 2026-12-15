@@ -42,30 +42,33 @@ export default function UniverseExperience() {
   const [isPanning, setIsPanning] = useState(false)
   const [demoDisplayedId, setDemoDisplayedId] = useState<UniverseWorldId | null>(() => routeDemoWorld?.id ?? null)
   const [demoLoaded, setDemoLoaded] = useState(false)
-  const [demoClosing, setDemoClosing] = useState(false)
+  const [syncedRouteDemoId, setSyncedRouteDemoId] = useState<UniverseWorldId | null>(routeDemoId)
   const dragRef = useRef<PointerDragState | null>(null)
   const stageRef = useRef<HTMLDivElement | null>(null)
   const returnFocusRef = useRef<HTMLElement | null>(null)
   const demoWorld = getUniverseWorld(demoDisplayedId)
+  // Enquanto o URL já não tem ?demo mas a pré-visualização ainda está montada,
+  // mostramos a animação de fecho (200 ms) antes de a desmontar.
+  const demoClosing = Boolean(demoDisplayedId) && !routeDemoId
 
-  useEffect(() => {
-    if (!routeDemoWorld) return
-    setDemoDisplayedId(routeDemoWorld.id)
-    setDemoLoaded(false)
-    setDemoClosing(false)
-    setPhase('explore')
-    setSelectedWorld(routeDemoWorld.id)
-    setActiveRegionId(routeDemoWorld.regionId)
-    setMapTarget([routeDemoWorld.position[0], routeDemoWorld.position[1]])
-  }, [routeDemoId])
+  // Sincroniza o estado com ?demo=<id> durante a renderização (sem efeitos em cascata).
+  if (routeDemoId !== syncedRouteDemoId) {
+    setSyncedRouteDemoId(routeDemoId)
+    if (routeDemoWorld) {
+      setDemoDisplayedId(routeDemoWorld.id)
+      setDemoLoaded(false)
+      setPhase('explore')
+      setSelectedWorld(routeDemoWorld.id)
+      setActiveRegionId(routeDemoWorld.regionId)
+      setMapTarget([routeDemoWorld.position[0], routeDemoWorld.position[1]])
+    }
+  }
 
   useEffect(() => {
     if (routeDemoId || !demoDisplayedId) return
 
-    setDemoClosing(true)
     const timeout = window.setTimeout(() => {
       setDemoDisplayedId(null)
-      setDemoClosing(false)
       setDemoLoaded(false)
     }, 200)
 
@@ -78,6 +81,14 @@ export default function UniverseExperience() {
     if (demoDisplayedId) stage.setAttribute('inert', '')
     else stage.removeAttribute('inert')
   }, [demoDisplayedId])
+
+  useEffect(() => {
+    if (phase === 'explore') return
+    const timeout = window.setTimeout(() => {
+      document.querySelector<HTMLButtonElement>('.universe-enter')?.focus({ preventScroll: true })
+    }, 0)
+    return () => window.clearTimeout(timeout)
+  }, [phase])
 
   useEffect(() => {
     if (!demoDisplayedId && !routeDemoId && returnFocusRef.current) {
@@ -134,13 +145,11 @@ export default function UniverseExperience() {
     if (!world) return
     if (document.activeElement instanceof HTMLElement) returnFocusRef.current = document.activeElement
     setDemoLoaded(false)
-    setDemoClosing(false)
     navigate(`/universo?demo=${encodeURIComponent(world.id)}`)
   }, [navigate])
 
   const closeDemo = useCallback(() => {
     if (!demoDisplayedId || demoClosing) return
-    setDemoClosing(true)
     navigate('/universo', { replace: true })
   }, [demoClosing, demoDisplayedId, navigate])
 
@@ -153,7 +162,10 @@ export default function UniverseExperience() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [closeDemo, demoDisplayedId])
 
+  const mapInteractive = phase === 'explore' && !demoDisplayedId
+
   const startMapDrag = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!mapInteractive) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
     if (event.target instanceof Element && event.target.closest('button, a')) return
 
@@ -165,7 +177,7 @@ export default function UniverseExperience() {
       lastY: event.clientY,
       moved: false,
     }
-  }, [])
+  }, [mapInteractive])
 
   const moveMapDrag = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current
@@ -217,6 +229,23 @@ export default function UniverseExperience() {
     dragRef.current = null
   }, [])
 
+  useEffect(() => {
+    const cancelDrag = () => {
+      if (!dragRef.current) return
+      dragRef.current = null
+      setIsPanning(false)
+      document.body.style.cursor = ''
+    }
+    window.addEventListener('pointerup', cancelDrag)
+    window.addEventListener('pointercancel', cancelDrag)
+    window.addEventListener('blur', cancelDrag)
+    return () => {
+      window.removeEventListener('pointerup', cancelDrag)
+      window.removeEventListener('pointercancel', cancelDrag)
+      window.removeEventListener('blur', cancelDrag)
+    }
+  }, [])
+
   const mapPointerHandlers = {
     onPointerDown: startMapDrag,
     onPointerMove: moveMapDrag,
@@ -230,7 +259,7 @@ export default function UniverseExperience() {
         <UniverseMap
           selectedWorld={selectedWorld}
           mapTarget={mapTarget}
-          interactive={phase === 'explore' && !demoDisplayedId}
+          interactive={mapInteractive}
           isPanning={isPanning}
           onSelectWorld={handleSelectWorld}
           {...mapPointerHandlers}

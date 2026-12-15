@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  CalendarDays,
   Check,
   Code2,
   Compass,
@@ -17,7 +18,8 @@ import GlassSculpture from '../components/GlassSculpture'
 import SectionHeading from '../components/SectionHeading'
 import TemplateCard from '../components/TemplateCard'
 import TemplatePreview from '../components/TemplatePreview'
-import { templates } from '../data/templates'
+import { templates, type WebsiteTemplate } from '../data/templates'
+import { getLatestBlogPosts, formatBlogDate } from '../data/blog'
 import { whatsappHref, WHATSAPP_DISPLAY } from '../lib/contact'
 import { Link } from 'react-router-dom'
 
@@ -123,7 +125,13 @@ const advantages = [
   },
 ]
 
-const templateById = (id: string) => templates.find((template) => template.id === id) ?? templates[0]
+function templateById(id: string) {
+  const template = templates.find((item) => item.id === id)
+  if (!template) {
+    console.warn(`[ANGOBOT] Modelo "${id}" não encontrado no catálogo; a secção correspondente será omitida.`)
+  }
+  return template
+}
 
 const conceptProjects = [
   {
@@ -141,13 +149,13 @@ const conceptProjects = [
     deliverable: 'Direcção visual · Website',
   },
   {
-    template: templates[18],
+    template: templateById('startup-tecnologica'),
     sector: 'Tecnologia & SaaS',
     title: 'Ideias em movimento',
     copy: 'Uma página de produto digital com foco em clareza e descoberta.',
     deliverable: 'Produto digital · UI/UX',
   },
-]
+].filter((project): project is typeof project & { template: WebsiteTemplate } => Boolean(project.template))
 
 function HeroSculpture() {
   return (
@@ -166,7 +174,10 @@ function HeroSculpture() {
 }
 
 export default function HomePage() {
-  const featuredTemplates = [templateById('empresa'), templateById('hotel'), templateById('escola')]
+  const featuredTemplates = ['empresa', 'hotel', 'escola']
+    .map((id) => templateById(id))
+    .filter((template): template is WebsiteTemplate => Boolean(template))
+  const latestPosts = getLatestBlogPosts(1)
 
   return (
     <>
@@ -276,6 +287,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        {conceptProjects.length > 0 && (
         <section className="section projects-section" id="projectos">
           <div className="container">
             <div className="projects-heading-row">
@@ -307,6 +319,7 @@ export default function HomePage() {
             <p className="projects-footnote"><span /> Estes exemplos são estudos visuais demonstrativos, não projectos apresentados como trabalhos de clientes.</p>
           </div>
         </section>
+        )}
 
         <section className="section templates-feature-section" id="templates">
           <div className="container">
@@ -318,9 +331,11 @@ export default function HomePage() {
               />
               <Link className="button button--dark-outline" to="/templates">Ver as 20 demonstrações <ArrowUpRight size={16} /></Link>
             </div>
-            <div className="template-card-grid template-card-grid--featured">
-              {featuredTemplates.map((template) => <TemplateCard key={template.id} template={template} />)}
-            </div>
+            {featuredTemplates.length > 0 && (
+              <div className="template-card-grid template-card-grid--featured">
+                {featuredTemplates.map((template) => <TemplateCard key={template.id} template={template} />)}
+              </div>
+            )}
             <div className="templates-feature-footer"><span>01—20 <i /> DEMONSTRAÇÕES</span><span>Pontos de partida que a Angobot pode personalizar para o seu negócio.</span></div>
           </div>
         </section>
@@ -432,11 +447,42 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="section blog-news-section" id="noticias">
+          <div className="container">
+            <div className="blog-news-heading">
+              <SectionHeading
+                eyebrow="10 / BLOG · NOVIDADES"
+                title={<>Novidades<br /><span className="text-accent">da Angobot.</span></>}
+                description="Lançamentos, parcerias e histórias sobre tecnologia e presença digital em Angola."
+              />
+              <Link className="button button--dark-outline" to="/blog">Ver o blog <ArrowUpRight size={16} /></Link>
+            </div>
+            <div className="blog-news-grid">
+              {latestPosts.map((post) => (
+                <article className="blog-news-card" key={post.slug}>
+                  <Link className="blog-news-card__media" to={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true">
+                    <img src={post.cover.src} alt="" width={post.cover.width} height={post.cover.height} loading="lazy" decoding="async" />
+                  </Link>
+                  <div className="blog-news-card__body">
+                    <div className="blog-card__meta">
+                      <span>{post.category}</span>
+                      <span><CalendarDays size={13} aria-hidden="true" /> <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time></span>
+                    </div>
+                    <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
+                    <p>{post.excerpt}</p>
+                    <Link className="text-link" to={`/blog/${post.slug}`}>Ler artigo <ArrowRight size={15} /></Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="contact-section" id="contactos">
           <div className="contact-section__glow" />
           <div className="container contact-section__inner">
             <div className="contact-section__copy">
-              <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />10 / CONTACTO · ANGOLA</p>
+              <p className="eyebrow eyebrow--light"><span className="eyebrow__line" />11 / CONTACTO · ANGOLA</p>
               <h2>Vamos encontrar<br /><span>a solução certa?</span></h2>
               <p>Fale connosco pelo WhatsApp sobre websites, aplicações, sistemas, automação ou suporte de TI.</p>
               <a className="button button--primary button--contact" href={whatsappHref('Olá, ANGOBOT DIGITAL AO! Gostaria de conversar sobre os vossos serviços para o meu negócio.')}
