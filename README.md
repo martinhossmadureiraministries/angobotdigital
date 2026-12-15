@@ -4,7 +4,7 @@ Website institucional responsivo da ANGOBOT DIGITAL AO (Cuíto, Bié, Angola), d
 
 ## Executar localmente
 
-Requisitos: Node.js 20 ou superior (recomendado 22) e npm.
+Requisitos: Node.js 22 (fixado em `engines.node` do `package.json`, usado também pela Vercel) e npm.
 
 ```bash
 npm ci
@@ -125,4 +125,5 @@ Os cartões de modelos abrem as páginas de demonstração em novas abas. As mar
 - **Página dá 404 na Vercel após deploy**: confirme que `vercel.json` foi incluído e que o build gerou `templates.html`, `universo.html`, `blog.html` e `blog/<slug>.html`.
 - **Imagem de partilha errada num artigo**: a capa vem do campo `cover.src` em `blogPosts.json`; depois de mudar, rebuild para regenerar `dist/blog/<slug>.html`.
 - **Teste de contrato falha**: algum `public/sites/<slug>/site.js` passou a ler um campo de `site.*` inexistente no respectivo `data.json` ou uma pasta de modelo foi renomeada sem actualizar `src/data/templates.ts`.
+- **Build falha na Vercel em `tsc -b` (`Cannot find module 'node:fs'`, `Cannot find name '__dirname'`) mas passa localmente**: `@types/node` é usado por `vite.config.ts`, por isso precisa de ser uma `devDependency` explícita do `package.json`. Sem essa declaração, o npm 10 (Node 22) ainda a instala por ser peer dependency do Vite, mas o npm 11 (Node 24+) já não instala peers opcionais e o typecheck falha no CI/Vercel. Não remova `@types/node` de `devDependencies` e mantenha `engines.node: "22.x"` para o ambiente local, CI e Vercel usarem a mesma versão.
 - **Vercel: "The deployment was blocked because the commit author did not have contributing access to the project on Vercel"**: aconteceu enquanto o repositório era privado no plano Hobby (que não suporta colaboração). Foi resolvido em 15/12/2026 tornando o repositório público — a colaboração é gratuita em repositórios públicos. Se voltar a acontecer (por exemplo, se o repositório voltar a ser privado), as opções são: manter o repositório público; ligar a conta GitHub `martinhossmadureiraministries` à conta Vercel dona da equipa (Account Settings → Login Connections); ou passar ao plano Pro e adicionar o membro à equipa. Depois de resolver, fazer Redeploy em Vercel → Deployments ou um novo push para `main`.
