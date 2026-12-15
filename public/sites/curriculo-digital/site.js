@@ -40,7 +40,7 @@ const renderResume = (site) => {
     }))
     bindDemoForm(root.querySelector('#resume-contact-form'), root.querySelector('#resume-contact-status'), (form) => {
       const values = new FormData(form)
-      return `Mensagem demonstrativa sobre ${escapeHtml(values.get('topic'))} preparada. Nada foi enviado ou guardado; confirme os dados do perfil antes de utilizar este modelo.`
+      return `Mensagem demonstrativa sobre ${values.get('topic')} preparada. Nada foi enviado ou guardado; confirme os dados do perfil antes de utilizar este modelo.`
     })
   }
 

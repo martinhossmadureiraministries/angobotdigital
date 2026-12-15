@@ -14,7 +14,7 @@ const loadDemo = async () => {
 
   try {
     const [response, rendererModule] = await Promise.all([
-      fetch(`/sites/${siteId}/data.json`),
+      fetch(new URL(`./${siteId}/data.json`, import.meta.url)),
       import(`./${siteId}/site.js`),
     ])
     if (!response.ok) throw new Error(`Não foi possível carregar os dados do modelo ${siteId}.`)

@@ -2,6 +2,9 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import {
   DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_TYPE,
+  DEFAULT_OG_IMAGE_WIDTH,
   getCanonicalUrl,
   getPageSeo,
   normalizePathname,
@@ -45,7 +48,9 @@ export default function SeoManager() {
   useEffect(() => {
     const normalizedPath = normalizePathname(pathname)
     const seo = getPageSeo(normalizedPath)
-    const canonicalUrl = seo.indexable ? getCanonicalUrl(normalizedPath) : null
+    const canonicalUrl = seo.indexable ? getCanonicalUrl(seo.canonicalPath ?? normalizedPath) : null
+    const ogImage = seo.ogImage ?? DEFAULT_OG_IMAGE
+    const ogImageAlt = seo.ogImageAlt ?? 'Robot da ANGOBOT DIGITAL AO num cenário tecnológico azul.'
 
     document.title = seo.title
     document.documentElement.lang = 'pt-AO'
@@ -53,23 +58,26 @@ export default function SeoManager() {
     setMeta('name', 'description', seo.description)
     setMeta('name', 'robots', seo.indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow')
 
-    setMeta('property', 'og:type', 'website')
+    setMeta('property', 'og:type', seo.ogType ?? 'website')
     setMeta('property', 'og:site_name', SITE_NAME)
     setMeta('property', 'og:locale', 'pt_AO')
     setMeta('property', 'og:title', seo.title)
     setMeta('property', 'og:description', seo.description)
     setMeta('property', 'og:url', canonicalUrl)
-    setMeta('property', 'og:image', DEFAULT_OG_IMAGE)
-    setMeta('property', 'og:image:type', 'image/jpeg')
-    setMeta('property', 'og:image:width', '1200')
-    setMeta('property', 'og:image:height', '630')
-    setMeta('property', 'og:image:alt', 'Robot da ANGOBOT DIGITAL AO num cenário tecnológico azul.')
+    setMeta('property', 'og:image', ogImage)
+    setMeta('property', 'og:image:secure_url', ogImage)
+    setMeta('property', 'og:image:type', seo.ogImage ? null : DEFAULT_OG_IMAGE_TYPE)
+    setMeta('property', 'og:image:width', seo.ogImage ? null : DEFAULT_OG_IMAGE_WIDTH)
+    setMeta('property', 'og:image:height', seo.ogImage ? null : DEFAULT_OG_IMAGE_HEIGHT)
+    setMeta('property', 'og:image:alt', ogImageAlt)
+    setMeta('property', 'article:published_time', seo.publishedTime ?? null)
+    setMeta('property', 'article:modified_time', seo.modifiedTime ?? null)
 
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', seo.title)
     setMeta('name', 'twitter:description', seo.description)
-    setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE)
-    setMeta('name', 'twitter:image:alt', 'Robot da ANGOBOT DIGITAL AO num cenário tecnológico azul.')
+    setMeta('name', 'twitter:image', ogImage)
+    setMeta('name', 'twitter:image:alt', ogImageAlt)
 
     setCanonical(canonicalUrl)
   }, [pathname])

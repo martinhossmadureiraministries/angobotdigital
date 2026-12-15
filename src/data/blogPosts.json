@@ -1,0 +1,143 @@
+[
+  {
+    "slug": "lancamento-biblia-de-estudo-epignosis",
+    "title": "Bíblia de Estudo Epignósis: app gratuito chega a 25 de Dezembro",
+    "seoTitle": "Bíblia de Estudo Epignósis: app gratuito chega a 25 de Dezembro | ANGOBOT DIGITAL AO",
+    "description": "Em parceria com o Ministério Martinho S. S. Madureira, a ANGOBOT DIGITAL AO lança a Bíblia de Estudo Epignósis: app gratuito para Android, Windows, Web e PWA, com lançamento oficial a 25 de Dezembro de 2026.",
+    "excerpt": "A ANGOBOT DIGITAL AO, em parceria com o Ministério Martinho S. S. Madureira, vai lançar a Bíblia de Estudo Epignósis — uma aplicação gratuita de estudo bíblico para Android, Windows, Web e PWA.",
+    "publishedAt": "2026-12-15",
+    "updatedAt": null,
+    "category": "Parcerias",
+    "featured": true,
+    "cover": {
+      "src": "/images/blog/epignosis/hero.webp",
+      "alt": "Cartaz da Bíblia de Estudo Epignósis com a frase «Aprofunde o seu conhecimento da Palavra» e o botão «Conheça a app».",
+      "width": 1080,
+      "height": 1350
+    },
+    "tags": ["Epignósis", "Bíblia de Estudo", "Aplicações", "Parceria"],
+    "content": [
+      {
+        "type": "lead",
+        "text": "A ANGOBOT DIGITAL AO, em parceria com o Ministério Martinho S. S. Madureira, vai lançar a Bíblia de Estudo Epignósis — uma aplicação gratuita de estudo bíblico pensada para acompanhar quem quer ler, estudar e anotar a Palavra num só lugar."
+      },
+      {
+        "type": "paragraph",
+        "text": "O nome Epignósis remete para o conhecimento pleno e profundo — e é isso que a aplicação procura oferecer: leitura atenta, estudo profundo e anotações pessoais, com uma experiência simples e cuidada em qualquer ecrã. O lançamento oficial está marcado para 25 de Dezembro de 2026 e a app estará brevemente disponível nas lojas."
+      },
+      {
+        "type": "facts",
+        "items": [
+          { "label": "Lançamento oficial", "value": "25 de Dezembro de 2026" },
+          { "label": "Plataformas", "value": "Android, Windows, Web e PWA" },
+          { "label": "Preço", "value": "Gratuito" },
+          { "label": "Estado", "value": "Brevemente nas lojas" }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "O que a aplicação oferece"
+      },
+      {
+        "type": "paragraph",
+        "text": "A Bíblia de Estudo Epignósis reúne ferramentas de estudo num único espaço, com destaque para:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Leitura da Bíblia com versículo do dia e acesso rápido a cada livro e capítulo.",
+          "Comentários exegéticos e léxicos integrados no texto bíblico.",
+          "Declaração de fé do dia e devocional diário, com versículos para guardar e partilhar.",
+          "Mapas bíblicos, dicionário, pesos e medidas e planos de leitura.",
+          "Oficina de sermões, tutoriais e pedidos de oração.",
+          "Criação de cartões a partir de versículos para partilhar."
+        ]
+      },
+      {
+        "type": "gallery",
+        "images": [
+          {
+            "src": "/images/blog/epignosis/app-1.webp",
+            "alt": "Ecrã inicial da Bíblia de Estudo Epignósis com versículo do dia e novidades da app.",
+            "caption": "Ecrã inicial com o versículo do dia, a declaração de fé e as novidades da app."
+          },
+          {
+            "src": "/images/blog/epignosis/app-2.webp",
+            "alt": "Leitor bíblico da Bíblia de Estudo Epignósis aberto no capítulo 1 do Evangelho de João.",
+            "caption": "Leitura bíblica com navegação por capítulo e introdução do livro."
+          },
+          {
+            "src": "/images/blog/epignosis/app-3.webp",
+            "alt": "Comentário exegético e léxico aberto sobre João 1:1 na Bíblia de Estudo Epignósis.",
+            "caption": "Comentário exegético e léxico integrado no próprio texto bíblico."
+          },
+          {
+            "src": "/images/blog/epignosis/app-4.webp",
+            "alt": "Menu lateral da Bíblia de Estudo Epignósis com mapas bíblicos, dicionário, planos de leitura e oficina de sermões.",
+            "caption": "Menu completo: mapas bíblicos, dicionário, planos de leitura, oficina de sermões e mais."
+          },
+          {
+            "src": "/images/blog/epignosis/app-5.webp",
+            "alt": "Ecrã da Bíblia de Estudo Epignósis com declaração de fé do dia e devocional Spurgeon Morning and Evening.",
+            "caption": "Declarações de fé diárias, devocional e versículos para guardar e partilhar."
+          },
+          {
+            "src": "/images/blog/epignosis/app-6.webp",
+            "alt": "Ecrã inicial da Bíblia de Estudo Epignósis com o versículo do dia de Tito 2:14.",
+            "caption": "Versículo do dia com referência bíblica e opção de criar cartão para partilhar."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Android, Windows, Web e PWA"
+      },
+      {
+        "type": "paragraph",
+        "text": "A aplicação foi pensada para estar presente onde as pessoas estão: versão para Android, versão para Windows, acesso directo pelo navegador e suporte a PWA, permitindo instalá-la e usá-la como uma aplicação no telemóvel ou no computador. A app estará brevemente nas lojas e o portal oficial já reúne toda a informação sobre o lançamento."
+      },
+      {
+        "type": "links",
+        "items": [
+          {
+            "label": "Portal oficial da Bíblia de Estudo Epignósis",
+            "href": "https://portal-epignosis.vercel.app",
+            "description": "Informação sobre a app, novidades e acesso à versão web."
+          },
+          {
+            "label": "Repositório público no GitHub",
+            "href": "https://github.com/martinhossmadureiraministries/BEE-APP",
+            "description": "Código-fonte disponibilizado publicamente pelo Ministério Martinho S. S. Madureira."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Contactos para mais informações"
+      },
+      {
+        "type": "contacts",
+        "items": [
+          {
+            "label": "Ministério Martinho S. S. Madureira",
+            "email": "martinhossmadureiraministries@gmail.com"
+          },
+          {
+            "label": "ANGOBOT DIGITAL AO",
+            "email": "angobotdigital@gmail.com"
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "Lançamento oficial a 25 de Dezembro de 2026",
+        "text": "A Bíblia de Estudo Epignósis estará brevemente disponível nas lojas e pode ser acompanhada desde já no portal oficial. A entrada é gratuita."
+      },
+      {
+        "type": "cta",
+        "label": "Falar com a ANGOBOT DIGITAL AO",
+        "whatsappMessage": "Olá, ANGOBOT DIGITAL AO! Gostaria de saber mais sobre a Bíblia de Estudo Epignósis."
+      }
+    ]
+  }
+]

@@ -4,6 +4,17 @@
     { "source": "/templates/", "destination": "/templates.html" },
     { "source": "/universo", "destination": "/universo.html" },
     { "source": "/universo/", "destination": "/universo.html" },
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/blog", "destination": "/blog.html" },
+    { "source": "/blog/", "destination": "/blog.html" },
+    { "source": "/blog/:slug", "destination": "/blog/:slug.html" },
+    { "source": "/blog/:slug/", "destination": "/blog/:slug.html" },
+    { "source": "/preview/:slug", "destination": "/" },
+    { "source": "/templates/:slug", "destination": "/" }
+  ],
+  "headers": [
+    {
+      "source": "/sites/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    }
   ]
 }

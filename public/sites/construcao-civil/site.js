@@ -33,7 +33,7 @@ const renderConstruction = (site) => {
     bindDemoForm(root.querySelector('#build-project-form'), root.querySelector('#build-project-status'), (form) => {
       const values = new FormData(form)
       const scope = site.constructionScopes.find((item) => item.id === values.get('scope'))
-      return `Resumo demonstrativo: ${escapeHtml(scope.name)} · ${escapeHtml(values.get('location'))} · ${escapeHtml(values.get('stage'))} · ${escapeHtml(values.get('area'))}. Não é uma cotação. Nada foi enviado ou guardado.`
+      return `Resumo demonstrativo: ${scope.name} · ${values.get('location')} · ${values.get('stage')} · ${values.get('area')}. Não é uma cotação. Nada foi enviado ou guardado.`
     })
   }
 

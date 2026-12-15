@@ -27,7 +27,7 @@ const renderSchool = (site) => {
     })
     bindDemoForm(root.querySelector('#school-visit-form'), root.querySelector('#school-visit-status'), (form) => {
       const program = form.elements.program.selectedOptions[0].textContent
-      return `Pedido de visita preparado para o percurso ${escapeHtml(program)}. Nada foi enviado ou guardado; a secretaria não recebeu os dados.`
+      return `Pedido de visita preparado para o percurso ${program}. Nada foi enviado ou guardado; a secretaria não recebeu os dados.`
     })
   }
 

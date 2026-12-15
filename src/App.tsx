@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import ErrorBoundary from './components/ErrorBoundary'
 import SiteFooter from './components/SiteFooter'
 import SiteHeader from './components/SiteHeader'
 import SeoManager from './components/SeoManager'
@@ -12,12 +13,22 @@ const HomePage = lazy(() => Promise.all([
   import('./pages/HomePage'),
   import('./immersive-home.css'),
   import('./template-experience.css'),
+  import('./blog-news.css'),
 ]).then(([page]) => page))
 const TemplatesPage = lazy(() => Promise.all([
   import('./pages/TemplatesPage'),
   import('./template-experience.css'),
 ]).then(([page]) => page))
 const UniversePage = lazy(() => import('./pages/UniversePage'))
+const BlogPage = lazy(() => Promise.all([
+  import('./pages/BlogPage'),
+  import('./blog.css'),
+]).then(([page]) => page))
+
+const BlogPostPage = lazy(() => Promise.all([
+  import('./pages/BlogPostPage'),
+  import('./blog.css'),
+]).then(([page]) => page))
 
 function UniverseRouteFallback() {
   return (
@@ -35,14 +46,40 @@ function HomeRouteFallback() {
   return <main aria-busy="true" style={{ minHeight: '100svh', background: '#050607' }} />
 }
 
+function BlogRouteFallback() {
+  return (
+    <main className="blog-fallback" aria-busy="true" aria-live="polite">
+      A carregar o blog…
+    </main>
+  )
+}
+
 function RouteScrollManager() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
     if (hash) {
-      const frame = window.requestAnimationFrame(() => {
-        document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'smooth' })
-      })
+      let targetId = hash.slice(1)
+      try {
+        targetId = decodeURIComponent(targetId)
+      } catch {
+        // Keep the raw hash when it is not valid percent-encoding.
+      }
+      // The target section may still be mounting behind a lazy route or Suspense boundary.
+      let attempts = 0
+      let frame = 0
+      const prefersReducedMotion = typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const tryScroll = () => {
+        const target = document.getElementById(targetId)
+        if (target) {
+          target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+          return
+        }
+        attempts += 1
+        if (attempts < 30) frame = window.requestAnimationFrame(tryScroll)
+      }
+      frame = window.requestAnimationFrame(tryScroll)
       return () => window.cancelAnimationFrame(frame)
     }
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -91,21 +128,25 @@ export default function App() {
       <RouteScrollManager />
       <SeoManager />
       {showSiteChrome && <SiteHeader />}
-      <Routes>
-        <Route path="/" element={<Suspense fallback={<HomeRouteFallback />}><HomePage /></Suspense>} />
-        <Route
-          path="/universo"
-          element={
-            <Suspense fallback={<UniverseRouteFallback />}>
-              <UniversePage />
-            </Suspense>
-          }
-        />
-        <Route path="/templates" element={<Suspense fallback={<HomeRouteFallback />}><TemplatesPage /></Suspense>} />
-        <Route path="/templates/:slug" element={<StandaloneSiteRedirect />} />
-        <Route path="/preview/:slug" element={<StandaloneSiteRedirect />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <ErrorBoundary>
+        <Routes>
+          <Route path="/" element={<Suspense fallback={<HomeRouteFallback />}><HomePage /></Suspense>} />
+          <Route
+            path="/universo"
+            element={
+              <Suspense fallback={<UniverseRouteFallback />}>
+                <UniversePage />
+              </Suspense>
+            }
+          />
+          <Route path="/templates" element={<Suspense fallback={<HomeRouteFallback />}><TemplatesPage /></Suspense>} />
+          <Route path="/templates/:slug" element={<StandaloneSiteRedirect />} />
+          <Route path="/preview/:slug" element={<StandaloneSiteRedirect />} />
+          <Route path="/blog" element={<Suspense fallback={<BlogRouteFallback />}><BlogPage /></Suspense>} />
+          <Route path="/blog/:slug" element={<Suspense fallback={<BlogRouteFallback />}><BlogPostPage /></Suspense>} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </ErrorBoundary>
       {showSiteChrome && <SiteFooter />}
       {showSiteChrome && <WhatsAppButton />}
     </div>

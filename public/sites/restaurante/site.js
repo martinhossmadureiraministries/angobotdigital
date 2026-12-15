@@ -25,9 +25,9 @@ const renderRestaurant = (site) => {
     dateInput.min = localDate(new Date())
     bindDemoForm(root.querySelector('#restaurant-reservation-form'), root.querySelector('#restaurant-reservation-status'), (form) => {
       const values = new FormData(form)
-      const date = escapeHtml(values.get('date'))
-      const time = escapeHtml(values.get('time'))
-      const guests = escapeHtml(values.get('guests'))
+      const date = values.get('date')
+      const time = values.get('time')
+      const guests = values.get('guests')
       return `Pedido de demonstração para ${guests} ${guests === '1' ? 'pessoa' : 'pessoas'}, ${date} às ${time}. Não foi enviado nem guardado, e não confirma a reserva.`
     })
   }

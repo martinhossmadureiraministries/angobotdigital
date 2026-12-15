@@ -43,8 +43,26 @@ export default function UniverseDemoOverlay({ world, loaded, closing, onLoad, on
     }
 
     if (event.key !== 'Tab') return
-    const frameDocument = iframe.contentDocument
-    if (!frameDocument) return
+    let frameDocument: Document | null
+    try {
+      frameDocument = iframe.contentDocument
+    } catch {
+      frameDocument = null
+    }
+    // Cross-origin demos cannot be inspected; let the outer dialog trap handle the focus loop.
+    if (!frameDocument) {
+      const outerFocusables = getVisibleFocusables(dialog).filter((element) => element !== iframe)
+      const firstOuter = outerFocusables[0]
+      const lastOuter = outerFocusables[outerFocusables.length - 1]
+      if (event.shiftKey) {
+        event.preventDefault()
+        lastOuter?.focus()
+      } else {
+        event.preventDefault()
+        firstOuter?.focus()
+      }
+      return
+    }
 
     const innerFocusables = getVisibleFocusables(frameDocument)
     const active = frameDocument.activeElement

@@ -44,7 +44,7 @@ const renderLogistics = (site) => {
       const values = new FormData(form)
       if (values.get('origin') === values.get('destination')) return 'Seleccione localidades diferentes para origem e destino. Nada foi enviado ou guardado.'
       const service = site.transportServices.find((item) => item.id === values.get('service'))
-      return `Pedido demonstrativo de ${escapeHtml(service.name)}: ${escapeHtml(values.get('origin'))} → ${escapeHtml(values.get('destination'))}, ${escapeHtml(values.get('cargo'))}, ${escapeHtml(values.get('weight'))}. Cobertura, prazo e preço serão confirmados pela equipa. Nada foi enviado ou guardado.`
+      return `Pedido demonstrativo de ${service.name}: ${values.get('origin')} → ${values.get('destination')}, ${values.get('cargo')}, ${values.get('weight')}. Cobertura, prazo e preço serão confirmados pela equipa. Nada foi enviado ou guardado.`
     })
   }
 

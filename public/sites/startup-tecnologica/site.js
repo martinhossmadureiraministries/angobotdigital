@@ -31,7 +31,7 @@ const renderStartup = (site) => {
     }))
     bindDemoForm(root.querySelector('#startup-demo-form'), root.querySelector('#startup-demo-status'), (form) => {
       const values = new FormData(form)
-      return `Pedido demonstrativo para a equipa ${escapeHtml(values.get('company'))} (${escapeHtml(values.get('team'))}) preparado. Não foi criada uma conta nem enviada ou guardada qualquer informação.`
+      return `Pedido demonstrativo para a equipa ${values.get('company')} (${values.get('team')}) preparado. Não foi criada uma conta nem enviada ou guardada qualquer informação.`
     })
   }
 

@@ -33,7 +33,7 @@ const renderClinic = (site) => {
     specialtySelect.addEventListener('change', updateSpecialtySelection)
     bindDemoForm(root.querySelector('#clinic-appointment-form'), root.querySelector('#clinic-appointment-status'), (form) => {
       const specialty = form.elements.specialty.selectedOptions[0].textContent
-      return `Pedido de demonstração para ${escapeHtml(specialty)} preparado. Nada foi enviado ou guardado; a clínica não recebeu os dados.`
+      return `Pedido de demonstração para ${specialty} preparado. Nada foi enviado ou guardado; a clínica não recebeu os dados.`
     })
   }
 

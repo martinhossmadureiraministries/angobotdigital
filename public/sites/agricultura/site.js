@@ -53,7 +53,7 @@ const renderAgriculture = (site) => {
     bindDemoForm(root.querySelector('#agri-order-form'), root.querySelector('#agri-order-status'), (form) => {
       const values = new FormData(form)
       const crop = site.agriCrops.find((item) => item.id === values.get('crop'))
-      return `Pedido demonstrativo de informação: ${escapeHtml(crop.name)} · ${escapeHtml(values.get('quantity'))} ${escapeHtml(values.get('unit'))} · ${escapeHtml(values.get('location'))} · ${escapeHtml(values.get('period'))}. Disponibilidade, preço e transporte a confirmar. Nada foi enviado ou guardado.`
+      return `Pedido demonstrativo de informação: ${crop.name} · ${values.get('quantity')} ${values.get('unit')} · ${values.get('location')} · ${values.get('period')}. Disponibilidade, preço e transporte a confirmar. Nada foi enviado ou guardado.`
     })
   }
 

@@ -19,6 +19,7 @@ export default function SiteFooter() {
               <Link to="/#servicos">Serviços</Link>
               <Link to="/#projectos">Estudos de conceito</Link>
               <Link to="/templates">Modelos de website</Link>
+              <Link to="/blog">Blog · Novidades</Link>
               <Link to="/#desenvolvimento-personalizado">Soluções digitais à medida</Link>
               <Link to="/#processo">Processo de trabalho</Link>
               <Link to="/#planos">Categorias de website</Link>

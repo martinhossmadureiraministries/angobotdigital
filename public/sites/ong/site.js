@@ -28,7 +28,7 @@ const renderNgo = (site) => {
     bindDemoForm(root.querySelector('#ngo-interest-form'), root.querySelector('#ngo-interest-status'), (form) => {
       const values = new FormData(form)
       const area = site.ngoFocusAreas.find((item) => item.id === values.get('area'))
-      return `Pedido demonstrativo de informação sobre ${escapeHtml(area.category)} · ${escapeHtml(values.get('participation'))}. Não é uma inscrição ou donativo. Nada foi enviado ou guardado.`
+      return `Pedido demonstrativo de informação sobre ${area.category} · ${values.get('participation')}. Não é uma inscrição ou donativo. Nada foi enviado ou guardado.`
     })
   }
 

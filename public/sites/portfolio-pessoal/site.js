@@ -46,7 +46,7 @@ const renderPortfolio = (site) => {
     }))
     bindDemoForm(root.querySelector('#portfolio-contact-form'), root.querySelector('#portfolio-contact-status'), (form) => {
       const values = new FormData(form)
-      return `Conversa demonstrativa sobre ${escapeHtml(values.get('projectType'))} preparada. Nada foi enviado ou guardado.`
+      return `Conversa demonstrativa sobre ${values.get('projectType')} preparada. Nada foi enviado ou guardado.`
     })
   }
 

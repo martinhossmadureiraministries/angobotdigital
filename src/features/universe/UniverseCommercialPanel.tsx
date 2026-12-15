@@ -61,7 +61,13 @@ const contactHref = whatsappHref(
 
 export default function UniverseCommercialPanel({ onClose, onExploreModels }: UniverseCommercialPanelProps) {
   return (
-    <aside className="universe-commercial-panel" id="universe-commercial-panel" aria-labelledby="universe-commercial-title">
+    <aside
+      className="universe-commercial-panel"
+      id="universe-commercial-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="universe-commercial-title"
+    >
       <header className="universe-commercial-panel__header">
         <div>
           <span className="universe-commercial-panel__eyebrow"><Globe2 size={12} /> ANGOBOT DIGITAL AO · SOLUÇÕES DIGITAIS</span>
