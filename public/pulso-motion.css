@@ -1,0 +1,5 @@
+/* Apenas a luz do alvo activo pulsa: sem mexer no tabuleiro ou no temporizador. */
+@media(prefers-reduced-motion:no-preference){
+.board button.on{animation:targetPulse 2.8s ease-in-out infinite}
+@keyframes targetPulse{0%,100%{box-shadow:0 0 15px #21e5ff50}50%{box-shadow:0 0 29px #21e5ff99}}
+}

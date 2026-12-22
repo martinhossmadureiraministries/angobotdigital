@@ -1,4 +1,0 @@
-/* Discoverable listing filters and saved-property states. */
-.site-real-estate .estate-filters :is(select,button):focus-visible,.site-real-estate .estate-inquiry :is(input,select,textarea,button):focus-visible,.site-real-estate .estate-save:focus-visible{outline:3px solid #93734e;outline-offset:3px}
-.site-real-estate .estate-save[aria-pressed="true"]{color:#8b5138;background:#f5eae1}.site-real-estate .estate-save{transition:color .2s ease,background .2s ease,transform .2s ease}.site-real-estate .estate-save:active{transform:scale(.94)}
-.site-real-estate .estate-empty[hidden]{display:none}

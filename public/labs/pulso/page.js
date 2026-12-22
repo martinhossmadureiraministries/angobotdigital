@@ -1,0 +1,8 @@
+
+const q=x=>document.querySelector(x),board=q('.board'),play=q('#play');let score=0,record=0,left=30000,end,active=-1,state='ready',timer;try{record=Number(localStorage.pulso)||0}catch{}
+function paint(){q('#time').textContent=Math.ceil(left/1000)+' s';q('#points').textContent=score+(score===1?' ponto':' pontos');q('#best').textContent='Recorde: '+record;cells.forEach((b,i)=>{let on=state==='run'&&active===i;b.classList.toggle('on',on);b.textContent=(on?'⚡ ':'')+(i+1);b.disabled=state!=='run'})}
+function target(){active=(active+1+Math.floor(Math.random()*8))%9}
+function tick(){left=Math.max(0,end-performance.now());if(!left){clearInterval(timer);state='done';play.textContent='Jogar de novo';record=Math.max(record,score);try{localStorage.pulso=record}catch{}q('[role=status]').textContent=`Tempo esgotado! Resultado: ${score}.`}paint()}
+function hit(i){if(state!=='run')return;tick();if(!left)return;if(i===active){score++;target()}else score=Math.max(0,score-1);paint()}
+const cells=Array.from({length:9},(_,i)=>{let b=document.createElement('button');b.onclick=()=>hit(i);board.append(b);return b});paint();function pause(){if(state!=='run')return;tick();if(!left)return;clearInterval(timer);state='paused';play.textContent='Continuar';paint()}
+play.onclick=()=>{if(state==='run')return pause();if(state!=='paused'){score=0;left=30000;active=Math.floor(Math.random()*9)}state='run';end=performance.now()+left;timer=setInterval(tick,150);play.textContent='Pausa';q('[role=status]').textContent='';paint()};onkeydown=e=>{if(!e.repeat&&/^[1-9]$/.test(e.key))hit(Number(e.key)-1);if(e.key==='Escape')pause()};onblur=pause;document.onvisibilitychange=()=>{if(document.hidden)pause()};

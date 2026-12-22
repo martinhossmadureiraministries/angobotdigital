@@ -1,4 +1,0 @@
-/* Keyboard-friendly service tabs and enquiry form. */
-.site-company .company-tab:focus-visible,.site-company .company-brief__form :is(input,select,textarea):focus-visible{outline:3px solid #2b796f;outline-offset:3px}
-.site-company .company-tab[aria-selected="true"]{background:#f3f7f5}.site-company .company-tab i{transition:transform .2s ease}.site-company .company-tab[aria-selected="true"] i{transform:translate(3px,-3px)}
-.site-company .company-brief__form button:active{transform:translateY(1px)}

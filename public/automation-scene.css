@@ -1,0 +1,10 @@
+/* Destaque sequencial de um fluxo ilustrativo, sem tocar na anatomia. */
+.automation-work{position:relative;overflow:hidden;border-radius:20px}
+.automation-work>img{width:100%;height:auto;aspect-ratio:1;display:block}
+.flow-glow{position:absolute;pointer-events:none;opacity:0;width:13%;height:13%;border-radius:50%;background:radial-gradient(circle,#c6ffff85 0%,#56f7ff50 30%,transparent 72%);filter:blur(3px)}
+.flow-message{left:26.2%;top:41.5%}.flow-process{left:44.5%;top:46%}.flow-done{left:61.7%;top:43%}
+@media(prefers-reduced-motion:no-preference){
+.flow-glow{animation:flowPulse 7.5s ease-in-out infinite}.flow-process{animation-delay:1.5s}.flow-done{animation-delay:3s}
+@keyframes flowPulse{0%,100%{opacity:0;transform:scale(.8)}12%{opacity:.8;transform:scale(1.05)}26%{opacity:0;transform:scale(1.15)}}
+.automation-scene.is-away .automation-work *,html.website-sleep .automation-work *{animation-play-state:paused}
+}

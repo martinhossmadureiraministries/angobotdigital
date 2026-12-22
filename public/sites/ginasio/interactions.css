@@ -1,4 +1,0 @@
-/* Schedule day selection, class cards and trial form. */
-.site-gym .gym-day:focus-visible,.site-gym .gym-class:focus-visible,.site-gym .gym-visit :is(input,select,textarea,button):focus-visible{outline:3px solid #70932b;outline-offset:3px}
-.site-gym .gym-day[aria-pressed="true"]{color:#1b211a;background:#c2e95e}.site-gym .gym-class[aria-pressed="true"],.site-gym .gym-class.is-selected{border-color:#8eb339;background:#f0f5e6}
-.site-gym .gym-class{transition:border-color .2s ease,background .2s ease,transform .2s ease}

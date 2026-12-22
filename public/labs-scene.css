@@ -1,0 +1,11 @@
+/* Sinais decorativos junto ao jogo, sem alterar o mascote ou a jogabilidade. */
+.lab-pulse-card{position:relative}
+.lab-pulse-card .lab-signals{position:absolute;top:30px;right:30px;display:flex;gap:7px;align-items:center;pointer-events:none}
+.lab-pulse-card .lab-signals i{width:8px;height:8px;border-radius:50%;background:#56e8f5;box-shadow:0 0 8px #45e9fb80;opacity:.25}
+@media(prefers-reduced-motion:no-preference){
+.lab-pulse-card .lab-signals i{animation:labSignal 4.8s ease-in-out infinite}
+.lab-pulse-card .lab-signals i:nth-child(2){animation-delay:.45s}.lab-pulse-card .lab-signals i:nth-child(3){animation-delay:.9s}
+@keyframes labSignal{0%,100%{opacity:.25;transform:scale(.85)}22%{opacity:1;transform:scale(1.2)}45%{opacity:.25;transform:scale(.85)}}
+.lab-pulse-card.away .lab-signals i,html.sleep .lab-signals i{animation-play-state:paused}
+}
+@media(max-width:420px){.lab-pulse-card .lab-signals{top:31px;right:18px;gap:5px}.lab-pulse-card .lab-signals i{width:6px;height:6px}}

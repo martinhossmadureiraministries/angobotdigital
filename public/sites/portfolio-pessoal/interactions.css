@@ -1,4 +1,0 @@
-/* Project filters and selected case-study controls. */
-.site-portfolio .portfolio-filters button:focus-visible,.site-portfolio .portfolio-contact :is(input,select,textarea,button):focus-visible{outline:3px solid #bada55;outline-offset:3px}
-.site-portfolio .portfolio-filters button[aria-pressed="true"]{color:#192019;background:#c3de68}.site-portfolio .portfolio-project.is-active{outline:2px solid #bada55;outline-offset:4px}
-.site-portfolio .portfolio-project{transition:opacity .2s ease,transform .2s ease,outline-color .2s ease}.site-portfolio .portfolio-project:active{transform:scale(.99)}

@@ -1,0 +1,14 @@
+/* Reflexos subtis sobre o dispositivo: não se movem mãos nem braços recortados. */
+.app-work{position:relative;overflow:hidden;border-radius:20px}
+.app-work>img{width:100%;height:auto;aspect-ratio:1;display:block}
+.app-eye{position:absolute;top:19%;width:4.2%;height:10%;border-radius:50%;pointer-events:none;opacity:0;filter:blur(2px);background:radial-gradient(ellipse,#c9ffff88,#4affff44 48%,transparent 75%)}
+.app-eye-one{left:42.0%}.app-eye-two{left:54.9%}
+.app-screen{position:absolute;left:22.8%;top:34.2%;width:12.8%;height:24.6%;transform:rotate(-4deg);border-radius:7%;overflow:hidden;pointer-events:none}
+.app-screen i{position:absolute;inset:-50% -150%;opacity:0;background:linear-gradient(110deg,transparent 43%,#edffff65 49%,transparent 55%)}
+@media(prefers-reduced-motion:no-preference){
+.app-eye{animation:appEyeGlow 6s ease-in-out infinite}
+.app-screen i{animation:appScreenShine 8s ease-in-out infinite}
+@keyframes appEyeGlow{0%,100%{opacity:.05}50%{opacity:.75}}
+@keyframes appScreenShine{0%,12%{transform:translateX(-35%);opacity:0}20%{opacity:.7}36%{transform:translateX(35%);opacity:0}100%{opacity:0}}
+.app-scene.is-away .app-work *,html.website-sleep .app-work *{animation-play-state:paused}
+}

@@ -1,4 +1,0 @@
-/* Product tabs, live status and task checklist. */
-.site-startup .startup-tabs button:focus-visible,.site-startup .startup-sidebar__items button:focus-visible,.site-startup .startup-contact :is(input,select,textarea,button):focus-visible{outline:3px solid #8792ff;outline-offset:3px}
-.site-startup .startup-tabs button[aria-selected="true"]{color:#fff;background:#5968d8}.site-startup .startup-task{transition:background-color .18s ease,border-color .18s ease}.site-startup .startup-task:has(input:checked){background:rgba(129,215,176,.1);border-color:rgba(129,215,176,.45)}
-.site-startup .startup-demo-badge{display:inline-flex;align-items:center;gap:7px}

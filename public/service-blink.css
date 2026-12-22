@@ -1,0 +1,11 @@
+/* Olhos recortados sobre um visor reconstruído: piscar independente do corpo. */
+.servicos .service-eye{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1;object-fit:fill;box-shadow:none;border-radius:0;pointer-events:none;transform-origin:var(--eye-x) var(--eye-y)}
+.website-work .service-eye-one{--eye-x:47.14%;--eye-y:32.62%}.website-work .service-eye-two{--eye-x:59.76%;--eye-y:32.62%}
+.app-work .service-eye-one,.automation-work .service-eye-one{--eye-x:44.05%;--eye-y:23.93%}.app-work .service-eye-two,.automation-work .service-eye-two{--eye-x:57.14%;--eye-y:24.05%}
+.game-work .service-eye-one{--eye-x:51.07%;--eye-y:30%}.game-work .service-eye-two{--eye-x:63.81%;--eye-y:31.31%}
+.system-work .service-eye-one{--eye-x:49.52%;--eye-y:26.55%}.system-work .service-eye-two{--eye-x:60.83%;--eye-y:27.14%}
+@media(prefers-reduced-motion:no-preference){
+.servicos .service-eye{animation:serviceBlink 8s ease-in-out infinite}
+@keyframes serviceBlink{0%,89%,94%,100%{transform:scaleY(1)}91%,92%{transform:scaleY(.1)}}
+.servicos.is-away .service-eye,html.website-sleep .service-eye{animation-play-state:paused}
+}

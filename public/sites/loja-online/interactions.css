@@ -1,6 +1,0 @@
-/* Product filters, add-to-cart feedback and dialog focus. */
-.site-shop .shop-filters button:focus-visible,.site-shop .shop-product__buy button:focus-visible,.site-shop .shop-cart :is(button,input,select):focus-visible{outline:3px solid #7656a6;outline-offset:3px}
-.site-shop .shop-filters button[aria-pressed="true"]{color:#fff;background:#684d8c}.site-shop .shop-product__buy button:active,.site-shop .shop-cart-open:active{transform:scale(.97)}
-.site-shop .shop-cart[open]{animation:shop-cart-open .22s cubic-bezier(.16,1,.3,1) both}.site-shop .shop-cart-item__controls button{min-width:38px;min-height:38px}
-@keyframes shop-cart-open{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.site-shop .shop-cart[open]{animation:none}}
