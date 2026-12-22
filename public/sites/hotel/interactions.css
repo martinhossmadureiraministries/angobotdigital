@@ -1,4 +1,0 @@
-/* Booking controls, room choice and availability clarity. */
-.site-hotel .hotel-booking :is(input,select,button):focus-visible,.site-hotel .hotel-inquiry :is(input,select,textarea,button):focus-visible{outline:3px solid #668a69;outline-offset:3px}
-.site-hotel .hotel-room__select{min-height:44px}.site-hotel .hotel-room__select:active{transform:scale(.98)}
-.site-hotel .hotel-booking__status:empty{display:none}.site-hotel .hotel-booking__status:not(:empty){padding:12px 15px;background:#eef5ec;border-left:3px solid #668a69}

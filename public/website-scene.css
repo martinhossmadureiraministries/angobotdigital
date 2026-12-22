@@ -1,0 +1,17 @@
+/* Website service: keep the illustration and anatomy intact. */
+.website-work{position:relative;overflow:hidden;border-radius:20px}
+.website-work>img{width:100%;height:auto;aspect-ratio:1;display:block}
+.website-work .work-eye,.website-work .work-key{position:absolute;pointer-events:none;opacity:0}
+.website-work .work-eye{top:28.1%;height:10.2%;width:3.5%;border-radius:45%;background:radial-gradient(ellipse,#baffff88 0%,#47faff40 48%,transparent 75%);filter:blur(2px)}
+.website-work .eye-one{left:45.1%;transform:rotate(-9deg)}
+.website-work .eye-two{left:58.1%;transform:rotate(-8deg)}
+.website-work .work-key{width:1.3%;height:.5%;border-radius:30%;background:#b4ffff;box-shadow:0 0 5px 1px #71f8ff;transform:rotate(14deg)}
+.website-work .key-one{left:42.8%;top:79.3%}.website-work .key-two{left:45.1%;top:80.1%}.website-work .key-three{left:47.4%;top:80.9%}
+@media(prefers-reduced-motion:no-preference){
+.website-work .work-eye{animation:websiteGlow 6s ease-in-out infinite}
+.website-work .work-key{animation:websiteKey 5s ease-in-out infinite}
+.website-work .key-two{animation-delay:.25s}.website-work .key-three{animation-delay:.55s}
+@keyframes websiteGlow{0%,100%{opacity:.05}50%{opacity:.8}}
+@keyframes websiteKey{0%,16%,23%,34%,41%,100%{opacity:0}19%,37%{opacity:.85}}
+.website-scene.is-away .website-work *,html.website-sleep .website-work *{animation-play-state:paused}
+}

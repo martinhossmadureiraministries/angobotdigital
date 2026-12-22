@@ -1,0 +1,17 @@
+/* Duas luzes opostas num só percurso. Aplicação limitada a três superfícies. */
+@property --orbit-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+#letter,#gerador,.lab-pulse-card{position:relative}
+#letter::after,#gerador::after,.lab-pulse-card::after{
+ content:'';position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:3;
+ background:conic-gradient(from var(--orbit-angle,0deg),transparent 0deg,#64f7ff 13deg,#fff 17deg,transparent 26deg,transparent 180deg,#ffb164 193deg,#fff6d4 197deg,transparent 206deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+ opacity:.8;
+}
+@media(prefers-reduced-motion:no-preference){
+ #letter::after,#gerador::after,.lab-pulse-card::after{animation:borderOrbit 12s linear infinite}
+ @keyframes borderOrbit{to{--orbit-angle:360deg}}
+ #gerador.away::after,.lab-pulse-card.away::after,html.sleep #letter::after,html.sleep #gerador::after,html.sleep .lab-pulse-card::after,body.still #letter::after{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){#letter::after,#gerador::after,.lab-pulse-card::after{opacity:.38}}
+#write:not([open]) #letter::after{animation-play-state:paused}

@@ -1,0 +1,25 @@
+/* Luz no painel do artigo; mascote e ambiente não se deslocam. */
+.story .story-visual{position:relative;overflow:hidden;border-radius:22px;margin:18px 0;line-height:0}
+.story .story-visual img{width:100%;height:auto;display:block;margin:0;border-radius:0}
+.story-screen-glow{position:absolute;left:56%;top:21%;width:35%;height:57%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 65% 50%,#8bffff50,transparent 70%);filter:blur(4px)}
+@media(prefers-reduced-motion:no-preference){
+.story-screen-glow{animation:storyScreenLight 8s ease-in-out infinite}
+@keyframes storyScreenLight{0%,100%{opacity:.05}50%{opacity:.8}}
+.watch.away .story-screen-glow,html.sleep .story-screen-glow{animation-play-state:paused}
+}
+/* Indicadores gráficos ilustrativos do controlo de stock. */
+.stock-indicator{position:absolute;width:2%;aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff2b8,#ff9e3c 45%,transparent 75%);filter:blur(1px);box-shadow:0 0 9px #ffac4580}
+.stock-one{left:13.6%;top:15%}.stock-two{left:46%;top:17.6%}.stock-three{left:85%;top:23%}
+@media(prefers-reduced-motion:no-preference){
+.stock-indicator{animation:stockGlow 7s ease-in-out infinite}.stock-two{animation-delay:1.4s}.stock-three{animation-delay:2.8s}
+@keyframes stockGlow{0%,100%{opacity:.05;transform:scale(.7)}18%{opacity:.9;transform:scale(1.1)}35%{opacity:.05;transform:scale(.7)}}
+.watch.away .stock-indicator,html.sleep .stock-indicator{animation-play-state:paused}
+}
+/* Percurso ilustrativo do pedido, sem mover as mãos nem o corpo. */
+.request-glow{position:absolute;width:12%;height:22%;border-radius:50%;pointer-events:none;opacity:0;filter:blur(4px);background:radial-gradient(ellipse,#bdffff80,#41eaff42 45%,transparent 74%)}
+.request-message{left:16%;top:21%}.request-process{left:31%;top:49%}.request-done{left:73%;top:39%;background:radial-gradient(ellipse,#fff1bd90,#ffad4250 45%,transparent 74%)}
+@media(prefers-reduced-motion:no-preference){
+.request-glow{animation:requestPulse 7.5s ease-in-out infinite}.request-process{animation-delay:1.5s}.request-done{animation-delay:3s}
+@keyframes requestPulse{0%,100%{opacity:0;transform:scale(.8)}12%{opacity:.85;transform:scale(1.1)}26%{opacity:0;transform:scale(1.2)}}
+.watch.away .request-glow,html.sleep .request-glow{animation-play-state:paused}
+}

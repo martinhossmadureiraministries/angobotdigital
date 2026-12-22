@@ -1,0 +1,78 @@
+[
+  {
+    "tipo": "Website",
+    "titulo": "Ensinar • Formar • Legar",
+    "estado": "Projecto do fundador",
+    "imagem": "ministerio-epignosis.webp",
+    "mobile": "ministerio-epignosis-mobile.webp",
+    "texto": "Um portal reúne seis iniciativas do ministério, da escola bíblica à editora, às aplicações e aos conteúdos de estudo.",
+    "url": "https://projeto-epignosis.vercel.app",
+    "slug": "projecto-epignosis"
+  },
+  {
+    "tipo": "Website",
+    "titulo": "Ministério Martinho Madureira",
+    "estado": "Projecto do fundador",
+    "imagem": "martinho-madureira.webp",
+    "mobile": "martinho-madureira-mobile.webp",
+    "texto": "Site pessoal do fundador com pregações, estudos, livros, blog e galeria.",
+    "url": "https://ministeriomartinhossmadureira.vercel.app",
+    "slug": "martinho-madureira"
+  },
+  {
+    "tipo": "Website",
+    "titulo": "Água no Campo",
+    "estado": "Projecto do fundador",
+    "imagem": "agua-no-campo.webp",
+    "mobile": "agua-no-campo-mobile.webp",
+    "texto": "Site de engenharia hídrica e irrigação em Angola. Apresenta os serviços, o processo de trabalho e o contacto por WhatsApp.",
+    "url": "https://aguanocampo.vercel.app",
+    "slug": "agua-no-campo"
+  },
+  {
+    "tipo": "Aplicação",
+    "titulo": "Bíblia de Estudo Epignósis",
+    "estado": "Projecto do fundador",
+    "imagem": "biblia-epignosis.webp",
+    "mobile": "biblia-epignosis-mobile.webp",
+    "texto": "Leitura bíblica, mapas, dicionário, planos de leitura e oficina de sermões. Versões web, Android e Windows. O link abre a versão web.",
+    "url": "https://epignosis-scripture-companion.lovable.app",
+    "slug": "biblia-epignosis"
+  },
+  {
+    "tipo": "Website",
+    "titulo": "AngoBot Digital AO",
+    "estado": "Em desenvolvimento",
+    "imagem": "home.jpg",
+    "texto": "O nosso próprio site. A mascote acompanha o scroll, apresenta a equipa e ajuda o visitante a iniciar um projecto."
+  },
+  {
+    "tipo": "Aplicação",
+    "titulo": "Agenda no bolso",
+    "estado": "Conceito",
+    "imagem": "04-aplicacoes-smartphone-mobile.webp",
+    "texto": "Uma agenda para barbearias. O cliente escolhe o serviço e encontra horários compatíveis com a duração do corte."
+  },
+  {
+    "tipo": "Jogo",
+    "titulo": "AngoBot Run",
+    "estado": "Conceito",
+    "imagem": "05-jogos-mundo-flutuante-mobile.webp",
+    "texto": "Uma corrida por ilhas suspensas. A proposta é recolher cristais e descobrir atalhos em cenários inspirados no Bié."
+  },
+  {
+    "tipo": "Sistema",
+    "titulo": "Stock em tempo real",
+    "estado": "Demonstração",
+    "imagem": "06-sistemas-central-de-controlo-mobile.webp",
+    "texto": "Simula uma venda e vê como um alerta pode ajudar uma loja a repor os produtos antes de esgotarem.",
+    "demo": true
+  },
+  {
+    "tipo": "Automação",
+    "titulo": "Do pedido à equipa",
+    "estado": "Conceito",
+    "imagem": "07-automacoes-fluxo-digital-mobile.webp",
+    "texto": "Um pedido de orçamento entra pelo site, fica registado e segue para a pessoa responsável pelo serviço escolhido."
+  }
+]

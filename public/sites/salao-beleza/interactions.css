@@ -1,4 +1,0 @@
-/* Selectable services, category filters and booking clarity. */
-.site-beauty .beauty-filters button:focus-visible,.site-beauty .beauty-service:focus-visible,.site-beauty .beauty-booking :is(input,select,textarea,button):focus-visible{outline:3px solid #a75773;outline-offset:3px}
-.site-beauty .beauty-filters button[aria-pressed="true"]{color:#fff;background:#a75773}.site-beauty .beauty-service.is-selected,.site-beauty .beauty-service[aria-pressed="true"]{border-color:#b86e86;box-shadow:0 0 0 2px rgba(184,110,134,.13)}
-.site-beauty .beauty-service__bottom{transition:color .2s ease}

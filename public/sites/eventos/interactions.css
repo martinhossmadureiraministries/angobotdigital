@@ -1,3 +1,0 @@
-/* Event-format choices and confident enquiry interactions. */
-.site-events .event-kind:focus-visible,.site-events .event-inquiry :is(input,select,textarea,button):focus-visible{outline:3px solid #df7797;outline-offset:3px}
-.site-events .event-kind[aria-pressed="true"],.site-events .event-kind.is-selected{border-color:#c65a7f;background:#f9eef2}.site-events .event-kind{transition:background-color .2s ease,border-color .2s ease,transform .2s ease}.site-events .event-kind:active{transform:scale(.99)}

@@ -1,0 +1,11 @@
+/* A sala, o corpo e as mãos não se deslocam; apenas o tablet ganha luz. */
+.editor figure .reader-base{animation:none!important;transform:none!important}
+.editor figure:after{inset:56% 28% 19% 52%;background:radial-gradient(ellipse,#9fffff77 0%,#31efff3d 36%,transparent 74%);filter:blur(3px);pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.editor figure:after{animation:blogReadGlow 7s ease-in-out infinite}
+@keyframes blogReadGlow{0%,100%{opacity:.08}50%{opacity:.85}}
+}
+
+.editor figure .blog-eye{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:var(--eye-x) 38%;animation:none}
+.editor figure .blog-eye-one{--eye-x:62.97%}.editor figure .blog-eye-two{--eye-x:70.78%}
+@media(prefers-reduced-motion:no-preference){.editor figure .blog-eye{animation:blogBlink 8s ease-in-out infinite}@keyframes blogBlink{0%,89%,94%,100%{transform:scaleY(1)}91%,92%{transform:scaleY(.1)}}.editor.away .blog-eye,html.sleep .blog-eye{animation-play-state:paused}}

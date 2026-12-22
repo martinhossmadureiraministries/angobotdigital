@@ -1,0 +1,14 @@
+/* Atividade luminosa do servidor, sem mover o mascote nem o equipamento. */
+.system-work{position:relative;overflow:hidden;border-radius:20px}
+.system-work>img{width:100%;height:auto;aspect-ratio:1;display:block}
+.server-led,.system-panel{position:absolute;pointer-events:none;opacity:0}
+.server-led{width:1.1%;height:.8%;border-radius:50%;background:#c7ffff;box-shadow:0 0 5px 2px #42ffff}
+.led-one{left:72.5%;top:65.3%}.led-two{left:74.4%;top:71.1%}.led-three{left:76.4%;top:77.6%}.led-four{left:73.5%;top:84.6%}
+.system-panel{left:53%;top:52%;width:7%;height:3%;background:radial-gradient(ellipse,#94ffff8c,transparent 75%);filter:blur(2px);transform:rotate(-5deg)}
+@media(prefers-reduced-motion:no-preference){
+.server-led{animation:systemBlink 5.5s ease-in-out infinite}.led-two{animation-delay:.8s}.led-three{animation-delay:1.9s}.led-four{animation-delay:2.8s}
+.system-panel{animation:systemPanel 7s ease-in-out infinite}
+@keyframes systemBlink{0%,16%,25%,100%{opacity:.08}20%{opacity:.95}}
+@keyframes systemPanel{0%,100%{opacity:.08}50%{opacity:.75}}
+.system-scene.is-away .system-work *,html.website-sleep .system-work *{animation-play-state:paused}
+}

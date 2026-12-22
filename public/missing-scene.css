@@ -1,0 +1,20 @@
+/* Brilho na interrogação, sem rodar o corpo do mascote. */
+.puzzled{position:relative}.question-glow{position:absolute;left:57%;top:70%;width:27%;height:24%;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(ellipse,#fff5c65a,#ffba4e35 40%,transparent 73%);filter:blur(3px)}
+@media(prefers-reduced-motion:no-preference){
+.question-glow{animation:questionGlow 6s ease-in-out infinite}
+@keyframes questionGlow{0%,100%{opacity:.05}50%{opacity:.8}}
+.puzzled.away .question-glow,html.sleep .question-glow{animation-play-state:paused}
+}
+.puzzled .missing-mark{display:block;width:100%;height:auto}
+.missing-robot{position:absolute;inset:0;transform-origin:50% 96%;pointer-events:none}
+.puzzled .missing-robot img{display:block;box-shadow:none}
+.puzzled .missing-body{width:100%;height:100%}
+.puzzled .missing-eye{position:absolute;width:8.235%;height:13.235%;transform-origin:50% 50%}
+.puzzled .missing-eye-one{left:22.06%;top:21.18%}.puzzled .missing-eye-two{left:34.12%;top:17.65%}
+@media(prefers-reduced-motion:no-preference){
+.missing-robot{animation:missingBreathe 4.8s ease-in-out infinite}
+.puzzled .missing-eye{animation:missingBlink 7.5s ease-in-out infinite}
+@keyframes missingBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.002,1.006)}}
+@keyframes missingBlink{0%,89%,94%,100%{transform:scaleY(1)}91%,92%{transform:scaleY(.12)}}
+.puzzled.away .missing-robot,.puzzled.away .missing-eye,html.sleep .missing-robot,html.sleep .missing-eye{animation-play-state:paused}
+}

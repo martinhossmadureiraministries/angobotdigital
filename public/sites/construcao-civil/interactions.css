@@ -1,4 +1,0 @@
-/* Scope selector and project enquiry cues. */
-.site-construction .build-scope:focus-visible,.site-construction .build-inquiry :is(input,select,textarea,button):focus-visible{outline:3px solid #df9556;outline-offset:3px}
-.site-construction .build-scope[aria-pressed="true"],.site-construction .build-scope.is-selected{border-top-color:#e39a5a;background:#f4f0e9}
-.site-construction .build-scope{transition:background-color .22s ease,border-color .22s ease,transform .22s ease}.site-construction .build-scope:active{transform:translateY(1px)}
